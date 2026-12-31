@@ -1,0 +1,50 @@
+{
+  "id": "modifier-key-fixer",
+  "name": "Modifier_Key_Fixer",
+  "version": "1.0.0",
+  "kind": "mod",
+  "category": "workflow",
+  "author": "PCMC",
+  "icon": "keyboard",
+  "media": {
+    "cover": "media/modifier-key-fixer/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Modifier_Key_Fixer",
+  "description": {
+    "ru": "Отслеживает программное залипание системной клавиши Win (Meta) в Windows и выводит неблокирующий баннер с подсказкой для быстрой разблокировки клавиатуры.",
+    "en": "Detects stuck Windows (Meta) modifier key states and shows a non-blocking warning banner prompting the user to unlock the keyboard."
+  },
+  "longDescription": {
+    "ru": "<p>Защищает от ситуации после блокировки экрана (<code>Win+L</code>) или переключения окон, когда Windows оставляет флаг нажатой клавиши <code>Meta</code> и горячие клавиши Plasticity перестают работать.</p><h4>Основные возможности</h4><ul><li><strong>Детектор залипания</strong> — проверяет состояние <code>e.metaKey</code> на событиях <code>mousedown</code> и <code>keydown</code> в фазе перехвата без вмешательства в обычное нажатие <code>Win</code>.</li><li><strong>Информативный баннер</strong> — плавно выводит предупреждение по центру верхней части экрана с инструкцией нажать клавишу <code>Win</code> повторно.</li><li><strong>Автоматическое скрытие</strong> — баннер сразу исчезает при отпускании <code>Meta</code>, очистке флага <code>metaKey</code> или потере фокуса окна (<code>blur</code>).</li></ul>",
+    "en": "<p>Prevents confusion after screen locks (<code>Win+L</code>) or window switches when Windows leaves the <code>Meta</code> key stuck and Plasticity shortcuts stop responding.</p><h4>Key Features</h4><ul><li><strong>Stuck-Key Detection</strong> — inspects <code>e.metaKey</code> during capture-phase <code>mousedown</code> and <code>keydown</code> events without blinking on normal Start menu presses.</li><li><strong>Non-Blocking Banner</strong> — smoothly displays a top-center warning instructing the user to press <code>Win</code> again to clear the modifier state.</li><li><strong>Auto-Dismiss</strong> — hides automatically when <code>Meta</code> keyup/keydown occurs, <code>metaKey</code> clears, or the window loses focus (<code>blur</code>).</li></ul>"
+  },
+  "requires": {},
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 8594,
+  "files": [
+    {
+      "path": "@active/Modifier_Key_Fixer/Modifier_Key_Fixer.js",
+      "bundlePath": "_active/Modifier_Key_Fixer/Modifier_Key_Fixer.js",
+      "repoPath": "packages/modifier-key-fixer/files/_active/Modifier_Key_Fixer/Modifier_Key_Fixer.js",
+      "size": 5933,
+      "sha256": "9ef36a7a1d54d81dfbd808671d96871c21edede1d50a7e67fb350a4bf1f70d0c"
+    },
+    {
+      "path": "@active/Modifier_Key_Fixer/Modifier_Key_Fixer_info.json",
+      "bundlePath": "_active/Modifier_Key_Fixer/Modifier_Key_Fixer_info.json",
+      "repoPath": "packages/modifier-key-fixer/files/_active/Modifier_Key_Fixer/Modifier_Key_Fixer_info.json",
+      "size": 2661,
+      "sha256": "84386427787f9ed6e0b9e8cf1f30f334c64ad81a3bbda337b3cbf5594fae851b"
+    }
+  ]
+}

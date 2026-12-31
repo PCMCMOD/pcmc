@@ -1,0 +1,17 @@
+{
+    "title": {
+        "ru": "Стилизация круговых меню",
+        "en": "Radial FX"
+    },
+    "author": "PCMC",
+    "version": "2.4.0",
+    "summary": {
+        "ru": "Применяет стиль стекломорфизма (прозрачность и размытие) и акцентные цвета из Theme Engine к нативным радиальным меню Plasticity.",
+        "en": "Applies Theme Engine glassmorphism (opacity and blur) and accent colors to Plasticity native radial menus."
+    },
+    "description": {
+        "ru": "<p>CSS-расширение, обновляющее внешний вид нативных круговых меню (<code>div.z-radial-menu</code>) в едином стиле с темой оформления из Theme Engine.</p><h4>Основные возможности</h4><ul><li><strong>Стекломорфизм</strong> — использует CSS-переменные <code>--pcmc-neutral-800-opacity</code>, <code>--pcmc-neutral-800-blur</code>, <code>--pcmc-neutral-900-opacity</code> и <code>--pcmc-neutral-900-blur</code> для полупрозрачности и размытия фона секторов и центрального кольца.</li><li><strong>Акцентное кольцо и подсветка</strong> — окрашивает внешнее градиентное кольцо и активные сегменты в цвета <code>--accent-500-rgb</code> / <code>--accent-600-rgb</code>.</li><li><strong>Контрастность текста и иконок</strong> — выравнивает цвета подписей и иконок под текущую светлую или темную палитру нейтральных оттенков.</li></ul>",
+        "en": "<p>A lightweight CSS styling mod that updates Plasticity native radial pie menus (<code>div.z-radial-menu</code>) to match the active Theme Engine palette.</p><h4>Key Features</h4><ul><li><strong>Glassmorphism</strong> — binds slice and center-hole backgrounds to <code>--pcmc-neutral-800-opacity</code>, <code>--pcmc-neutral-800-blur</code>, <code>--pcmc-neutral-900-opacity</code>, and <code>--pcmc-neutral-900-blur</code>.</li><li><strong>Accent Ring and Hover States</strong> — styles the outer masked gradient ring and hovered/active slices using <code>--accent-500-rgb</code> and <code>--accent-600-rgb</code>.</li><li><strong>Contrast Alignment</strong> — adjusts label and icon colors across neutral theme shades for clear readability in both dark and light themes.</li></ul>"
+    },
+    "name": "Radial_FX"
+}

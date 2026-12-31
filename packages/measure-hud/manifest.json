@@ -1,0 +1,65 @@
+{
+  "id": "measure-hud",
+  "name": "Measure_HUD",
+  "version": "1.1.0",
+  "kind": "mod",
+  "category": "annotations",
+  "author": "PCMC",
+  "icon": "ruler",
+  "media": {
+    "cover": "media/measure-hud/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Measure_HUD",
+  "description": {
+    "ru": "Настройка внешнего вида статических и интерактивных меток измерений во вьюпорте Plasticity.",
+    "en": "Customizes the appearance of static and interactive measurement labels in the Plasticity viewport."
+  },
+  "longDescription": {
+    "ru": "<p>Мод для гибкой стилизации индикаторов и полей ввода размеров во вьюпорте Plasticity.</p><h4>Основные возможности</h4><ul><li><strong>Раздельные профили</strong> — независимая настройка внешнего вида для статических (отображение) и интерактивных (ввод) измерений.</li><li><strong>Типографика и геометрия</strong> — выбор шрифта, размера текста и радиуса скругления углов.</li><li><strong>Цвета и прозрачность</strong> — настройка цвета фона, его прозрачности и цвета текста.</li><li><strong>Стабильное отслеживание</strong> — корректно обрабатывает обновления текстовых узлов, сохраняя стилизацию статических размеров.</li></ul>",
+    "en": "<p>Flexible styling tool for dimension labels and measurement input overlays in the Plasticity viewport.</p><h4>Key Features</h4><ul><li><strong>Separate Profiles</strong> — independent visual presets for static display measurements and interactive input fields.</li><li><strong>Typography and Shape</strong> — configurable font family, font size, and corner border radius.</li><li><strong>Colors and Opacity</strong> — custom background color, opacity, and label ink color.</li><li><strong>Reliable Tracking</strong> — observes character-data mutations so static measurement labels keep their styling consistently.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "style_measure.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 34501,
+  "files": [
+    {
+      "path": "@active/Measure_HUD/Measure_HUD.js",
+      "bundlePath": "_active/Measure_HUD/Measure_HUD.js",
+      "repoPath": "packages/measure-hud/files/_active/Measure_HUD/Measure_HUD.js",
+      "size": 30802,
+      "sha256": "ef0617aef49a9852be1d98b0d741da19acbf1398368e9fb67e3bb38a8f567121"
+    },
+    {
+      "path": "@active/Measure_HUD/Measure_HUD_info.json",
+      "bundlePath": "_active/Measure_HUD/Measure_HUD_info.json",
+      "repoPath": "packages/measure-hud/files/_active/Measure_HUD/Measure_HUD_info.json",
+      "size": 2245,
+      "sha256": "0d967a80d0bb2051d9fe6d9a23faa9f42ae4416508edc63eab6809b77f846ce8"
+    },
+    {
+      "path": "@localization/Measure_HUD_lang_ru.json",
+      "bundlePath": "_localization/Measure_HUD_lang_ru.json",
+      "repoPath": "packages/measure-hud/files/_localization/Measure_HUD_lang_ru.json",
+      "size": 1454,
+      "sha256": "f3b4cf5e984e548473c778993390b01752ecef380aa4989a9b8120ecccd845a8"
+    }
+  ]
+}

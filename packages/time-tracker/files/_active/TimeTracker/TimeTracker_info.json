@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Трекер времени",
+    "en": "Time Tracker"
+  },
+  "author": "PCMC",
+  "version": "1.3.0",
+  "summary": {
+    "ru": "Утилита учета активного времени моделирования по проектам с авто-паузой, компактным виджетом, EN/RU и экспортом в CSV.",
+    "en": "Per-project active modeling time tracker with auto-pause on focus loss, floating compact widget, EN/RU i18n, and CSV export."
+  },
+  "description": {
+    "ru": "<p>Отслеживает чистое время работы над каждым проектом Plasticity на основе модуля идентификации сцены <code>Project_id.js</code> и сохраняет статистику в <code>localStorage</code> (<code>tt.byProject.v4</code>).</p><h4>Основные возможности</h4><ul><li><strong>Авто-пауза и восстановление:</strong> Таймер автоматически ставится на паузу при потере фокуса окном (<code>blur</code>) и продолжает отсчет при возврате в программу (<code>focus</code>), закрывает активную сессию при выходе и восстанавливает оборванные записи после перезапуска без начисления лишнего времени.</li><li><strong>Привязка к проекту:</strong> Распознает сохраненные файлы по стабильному имени без лишних суффиксов и сохраняет текущий ID для несохраненной сцены при паузе/старте.</li><li><strong>Компактный виджет:</strong> Сворачивается в перетаскиваемую мини-панель поверх интерфейса с таймером, кнопкой Старт/Пауза и разворотом обратно в окно.</li><li><strong>История и экспорт:</strong> Отображает последние 100 сессий (хранит до 1000 на проект с сохранением общего <code>totalMs</code>), поддерживает EN/RU через <code>pls_boot_lang</code> и выгрузку в CSV (UTF-8 BOM) с защитой от формул.</li></ul>",
+    "en": "<p>Tracks active modeling time per Plasticity project using the shared <code>Project_id.js</code> detector and persists per-project history in <code>localStorage</code> (<code>tt.byProject.v4</code>).</p><h4>Key Features</h4><ul><li><strong>Auto-Pause and Recovery:</strong> Automatically pauses on window <code>blur</code> and resumes on window <code>focus</code>, closes active sessions on unload, and recovers interrupted sessions on restart without counting offline time.</li><li><strong>Per-Project Tracking:</strong> Keeps stable IDs for saved documents and preserves the active unsaved scene ID across pause/start cycles.</li><li><strong>Compact Floating Widget:</strong> Minimizes into a draggable mini-bar showing live time, Start/Pause toggle, and expand button.</li><li><strong>Session Log and Export:</strong> Displays the last 100 sessions (stores up to 1000 per project while preserving total <code>totalMs</code>), supports EN/RU via <code>pls_boot_lang</code>, and exports UTF-8 BOM CSV with formula neutralization.</li></ul>"
+  }
+}

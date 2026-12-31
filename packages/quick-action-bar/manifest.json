@@ -1,0 +1,52 @@
+{
+  "id": "quick-action-bar",
+  "name": "Quick_Action_Bar",
+  "version": "1.8.2",
+  "kind": "mod",
+  "category": "styling",
+  "author": "PCMC",
+  "icon": "layout",
+  "media": {
+    "cover": "media/quick-action-bar/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Quick_Action_Bar",
+  "description": {
+    "ru": "Автоматически центрирует верхнюю панель режимов выделения с учетом границ аутлайнера и правой панели и позволяет сдвигать ее по Alt+Drag.",
+    "en": "Automatically centers the top selection mode bar between side panels and supports horizontal repositioning via Alt+Drag."
+  },
+  "longDescription": {
+    "ru": "<p>Выравнивает верхнюю панель режимов выделения Plasticity (вершины, ребра, грани, тела) и связанный индикатор контекста команды по центру доступного пространства вьюпорта.</p><h4>Основные возможности</h4><ul><li><strong>Умное центрирование:</strong> Вычисляет реальные границы левого аутлайнера (включая перенесенную панель <code>Floating_Outliner</code>) и правой колонки вьюпорта, предотвращая наложение.</li><li><strong>Интерактивное перемещение:</strong> Зажмите <code>Alt</code> и перетащите панель левой кнопкой мыши (<code>Alt+Drag</code>) для сдвига по горизонтали в пределах безопасных границ.</li><li><strong>Быстрый сброс:</strong> Двойной клик с зажатым <code>Alt</code> (<code>Alt+DoubleClick</code>) мгновенно возвращает панель в центр.</li><li><strong>Надежный жизненный цикл:</strong> Сохраняет смещение через <code>api.storage</code>, снимает трансформации при потере React-узлов и поддерживает горячую перезагрузку через <code>window.__pcmcCenterBar.dispose()</code>.</li></ul>",
+    "en": "<p>Centers Plasticity's top selection mode bar and active command context indicator within the usable viewport area without overlapping side panels.</p><h4>Key Features</h4><ul><li><strong>Boundary-Aware Centering:</strong> Dynamically measures the left outliner (including <code>Floating_Outliner</code>) and right viewport sidebar column to keep the bar clear of UI panels.</li><li><strong>Interactive Positioning:</strong> Hold <code>Alt</code> and drag with the left mouse button (<code>Alt+Drag</code>) to shift the bar horizontally within clamped viewport bounds.</li><li><strong>Quick Reset:</strong> Use <code>Alt+DoubleClick</code> on the bar to snap it back to center.</li><li><strong>Clean Lifecycle:</strong> Persists horizontal offset via <code>api.storage</code>, cleans inline transforms on React re-mounts, and supports hot reload via <code>window.__pcmcCenterBar.dispose()</code>.</li></ul>"
+  },
+  "requires": {},
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "center_bar_config.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 29484,
+  "files": [
+    {
+      "path": "@active/Quick_Action_Bar/Quick_Action_Bar.js",
+      "bundlePath": "_active/Quick_Action_Bar/Quick_Action_Bar.js",
+      "repoPath": "packages/quick-action-bar/files/_active/Quick_Action_Bar/Quick_Action_Bar.js",
+      "size": 26314,
+      "sha256": "8ecd93d7e4e12ec4b8dadb87a7f084e5fbc5ee4bcfb1c991542b1cba7b6a3f5a"
+    },
+    {
+      "path": "@active/Quick_Action_Bar/Quick_Action_Bar_info.json",
+      "bundlePath": "_active/Quick_Action_Bar/Quick_Action_Bar_info.json",
+      "repoPath": "packages/quick-action-bar/files/_active/Quick_Action_Bar/Quick_Action_Bar_info.json",
+      "size": 3170,
+      "sha256": "1316694aaeb8249d4c2a58e4016ee2f4bafd87ef826dd4bc88336d47b01ef27c"
+    }
+  ]
+}

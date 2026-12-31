@@ -1,0 +1,50 @@
+{
+  "id": "header-accordion-clicker",
+  "name": "Header_Accordion_Clicker",
+  "version": "1.0.0",
+  "kind": "mod",
+  "category": "workflow",
+  "author": "PCMC",
+  "icon": "layout",
+  "media": {
+    "cover": "media/header-accordion-clicker/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Header_Accordion_Clicker",
+  "description": {
+    "ru": "Делает кликабельной всю область заголовка сворачиваемых секций интерфейса, а не только маленькую кнопку стрелки.",
+    "en": "Makes the entire header bar of collapsible accordion sections clickable instead of just the small arrow button."
+  },
+  "longDescription": {
+    "ru": "<p>Небольшое улучшение UX, расширяющее область нажатия для сворачивания и разворачивания панелей свойств в интерфейсе Plasticity.</p><h4>Основные возможности</h4><ul><li><strong>Полная область клика</strong> — растягивает псевдоэлемент <code>::after</code> кнопки сворачивания на весь заголовок секции и подсвечивает текст при наведении курсора.</li><li><strong>Безопасные исключения</strong> — автоматически пропускает диалоги <code>command-log</code> и панель <code>Selection</code> (<code>Выделение</code> / <code>Выбор</code>), чтобы не перекрывать встроенные кнопки копирования, истории и замка.</li><li><strong>Динамическое отслеживание</strong> — использует <code>MutationObserver</code> для обработки панелей, динамически создаваемых интерфейсом React.</li></ul>",
+    "en": "<p>A lightweight UX enhancement that expands the click target for collapsing and expanding property panels in Plasticity.</p><h4>Key Features</h4><ul><li><strong>Full-Header Hit Area</strong> — extends the collapse button's <code>::after</code> overlay across the entire header bar and highlights the title text on hover.</li><li><strong>Smart Exclusions</strong> — skips <code>command-log</code> dialogs and <code>Selection</code> panels containing custom copy, history, or lock controls so extra buttons remain usable.</li><li><strong>Dynamic Tracking</strong> — uses a <code>MutationObserver</code> to process newly mounted React panels automatically.</li></ul>"
+  },
+  "requires": {},
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 5481,
+  "files": [
+    {
+      "path": "@active/Header_Accordion_Clicker/Header_Accordion_Clicker.js",
+      "bundlePath": "_active/Header_Accordion_Clicker/Header_Accordion_Clicker.js",
+      "repoPath": "packages/header-accordion-clicker/files/_active/Header_Accordion_Clicker/Header_Accordion_Clicker.js",
+      "size": 2999,
+      "sha256": "d2d23dc94d85e5c175c6a8e644695c1bc6aabbcc2adfb3faf73e4aaf3f22aab2"
+    },
+    {
+      "path": "@active/Header_Accordion_Clicker/Header_Accordion_Clicker_info.json",
+      "bundlePath": "_active/Header_Accordion_Clicker/Header_Accordion_Clicker_info.json",
+      "repoPath": "packages/header-accordion-clicker/files/_active/Header_Accordion_Clicker/Header_Accordion_Clicker_info.json",
+      "size": 2482,
+      "sha256": "788ded90e6fe810e93b200c5a18ade3a8c99337ece2938947321a1c12927c654"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Кастомные тулбары",
+    "en": "Custom Toolbars"
+  },
+  "author": "PCMC Team",
+  "version": "2.2.0",
+  "summary": {
+    "ru": "Конструктор плавающих панелей инструментов с командами, макросами, пресетами CommandHub, выпадающими группами, привязкой к интерфейсу и скрытыми мини-играми.",
+    "en": "Builder for custom floating toolbars supporting commands, macros, CommandHub presets, dropdown groups, sidebar attachment, and hidden mini-games."
+  },
+  "description": {
+    "ru": "<p>Конструктор пользовательских плавающих панелей на базе движка тулбаров <code>_PCMC_Core</code>, управляемый через нижнюю кнопку или команду <code>command:pcmc-mod:custom-toolbars</code>.</p><h4>Основные возможности</h4><ul><li><strong>Конструктор панелей:</strong> Добавление команд Plasticity, макросов и пресетов из <code>CommandHub</code>, выпадающих групп, текстовых меток, разделителей и пустых ячеек через плавающую панель редактирования.</li><li><strong>Гибкое оформление:</strong> Выбор пресетов стиля (<code>native-glass</code>, <code>solid-dark</code> и др.), размеров кнопок, отступов, числа колонок, дублирование панелей и настройка кнопок по двойному клику.</li><li><strong>Привязка без скачков:</strong> Якорение панелей к краям экрана, левой/правой боковым панелям Plasticity или другим панелям через <code>ToolbarInteract.attachPanel</code> с защитой от циклов и откатом при отмене.</li><li><strong>Скрытые мини-игры:</strong> Семь отложенно загружаемых игр в <code>#games/</code> (<code>snake</code>, <code>arkanoid</code>, <code>tetris</code>, <code>flappy</code>, <code>2048</code>, <code>mario</code>, <code>pvz</code>), активируемых секретной сеткой 10x10 из 99 пустых ячеек и команды.</li></ul>",
+    "en": "<p>User-defined floating toolbar builder powered by <code>_PCMC_Core</code>'s Toolbar Engine, accessible via the manager button or <code>command:pcmc-mod:custom-toolbars</code>.</p><h4>Key Features</h4><ul><li><strong>Toolbar Builder:</strong> Add Plasticity commands, macros, CommandHub presets, dropdown groups, text labels, separators, and spacers via the floating edit bar.</li><li><strong>Visual Customization:</strong> Configure style presets (<code>native-glass</code>, <code>solid-dark</code>, etc.), button size, gaps, column count, duplicate panels, and double-click items to edit their settings.</li><li><strong>Jump-Free Attachment:</strong> Anchor panels to screen edges, Plasticity sidebars, or parent panels via <code>ToolbarInteract.attachPanel</code> with cycle prevention and cancel rollback.</li><li><strong>Easter Egg Mini-Games:</strong> Seven lazy-loaded mini-games in <code>#games/</code> (<code>snake</code>, <code>arkanoid</code>, <code>tetris</code>, <code>flappy</code>, <code>2048</code>, <code>mario</code>, <code>pvz</code>) triggered by a secret 10x10 spacer-and-command grid.</li></ul>"
+  }
+}

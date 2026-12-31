@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Error Catcher",
+    "en": "Error Catcher"
+  },
+  "author": "PCMC",
+  "version": "3.14.1",
+  "summary": {
+    "ru": "Перехватывает системные ошибки и предупреждения Plasticity, заменяя их на наглядные переведенные уведомления с таймером, счетчиком повторов и локальной базой решений.",
+    "en": "Intercepts Plasticity native errors and warnings, replacing them with persistent translated toast notifications featuring a hover-pausable timer, repeat counter, and local solution database."
+  },
+  "description": {
+    "ru": "<p>Мод перехватывает быстро исчезающие ошибки и предупреждения из <code>command-log</code> Plasticity и выводит их в виде стабильных карточек-уведомлений с переводом и подсказками по исправлению.</p><h4>Основные возможности</h4><ul><li><strong>Локальная база ошибок</strong> — использует файлы <code>errors_ru.json</code> и <code>errors_en.json</code> (349 записей) с приоритетным сопоставлением самого длинного триггера и заменой числовых ID на шаблон <code>#</code>.</li><li><strong>Автозахват новых ошибок</strong> — неизвестные ошибки автоматически добавляются в активную базу как шаблоны для перевода с отложенной атомарной записью на диск.</li><li><strong>Умное позиционирование</strong> — выравнивает колонку уведомлений ровно над видимым окном <code>command-log .w-command-dialog</code> (совместимо с <code>Floating_Outliner</code>), сохраняя позицию до конца сессии.</li><li><strong>Управление и диагностика</strong> — 4-секундный таймер с паузой при наведении курсора, группировка дублей со счетчиком <code>x2</code>/<code>x3</code>, кнопки копирования исходного текста, открытия базы в редакторе и закрытия.</li><li><strong>Интеграция и безопасность</strong> — безопасный вывод через <code>textContent</code>, поддержка горячей перезагрузки и генерация события <code>pcmc:error-caught</code> для <code>AutoFixer</code>.</li></ul>",
+    "en": "<p>Intercepts transient error and warning messages from Plasticity's <code>command-log</code> and displays them as persistent, translated toast cards with troubleshooting hints.</p><h4>Key Features</h4><ul><li><strong>Local Error Database</strong> — loads <code>errors_ru.json</code> and <code>errors_en.json</code> (349 entries) with longest-trigger matching and numeric ID normalization using <code>#</code> wildcards.</li><li><strong>Unknown Error Auto-Capture</strong> — automatically appends unrecognized errors to the active database as translation templates using debounced atomic disk writes.</li><li><strong>Smart Toast Positioning</strong> — aligns the toast column directly above the visible <code>command-log .w-command-dialog</code> (compatible with <code>Floating_Outliner</code>) and keeps the column stable across the session.</li><li><strong>Controls and Grouping</strong> — 4-second auto-dismiss countdown that pauses on hover, duplicate deduplication with an <code>x2</code>/<code>x3</code> counter badge, copy original text button, open database button, and close button.</li><li><strong>Integration and Safety</strong> — XSS-safe <code>textContent</code> rendering, hot-reload disposal support, and dispatches <code>pcmc:error-caught</code> window events for <code>AutoFixer</code>.</li></ul>"
+  }
+}

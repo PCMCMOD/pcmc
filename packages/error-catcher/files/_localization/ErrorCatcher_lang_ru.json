@@ -1,0 +1,12 @@
+{
+    "title_copy_error": "Копировать текст ошибки",
+    "msg_error_copied": "Текст ошибки скопирован",
+    "title_edit_db": "Редактировать базу ошибок",
+    "title_close": "Закрыть",
+    "lbl_hide_timer": "Скроется через {time}с",
+    "lbl_timer_pause": "Пауза (курсор)",
+    "lbl_new_error": "Новая ошибка",
+    "lbl_auto_suffix": " [AUTO]",
+    "lbl_todo_translate": "TODO: Перевести: ",
+    "lbl_fix_hint": "Совет: Отредактируйте errors_ru.json для этой ошибки."
+}

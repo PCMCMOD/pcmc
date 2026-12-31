@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Движок тем (Theme Engine)",
+    "en": "Theme Engine"
+  },
+  "author": "PCMC",
+  "version": "2.2.0",
+  "summary": {
+    "ru": "Менеджер и редактор тем интерфейса Plasticity: палитры, цвета сцены и вьюпорта, размеры UI и Glassmorphism.",
+    "en": "Theme manager and live editor for Plasticity: color palettes, viewport/scene colors, UI sizing, and Glassmorphism."
+  },
+  "description": {
+    "ru": "<p>Полноценный менеджер и визуальный редактор тем оформления Plasticity с прямым управлением <code>theme.json</code> и автоматическим бэкапом оригинала.</p><h4>Основные возможности</h4><ul><li><strong>Редактор палитр</strong> — настройка фона вьюпорта, нейтральных и акцентных оттенков, цветов сцены и оконных компонентов.</li><li><strong>Размеры и Glassmorphism</strong> — регулировка отступов, скруглений, прозрачности и блюра окон с поддержкой системных переменных PCMC.</li><li><strong>Пресеты тем</strong> — создание, редактирование, переключение и хранение пользовательских тем с уникальными ID.</li><li><strong>Расширенный режим</strong> — тонкая настройка отдельных токенов и автоподбор комплементарных акцентов.</li><li><strong>Автоакцент</strong> — один выбранный цвет раскладывается на все 10 оттенков акцента.</li></ul>",
+    "en": "<p>Visual theme manager and live editor for Plasticity with direct <code>theme.json</code> integration and automatic original-theme backup.</p><h4>Key Features</h4><ul><li><strong>Palette Editor</strong> — configures viewport background, neutral and accent ramps, scene colors, and window UI surfaces.</li><li><strong>Sizing and Glassmorphism</strong> — controls UI spacing, opacity, and backdrop blur across Plasticity and PCMC mod windows.</li><li><strong>Theme Presets</strong> — create, save, switch, and manage reusable presets with unique IDs.</li><li><strong>Advanced Mode</strong> — fine-grained token overrides and automatic complementary accent color generation.</li><li><strong>Auto Accent</strong> — one picked color is spread into all ten accent shades.</li></ul>"
+  }
+}

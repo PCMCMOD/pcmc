@@ -1,0 +1,19 @@
+{
+    "title": "Калькулятор Массы",
+    "lbl_volume": "Объем",
+    "lbl_surface": "Площадь",
+    "lbl_mass": "Масса",
+    "lbl_density": "Плотность",
+    "btn_cancel": "Отмена",
+    "btn_export": "Экспорт JSON",
+    "grp_metals": "Металлы",
+    "grp_plastics": "Пластики",
+    "grp_woods": "Древесина",
+    "grp_other": "Прочее",
+    "mat_none": "-",
+    "err_no_panel": "Панель Selection не найдена. Выберите объект.",
+    "err_no_items": "Пожалуйста, выберите объект для расчета массы.",
+    "err_parse": "Не удалось прочитать объем или площадь.",
+    "err_units": "Скрипт поддерживает только mm, cm, m.",
+    "title_close": "Закрыть"
+}

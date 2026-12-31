@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Мост редактора (PCMC Editor)",
+    "en": "PCMC Editor Bridge"
+  },
+  "author": "PCMC Team",
+  "version": "2.2.4",
+  "summary": {
+    "ru": "Модульный мост к внутреннему API Plasticity, Three.js-конвейеру рендеринга, базе геометрии, выделению, 2D-оверлеям и движку модификаторов.",
+    "en": "Modular bridge exposing Plasticity's internal editor API, native Three.js render hooks, geometry database, selection state, 2D overlays, and modifier engine."
+  },
+  "description": {
+    "ru": "<p>Низкоуровневый модульный мост (<code>window.PCMC_Editor</code>), обеспечивающий безопасный доступ модов к внутренним подсистемам Plasticity, ядру Parasolid (PK) и сцене вьюпорта.</p><h4>Основные возможности</h4><ul><li><strong>Модульная архитектура:</strong> Оркестратор <code>_PCMC_Editor_Bridge.js</code> с подключением модулей через <code>mount()</code>/<code>postInit</code> и сигнализацией готовности <code>Bridge.ready</code> и <code>pcmc:editor-ready</code>.</li><li><strong>Нативный Three.js рендеринг:</strong> Модуль <code>pcmc_editor_native_threejs.js</code> с pre-render и post-render каналами (<code>phase: 'post'</code>), аппаратным Z-буфером, захватом маткапов и подавлением временных граней.</li><li><strong>2D-оверлей движок:</strong> Zero-allocation рендеринг поверх 3D-вьюпорта (<code>canvasStatic</code> и <code>canvasDynamic</code>) с управлением жизненным циклом.</li><li><strong>База, геометрия и выделение:</strong> Доступ к телам, мешам, пустышкам и подгеометрии (<code>lookupItemById</code>, <code>getAllMeshes</code>, <code>getSelectedMeshes</code>), структуре аутлайнера и параметрам камеры/теней.</li><li><strong>Выполнение команд и модификаторы:</strong> Программный запуск команд (<code>execWithArgs</code>), точное построение геометрии без UI-пикера и единое хранилище модификаторов в <code>Mods_data/Storage/pcmc_modifiers.json</code>.</li></ul>",
+    "en": "<p>Low-level modular bridge (<code>window.PCMC_Editor</code>) providing mods with unified access to Plasticity's internal subsystems, Parasolid (PK) kernel data, and viewport scene.</p><h4>Key Features</h4><ul><li><strong>Modular Architecture:</strong> Orchestrator in <code>_PCMC_Editor_Bridge.js</code> supporting <code>mount()</code>/<code>postInit</code> lifecycle hooks and readiness signaling via <code>Bridge.ready</code> and <code>pcmc:editor-ready</code>.</li><li><strong>Native Three.js Pipeline:</strong> <code>pcmc_editor_native_threejs.js</code> provides pre-render and post-render (<code>phase: 'post'</code>) channels with hardware Z-buffer integration, matcap lookup, and temporary face suppression.</li><li><strong>2D Overlay Engine:</strong> Zero-allocation 2D canvas rendering over the 3D viewport (<code>canvasStatic</code> and <code>canvasDynamic</code>) with clean listener disposal.</li><li><strong>Database, Geometry and Selection:</strong> Lookup for bodies, meshes, empties, and sub-geometry (<code>lookupItemById</code>, <code>getAllMeshes</code>, <code>getSelectedMeshes</code>), outliner hierarchy, and camera/shadow controls.</li><li><strong>Command Execution and Modifiers:</strong> Programmatic command execution (<code>execWithArgs</code>), precise coordinate geometry helpers, and unified modifier storage in <code>Mods_data/Storage/pcmc_modifiers.json</code>.</li></ul>"
+  }
+}

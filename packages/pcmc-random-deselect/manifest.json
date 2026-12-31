@@ -1,0 +1,49 @@
+{
+  "id": "pcmc-random-deselect",
+  "name": "PCMC_RandomDeselect",
+  "version": "1.0.1",
+  "kind": "mod",
+  "category": "selection",
+  "author": "PCMC",
+  "icon": "select",
+  "media": {
+    "cover": "media/pcmc-random-deselect/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "description": {
+    "ru": "Случайное, кластерное (Noise) и шахматное (Checker) прореживание или отбор выделения с предпросмотром в реальном времени.",
+    "en": "Random, clustered noise, and spatial checkerboard selection reduction or filtering with real-time viewport preview."
+  },
+  "longDescription": {
+    "ru": "<p>Позволяет интерактивно проредить текущее выделение для создания паттернов, перфораций, фасок и вариативности (команда <code>command:pcmc-mod:random-deselect</code>, поддержка солидов, поверхностей, кривых, граней, рёбер и вершин).</p><h4>Алгоритмы и настройки</h4><ul><li><strong>Режимы операции:</strong> <strong>Random Deselect</strong> (исключение части элементов) и <strong>Random Select</strong> (оставить только выбранную долю), а также <strong>Checker</strong> (регулярный шахматный паттерн).</li><li><strong>Способы задания:</strong> Процент (%), точное количество элементов (Count) или случайный диапазон (Min–Max).</li><li><strong>Распределение:</strong> Равномерное случайное (Uniform) или кластерное на базе пространственного шума (Noise) с квадратичной шкалой масштаба от крупных зон до мелкого крапа, настраиваемым <code>Seed</code> и кнопкой <code>Reroll</code>.</li><li><strong>Шахматное прореживание:</strong> Поддержка 2D/3D пространственной квантизации по реальным 3D-центрам (<code>Grid 2D/3D</code>) и линейного шага (<code>Linear 1D</code>) с настройкой <code>Step</code>, <code>Offset</code> и <code>Cell Size</code> (блочный шаг поддерживается в обоих режимах).</li><li><strong>Предпросмотр и отмена:</strong> Изменения сразу видны во вьюпорте; отмена (<code>Escape</code>/Cancel) восстанавливает исходный снимок выделения.</li></ul>",
+    "en": "<p>Interactively thins out or filters the active selection for procedural patterns, greebles, and variations (<code>command:pcmc-mod:random-deselect</code>; supports Solids, Sheets, Curves, Faces, Edges, and Vertices).</p><h4>Algorithms and Controls</h4><ul><li><strong>Operation Modes:</strong> <strong>Random Deselect</strong>, <strong>Random Select</strong> (keep only picked subset), and <strong>Checker Deselect</strong>.</li><li><strong>Amount Methods:</strong> Percentage (%), exact Count, or random Range (Min-Max) with integer wheel stepping.</li><li><strong>Distribution:</strong> Uniform random or spatial clustered <strong>Noise</strong> with a calibrated quadratic scale curve, adjustable <code>Seed</code>, and <code>Reroll</code> button.</li><li><strong>Checkerboard Patterns:</strong> True 2D/3D spatial coordinate quantization using CAD centroids (<code>Grid 2D/3D</code>) or <code>Linear 1D</code> indexing with <code>Step</code>, <code>Offset</code>, and <code>Cell Size</code> (block size works in both modes).</li><li><strong>Live Preview and Revert:</strong> Updates viewport selection in real time; canceling via <code>Escape</code> or Cancel restores the original selection snapshot.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core",
+      "pcmc-editor"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 96703,
+  "files": [
+    {
+      "path": "@active/PCMC_RandomDeselect.js",
+      "bundlePath": "_active/PCMC_RandomDeselect.js",
+      "repoPath": "packages/pcmc-random-deselect/files/_active/PCMC_RandomDeselect.js",
+      "size": 96703,
+      "sha256": "3ff292f12fd5d97cc32673759203060f75049a7182177a3cf57a6357f048d565"
+    }
+  ]
+}

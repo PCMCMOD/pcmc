@@ -1,0 +1,2162 @@
+[
+  {
+    "original_trigger": "(1) failed to offset the face or the face is only partially offset. Likely causes are self intersection or regions of tight curvature on offset surfaces. provide the geometry for the supplied edges.",
+    "title_en": "Offset Face Error",
+    "desc_en": "Failed to move edge. Probable cause: self-intersection or too steep curvature.",
+    "fix_en": "Tip: Reduce the offset value. If the surface is complex, the kernel simply cannot build a mathematically correct copy at such a distance."
+  },
+  {
+    "original_trigger": "'faces' not all from same body",
+    "title_en": "Faces from different bodies",
+    "desc_en": "The selected faces do not belong to the same body.",
+    "fix_en": "Tip: For this operation, you need to select faces within the same object. If the objects are different, first combine them (Boolean Union)."
+  },
+  {
+    "original_trigger": "'radius' <= zero",
+    "title_en": "Invalid radius",
+    "desc_en": "Radius <= zero.",
+    "fix_en": "Tip: The radius must be greater than zero. Don't be greedy."
+  },
+  {
+    "original_trigger": "'radius' or 'height' <= zero.",
+    "title_en": "Incorrect size",
+    "desc_en": "Radius or height <= zero.",
+    "fix_en": "Tip: Objects cannot be null or negative. Enter normal numbers."
+  },
+  {
+    "original_trigger": "'target' is a solid body and all the edges are not in the same body",
+    "title_en": "Ribs from different bodies",
+    "desc_en": "The target is a rigid body, but not all edges belong to this body.",
+    "fix_en": "Tip: You selected edges that belong to different objects for an operation that requires edges from the same body. Make sure that all selected edges belong to the same object."
+  },
+  {
+    "original_trigger": "A bad B-Spline.",
+    "title_en": "Bad spline",
+    "desc_en": "Incorrect B-Spline.",
+    "fix_en": "Tip: The curve is broken mathematically. Do a Rebuild."
+  },
+  {
+    "original_trigger": "A curve has failed the vertex checking (if enabled).",
+    "title_en": "Broken curve",
+    "desc_en": "The curve failed the vertex check.",
+    "fix_en": "Tip: There are degenerate segments or duplicate points in the curve. Do a Rebuild."
+  },
+  {
+    "original_trigger": "A guide curve is not touching a profile",
+    "title_en": "Loft/Sweep error",
+    "desc_en": "The guide curve does not touch the profile.",
+    "fix_en": "Tip: The rail must physically touch the profile. Check the snaps and stretch the curve."
+  },
+  {
+    "original_trigger": "A member of 'curves' fails the geometry checks (if enabled).",
+    "title_en": "Broken curve",
+    "desc_en": "The curve failed the geometry check.",
+    "fix_en": "Tip: One of the curves has self-intersections or degenerate segments. Correct the source."
+  },
+  {
+    "original_trigger": "A member of 'positions' occurs more than once within an edge, or more than twice at a\n vertex, or twice at a vertex with\n insufficient data in 'mitre_fins'.",
+    "title_en": "Positioning error on edge",
+    "desc_en": "One of the positions occurs several times on an edge, or more than twice at a vertex.",
+    "fix_en": "Tip: Error when specifying variable chamfer. You are trying to set multiple values ​​at the same point. Check the placement of points."
+  },
+  {
+    "original_trigger": "A patch to fill the hole was created but could not successfully be attached to the\n target body",
+    "title_en": "The patch didn't stick",
+    "desc_en": "The patch was created, but it was not possible to sew it to the body.",
+    "fix_en": "Tip: The edges of the hole are too intricate or have breaks. Try to simplify the boundaries."
+  },
+  {
+    "original_trigger": "A position is outside size box; or two or more consecutive positions are coincident\n and parameters have not been supplied for\n them; or curve is periodic and start and\n end are coincident without parameters\n supplied",
+    "title_en": "Curve geometry error",
+    "desc_en": "Point out of bounds or duplicate points.",
+    "fix_en": "Tip: The curve is broken. Either the dots ran into each other, or it flew off to infinity. Do a Rebuild or remove unnecessary vertices."
+  },
+  {
+    "original_trigger": "A surface was created, but failed to replace the faces with the new\n geometry, or failed to return a\n trimmed sheet.",
+    "title_en": "The patch didn't work",
+    "desc_en": "The surface was created, but could not replace the old faces.",
+    "fix_en": "Tip: The geometry was built, but it didn’t work out to sew it back. Check joints and tolerances."
+  },
+  {
+    "original_trigger": "Advanced Edition has a problem with the parameterization. you may need to improve your initial parameterization.",
+    "title_en": "Parameterization problem",
+    "desc_en": "Problem with surface parameterization.",
+    "fix_en": "Tip: Mesh surface curve (UV). Try Rebuild or rebuild the surface again."
+  },
+  {
+    "original_trigger": "All patterned faces are invalid. They may mutually intersect.",
+    "title_en": "Array error",
+    "desc_en": "All created copies are invalid. Perhaps they overlap with each other.",
+    "fix_en": "Tip: Array elements overlap each other. Increase the distance between them."
+  },
+  {
+    "original_trigger": "An edge is not completely on plane of 'normal'",
+    "title_en": "Edge out of plane",
+    "desc_en": "The edge does not lie entirely in the normal plane.",
+    "fix_en": "Tip: Your edge is curved in 3D, but the tool requires a flat (2D) contour."
+  },
+  {
+    "original_trigger": "An invalid curve constraint.",
+    "title_en": "Incorrect curve constraint",
+    "desc_en": "Invalid restriction.",
+    "fix_en": "Tip: You are trying to snap a curve to a place where it physically cannot snap."
+  },
+  {
+    "original_trigger": "An invalid setting for Advanced Edition",
+    "title_en": "Rebuild error",
+    "desc_en": "Invalid setting for Advanced Edition",
+    "fix_en": "Advice: Let's be careful"
+  },
+  {
+    "original_trigger": "At least one guide is not touching one of the profiles",
+    "title_en": "Loft Guide Error",
+    "desc_en": "At least one Guide does not touch the profiles.",
+    "fix_en": "Tip: The guide rails must physically touch all loft profiles. Check the bindings, there shouldn't be any holes."
+  },
+  {
+    "original_trigger": "At least one of 'curves' does not imprint on the face.",
+    "title_en": "Imprint error",
+    "desc_en": "At least one of the curves does not lie on the edge.",
+    "fix_en": "Tip: The curve hangs in the air or extends beyond the edge. Check the projection."
+  },
+  {
+    "original_trigger": "Bad angle",
+    "title_en": "Bad angle",
+    "desc_en": "Invalid angle.",
+    "fix_en": "Tip: The angle is too acute or obtuse for this operation."
+  },
+  {
+    "original_trigger": "Bending must be positive",
+    "title_en": "Bend error",
+    "desc_en": "The bend value must be positive.",
+    "fix_en": "Advice: You are trying to bend reality inside out. Use positive values."
+  },
+  {
+    "original_trigger": "Blend cannot be processed.",
+    "title_en": "Rounding error",
+    "desc_en": "Fillet (Blend) cannot be processed.",
+    "fix_en": "Tip: The geometry does not allow you to create a chamfer with the specified parameters. Try reducing the radius or changing the docking type."
+  },
+  {
+    "original_trigger": "Blend completely overlaps edge loop",
+    "title_en": "Chamfer too big",
+    "desc_en": "The fillet completely covers the outline of the edge.",
+    "fix_en": "Advice: The chamfer ate the entire rib and ran over itself. Reduce the radius."
+  },
+  {
+    "original_trigger": "Blend operation failed",
+    "title_en": "Fillet/Chamfer Failure",
+    "desc_en": "Operation Blend failed.",
+    "fix_en": "Tip: The geometry does not allow for a fillet. There may not be room for the given radius. Reduce the values."
+  },
+  {
+    "original_trigger": "Blending cant be done",
+    "title_en": "Fillet failed",
+    "desc_en": "Blending can't be done.",
+    "fix_en": "Tip: Either the radius is too large, or the geometry at this location is too complex. Try doing it in parts or reducing the value."
+  },
+  {
+    "original_trigger": "Body    A supplied supporting body does not meet the boundary smoothly where required.",
+    "title_en": "Smoothness Gap",
+    "desc_en": "The support body does not connect smoothly to the boundary where it is required.",
+    "fix_en": "Tip: The tangency (G1) or curvature (G2) at the joint is broken. Level the surfaces."
+  },
+  {
+    "original_trigger": "Body    can't match any edges with a body",
+    "title_en": "No rib found on body",
+    "desc_en": "Cannot match any selected edges to the specified body.",
+    "fix_en": "Tip: Check the selection. The edges you selected do not belong to the target feature."
+  },
+  {
+    "original_trigger": "Body is disjoint, and 'allow_disjoint' set to PK_LOGICAL_false",
+    "title_en": "The body fell apart",
+    "desc_en": "The body has become incoherent, and the settings prohibit it.",
+    "fix_en": "Tip: The operation broke the object into pieces. Allow the creation of multiple bodies or change the shape."
+  },
+  {
+    "original_trigger": "Body is not solid body or any face specified via a field of the options which does not\n belong to the body",
+    "title_en": "Rigid Body Error",
+    "desc_en": "The body is not solid, or the specified face does not belong to it.",
+    "fix_en": "Tip: Make sure that you are working with a closed volume (Solid), and not with a surface (Sheet). And make sure you select the right edges."
+  },
+  {
+    "original_trigger": "Both 'left_sense' and 'right_sense' are incorrect.",
+    "title_en": "Direction Error (Sense)",
+    "desc_en": "Both normal directions (left and right) are set incorrectly.",
+    "fix_en": "Tip: The kernel is confused in the directions of surface normals. Try changing the orientation (Reverse) or simplifying the joint."
+  },
+  {
+    "original_trigger": "Boundary edges are not laminar",
+    "title_en": "Fins are not laminar",
+    "desc_en": "The boundaries are not laminar (open edges).",
+    "fix_en": "Tip: For this operation, you need exactly the open edges of the surface, and you selected an edge somewhere inside or at the junction."
+  },
+  {
+    "original_trigger": "Can't determine spun geometry",
+    "title_en": "Rotation error",
+    "desc_en": "The rotation geometry cannot be determined.",
+    "fix_en": "Advice: It’s not clear what to revolve around. Check the axle and profile."
+  },
+  {
+    "original_trigger": "Can't determine swept geometry",
+    "title_en": "Sweep error",
+    "desc_en": "Unable to determine geometry for sweeping (Sweep).",
+    "fix_en": "Tip: The profile probably intersects the path or the path itself is too complex/self-intersecting. Try to simplify it."
+  },
+  {
+    "original_trigger": "Can't fix blends in body",
+    "title_en": "Another chamfer error",
+    "desc_en": "It is impossible to correct confusion in the body",
+    "fix_en": "Probably the kernel cannot understand how to round/bevel edges."
+  },
+  {
+    "original_trigger": "Can't heal wound",
+    "title_en": "Failed to dissolve the surface",
+    "desc_en": "Can't heal the wound",
+    "fix_en": "Advice: This means the kernel does not understand how to rebuild the model. Try moving the surface a little or cutting it a little in a suitable projection."
+  },
+  {
+    "original_trigger": "Can't make solid from given 'faces'",
+    "title_en": "Creation of rigid bodies from faces failed",
+    "desc_en": "Unable to create solid from given surfaces",
+    "fix_en": "And this happens."
+  },
+  {
+    "original_trigger": "Cannot add instance 4354 to group 4 because it would create a cycle",
+    "title_en": "Cycle in groups",
+    "desc_en": "You cannot add an instance to a group, this will create a loop.",
+    "fix_en": "Advice: You are trying to put the nesting doll into itself. Infinite loops are not allowed."
+  },
+  {
+    "original_trigger": "Cannot extend interior vertex",
+    "title_en": "Extend Curve Error",
+    "desc_en": "You cannot extend an inner top.",
+    "fix_en": "Tip: You can only pull at the ends. If you need to pull from here, cut the curve at this point."
+  },
+  {
+    "original_trigger": "Cannot form a valid outer boundary loop",
+    "title_en": "This is not possible",
+    "desc_en": "Unable to form correct outer boundary contour",
+    "fix_en": "You probably want to 'loft' two closed loops? XNURBS can't do that. It’s better to use regular Loft or “drink” the “hit” of the contour.\nSometimes the error indicates that you are trying to remove the tangent from the corner of two surfaces. Remove the surface from which the function"
+  },
+  {
+    "original_trigger": "Cannot loft fewer than 2 profiles",
+    "title_en": "Loft Error",
+    "desc_en": "It is impossible to build a loft using less than two profiles.",
+    "fix_en": "Tip: Loft is the tension of a surface BETWEEN curves. One curve is not enough."
+  },
+  {
+    "original_trigger": "Cannot optimize for quad-sided surface",
+    "title_en": "Quad-Side Error",
+    "desc_en": "Cannot optimize for quadrilateral surface",
+    "fix_en": "Tip: Xnurbs does not consider that you have selected four tangential edges. Calculate whether everything fits."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'FindFirstEdge')",
+    "title_en": "Script error (FindFirstEdge)",
+    "desc_en": "The first edge could not be found (Pipe or similar tool error).",
+    "fix_en": "Tip: You are probably trying to apply the tool to something that is not a normal curve. Check the selection."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'GetAnyPointOn')",
+    "title_en": "Script failure (GetAnyPointOn)",
+    "desc_en": "Error when trying to get a point on geometry (Refillet Face).",
+    "fix_en": "Tip: The selected face or edge does not have the correct topology. Try deselecting and reselecting the object."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'GetFaces')",
+    "title_en": "Script error (GetFaces)",
+    "desc_en": "The script could not get the edges.",
+    "fix_en": "Tip: It's likely that the object you're trying to expand or use has lost its edges or isn't a surface."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'Unembed')",
+    "title_en": "Unwrap Error",
+    "desc_en": "Script failure (Unembed).",
+    "fix_en": "Tip: Most likely, the surface cannot be unrolled or it is damaged."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'active')",
+    "title_en": "Move Control Point Error",
+    "desc_en": "The script has lost its active point.",
+    "fix_en": "Tip: UI glitch. Deselect it and select the point again."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'children')",
+    "title_en": "Error opening file",
+    "desc_en": "The program was unable to read the file structure (reading 'children').",
+    "fix_en": "Tip: The file may be damaged or saved in an incompatible version. And this happens."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'info')",
+    "title_en": "Thicken Sheet Error",
+    "desc_en": "Unable to read properties of undefined (reading 'info')",
+    "fix_en": "And this happens."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'model')",
+    "title_en": "Script glitch",
+    "desc_en": "Data access error (reading 'model').",
+    "fix_en": "Tip: Something went wrong inside the plugin. Reboot or try to select the object again."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'parentItem')",
+    "title_en": "Complete Edge Error",
+    "desc_en": "Internal script error (no parent element).",
+    "fix_en": "Tip: Typically occurs when trying to complete an edge that has already been 'lost' or deleted. Cancel the action and try again."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'position')",
+    "title_en": "OBJ export error",
+    "desc_en": "It is not possible to read the 'position' property of an undefined object.",
+    "fix_en": "Tip: Error during export. Perhaps there is 'broken' or empty geometry in the scene. Try to find and delete the problematic object before exporting."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'positions')",
+    "title_en": "Position error",
+    "desc_en": "The script was unable to read the positions of the points.",
+    "fix_en": "Tip: Another interface glitch. Deselect it and select again."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'versionId')",
+    "title_en": "Match Face Error",
+    "desc_en": "Unable to read properties of undefined (reading 'versionId')",
+    "fix_en": "And this happens."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'views')",
+    "title_en": "Fillet Shell",
+    "desc_en": "Unable to read properties of undefined (reading 'views')",
+    "fix_en": "Advice: Do not chamfer by selecting only the surface; a chamfer requires an edge."
+  },
+  {
+    "original_trigger": "Cannot set properties of undefined (setting 'state')",
+    "title_en": "LoftEdge script error",
+    "desc_en": "It is not possible to set the properties of an undefined object (setting 'state').",
+    "fix_en": "Tip: Interface or script glitch. Deselect it and try again. And this happens."
+  },
+  {
+    "original_trigger": "Could not create blend",
+    "title_en": "Failed to round",
+    "desc_en": "Failed to create chamfer/round.",
+    "fix_en": "Tip: The radius is too large or the geometry is too complex. Try decreasing the radius."
+  },
+  {
+    "original_trigger": "Could not create blends",
+    "title_en": "Failed to round",
+    "desc_en": "Failed to create chamfers.",
+    "fix_en": "Tip: The geometry in the corner is too complex or the radius is too large. Try reducing the radius or doing it in parts."
+  },
+  {
+    "original_trigger": "Deform operation failed",
+    "title_en": "Warp Error",
+    "desc_en": "The warp operation failed.",
+    "fix_en": "Tip: The geometry is too complex for this deformation, or the parameters are set incorrectly. Try simplifying the model or changing the tool settings."
+  },
+  {
+    "original_trigger": "Deleting face or faces would result in an invalid wire body",
+    "title_en": "Cannot delete",
+    "desc_en": "Removing edges will result in an invalid wire body.",
+    "fix_en": "Tip: If you remove this, you will be left with floating ribs that don't form a closed loop."
+  },
+  {
+    "original_trigger": "Did not converge",
+    "title_en": "Didn't work out",
+    "desc_en": "No mathematical solution found (Did not converge).",
+    "fix_en": "Tip: The kernel tried to calculate the shape, but got confused. This is usually a condition conflict (G1/G2) or the topology is too complex."
+  },
+  {
+    "original_trigger": "Didn't expect to get here",
+    "title_en": "Isoparam internal error",
+    "desc_en": "'I didn't expect to get here' (kernel logic error).",
+    "fix_en": "Tip: The core is in shock. Try restarting the command or changing the parameters slightly."
+  },
+  {
+    "original_trigger": "Direction incorrect for laminar edge",
+    "title_en": "Wrong direction",
+    "desc_en": "Incorrect direction for laminar (extreme) edge.",
+    "fix_en": "Tip: Often happens with Loft/Patch. Try inverting the curve (Reverse) or checking the normals."
+  },
+  {
+    "original_trigger": "ENOENT: no such file or directory, open 'C:\\Projects\\Arka.obj'",
+    "title_en": "File not found",
+    "desc_en": "Failed to open OBJ file, path does not exist.",
+    "fix_en": "Tip: Either the file is no longer there, or there are problems with the paths (check the Russian characters in the path)."
+  },
+  {
+    "original_trigger": "Edge    adjoining edge not blended",
+    "title_en": "Pairing error",
+    "desc_en": "The adjacent edge is not rounded.",
+    "fix_en": "Tip: When constructing a complex angle, you need to ensure that all converging edges have compatible fillets."
+  },
+  {
+    "original_trigger": "Edge    end boundary intersects unblended edge",
+    "title_en": "Face blend error",
+    "desc_en": "The end boundary of an edge intersects an unmixed edge",
+    "fix_en": "And this happens."
+  },
+  {
+    "original_trigger": "Edge    unblended edge overlapped by blend",
+    "title_en": "Overlap chamfer",
+    "desc_en": "The chamfer collides with the adjacent sharp edge.",
+    "fix_en": "Tip: The fillet is too wide and eats up adjacent geometry. Reduce the radius or change the order of operations."
+  },
+  {
+    "original_trigger": "Edge geometry unsuited to asymmetric chamfer ranges",
+    "title_en": "Asymmetry error",
+    "desc_en": "The rib is not suitable for an asymmetrical chamfer.",
+    "fix_en": "Tip: Try to make the chamfer symmetrical or reduce the values. Geometry resists."
+  },
+  {
+    "original_trigger": "Edge geometry unsuited to asymmetric conic ranges",
+    "title_en": "Complex asymmetry",
+    "desc_en": "The rib geometry is not suitable for asymmetrical tapered ranges.",
+    "fix_en": "Tip: Too complicated for core math. Try the symmetrical option or change the fillet type to G1/G2."
+  },
+  {
+    "original_trigger": "Edge is not isoparametric",
+    "title_en": "Align Edge Error",
+    "desc_en": "The edge is not isoparametric.",
+    "fix_en": "Tip: The tool requires the edge to follow the U or V lines of the surface. All you have to do is rebuild the surface."
+  },
+  {
+    "original_trigger": "Edge is not laminar or wire or redundant",
+    "title_en": "Dissolve error",
+    "desc_en": "It is impossible to dissolve this rib. The geometry is too complex or removal will create an 'impossible' figure.",
+    "fix_en": "Tip: Try using regular Delete (X) instead of Dissolve. Or delete adjacent faces first."
+  },
+  {
+    "original_trigger": "Edge is not planar",
+    "title_en": "The edge is not flat",
+    "desc_en": "The edge is curved in 3D.",
+    "fix_en": "Tip: The tool requires a flat (2D) edge."
+  },
+  {
+    "original_trigger": "Edges are not co-planar",
+    "title_en": "Not in the same plane",
+    "desc_en": "The ribs do not lie in the same plane (not co-planar).",
+    "fix_en": "Tip: For this operation (eg Tangent Circle), the edges must be on the same plane."
+  },
+  {
+    "original_trigger": "Edges incorrectly ordered at vertex",
+    "title_en": "Edge order error",
+    "desc_en": "Incorrect order of edges at a vertex.",
+    "fix_en": "Tip: The topology is broken. Try removing the vertex or rebuilding this corner."
+  },
+  {
+    "original_trigger": "Either the edge is too short or the tolerance is too small",
+    "title_en": "Micro fin",
+    "desc_en": "The rib is too short or the tolerance is too small.",
+    "fix_en": "Tip: You are trying to dissolve or change a microscopic segment. The kernel cannot cope with such precision."
+  },
+  {
+    "original_trigger": "Expected a Sheet",
+    "title_en": "Expected surface (Sheet)",
+    "desc_en": "The operation requires selecting a sheet body, but something else is selected.",
+    "fix_en": "Tip: Check the selection. The tool works only with surfaces (Sheet), and not with Solids (Solid) or curves."
+  },
+  {
+    "original_trigger": "Expected edge to be boundary edge",
+    "title_en": "Extend Sheet Error",
+    "desc_en": "A boundary edge was expected.",
+    "fix_en": "Tip: You are trying to pull an edge that is inside the surface, not on the edge. First cut or pick the edge."
+  },
+  {
+    "original_trigger": "Expected shell or wire",
+    "title_en": "Data type error",
+    "desc_en": "Shell or Wire was expected.",
+    "fix_en": "Tip: You are trying to apply an operation to something that is neither a body nor a curve. Check what exactly is highlighted."
+  },
+  {
+    "original_trigger": "Extruded body would protrude outside the size box",
+    "title_en": "Going beyond the world",
+    "desc_en": "The extruded body will go beyond the workspace (size box).",
+    "fix_en": "Tip: You are trying to create an object that is too large and exceeds the permissible working area (+-500m). Downsize."
+  },
+  {
+    "original_trigger": "Extrusion would produce a self intersecting surface",
+    "title_en": "Self-intersection during extrusion",
+    "desc_en": "Extrusion will create a self-intersecting surface.",
+    "fix_en": "Tip: The curve you're drawing most likely has loops or sharp corners that 'cut' into themselves when extruded. Check the curve."
+  },
+  {
+    "original_trigger": "Face    A large rho value has resulted in the blend cross section curvature being too flat compared to the underlying surface(s)",
+    "title_en": "Flat bevel (Rho)",
+    "desc_en": "A high Rho value made the bevel too flat.",
+    "fix_en": "Tip: The chamfer has degenerated into a plane and cannot be joined. Reduce the Rho(Tension) parameter."
+  },
+  {
+    "original_trigger": "Face    range of blend on face too large",
+    "title_en": "Chamfer Error",
+    "desc_en": "The blending range on the face is too large",
+    "fix_en": "Tip: Make it smaller."
+  },
+  {
+    "original_trigger": "Face    the blend has produced a self-intersecting surface",
+    "title_en": "Self-intersecting chamfer",
+    "desc_en": "The fillet created a self-intersecting surface.",
+    "fix_en": "Tip: The radius is too large, the chamfer “collides” on itself at bends. Reduce."
+  },
+  {
+    "original_trigger": "Face check has failed",
+    "title_en": "Uninstall error",
+    "desc_en": "The remaining surface test failed.",
+    "fix_en": "Tip: Removing this face breaks the topology of the body. Try removing adjacent faces or use Patch."
+  },
+  {
+    "original_trigger": "Face check fails",
+    "title_en": "Surface check error",
+    "desc_en": "Surface check failed",
+    "fix_en": "Tip: Turn on the surface points and just try to scale them to zero.\nOr if you make a Match Face error, it means that the surface is not suitable, try to simplify/rebuild the target face.\nAnd if you do DraftFace, it means the surface cannot be rotated relative to the selected surface, try a different path.\n Sometimes when you edit surface points, an error occurs, which means the surface is too complex for the kernel or intersects with a lot of things."
+  },
+  {
+    "original_trigger": "Face is self intersecting",
+    "title_en": "Self-intersection of face",
+    "desc_en": "The line crosses itself.",
+    "fix_en": "Tip: This is a 'butterfly' or fold on the surface. This needs to be removed and rebuilt (Patch/Loft)."
+  },
+  {
+    "original_trigger": "Face redundant with respect to tolerances",
+    "title_en": "Extra edge",
+    "desc_en": "The face is redundant within the tolerances.",
+    "fix_en": "Tip: An edge is so shallow or flat that the kernel considers it garbage. Remove or merge with the neighboring one."
+  },
+  {
+    "original_trigger": "Face/face check fails",
+    "title_en": "Edge check error",
+    "desc_en": "The face-to-face intersection check failed.",
+    "fix_en": "Tip: Somewhere the geometry is 'broken' or twisted. Try removing the problematic edge and closing the hole again."
+  },
+  {
+    "original_trigger": "Faces   succeeded, but a face-face inconsistency has been produced",
+    "title_en": "Topology glitch",
+    "desc_en": "The edges have been created, but there is inconsistency between them.",
+    "fix_en": "Advice: The operation was successful, but the result was 'crooked'. Check the normals and joints, there may be a gap or overlap somewhere."
+  },
+  {
+    "original_trigger": "Failed to created lofted surface",
+    "title_en": "Loft error from surfaces",
+    "desc_en": "Failed to create loft",
+    "fix_en": "Advice: Apparently the surfaces are very complex, try to loft the surfaces one at a time."
+  },
+  {
+    "original_trigger": "Failed to create swept surface",
+    "title_en": "Sweep error",
+    "desc_en": "Failed to create sweep surface.",
+    "fix_en": "Tip: The profile is too complex or the turning radius is too small, causing the surface to intersect itself. Make the path easier."
+  },
+  {
+    "original_trigger": "Failed to cut body into sections",
+    "title_en": "CUT error",
+    "desc_en": "Failed to cut the body into pieces",
+    "fix_en": "Tip: Try cutting the object differently, with a closed contour or a solid Boolean object. Sometimes the object itself is very complex and the approach can be complex."
+  },
+  {
+    "original_trigger": "Failed to complete imprint because the completion is\n not unique.",
+    "title_en": "Imprint error",
+    "desc_en": "The print could not be completed with inconclusive results.",
+    "fix_en": "Tip: The projection ends up in an 'unclear' place (for example, exactly on a seam or edge). Move it a little."
+  },
+  {
+    "original_trigger": "Failed to converge to a single face solution; this status may be returned when using either the PK_fill_hole_opt_perf_c or PK_fill_hole_opt_quality_c",
+    "title_en": "Hole filling error",
+    "desc_en": "Could not find a solution in the form of one face.",
+    "fix_en": "Tip: The core was unable to cover the hole with one solid surface. Try using a different method (like Loft) or breaking the hole into simpler pieces."
+  },
+  {
+    "original_trigger": "Failed to extend BCurve",
+    "title_en": "Extend error",
+    "desc_en": "Failed to extend B-curve.",
+    "fix_en": "Tip: The mathematics of this curve does not allow it to be extended correctly. Try finishing it by hand."
+  },
+  {
+    "original_trigger": "Failed to extend the body",
+    "title_en": "Extend error",
+    "desc_en": "Failed to extend the body.",
+    "fix_en": "Tip: The complex curvature at the edge does not allow you to build a continuation. Try it manually (Loft/Extrude)."
+  },
+  {
+    "original_trigger": "Failed to find low point on the curve",
+    "title_en": "Minimum error",
+    "desc_en": "The lowest point on the curve could not be found.",
+    "fix_en": "Tip: Math glitch. Try turning or changing the curve a little."
+  },
+  {
+    "original_trigger": "Failed to fit a surface to the faces.",
+    "title_en": "Join Faces error",
+    "desc_en": "Failed to fit the surface to the faces.",
+    "fix_en": "Tip: The geometry is too 'crooked' or the gaps are too large. Try Loft or Patch."
+  },
+  {
+    "original_trigger": "Failed to handle non-G1 path",
+    "title_en": "Path is not G1",
+    "desc_en": "Failed to process path without G1 continuity (tangency).",
+    "fix_en": "Tip: The path for the operation (eg Sweep) should be smooth, without sharp corners. Use Fillet or Rebuild to smooth out the corners of the path."
+  },
+  {
+    "original_trigger": "Failed to locate geometry for edge",
+    "title_en": "Edge error",
+    "desc_en": "Could not find geometry for edge",
+    "fix_en": "And this happens."
+  },
+  {
+    "original_trigger": "Failed to locate geometry for face",
+    "title_en": "Loss of geometry",
+    "desc_en": "Failed to find geometry for face.",
+    "fix_en": "Tip: The edge exists in the topology, but is physically lost. Try Rebuild or delete and close the hole again."
+  },
+  {
+    "original_trigger": "Failed to locate geometry for vertex",
+    "title_en": "Geometry error",
+    "desc_en": "Could not find geometry for vertex",
+    "fix_en": "Advice: Look better."
+  },
+  {
+    "original_trigger": "Failed to patch hole",
+    "title_en": "Error Patch",
+    "desc_en": "Couldn't patch the hole.",
+    "fix_en": "Tip: The outline of the hole is too crooked or open. Check the edges."
+  },
+  {
+    "original_trigger": "Failed to project curve.",
+    "title_en": "Projection failed",
+    "desc_en": "Failed to project curve.",
+    "fix_en": "Tip: The curve misses the target or the surface is too difficult. Check the angle and direction of projection."
+  },
+  {
+    "original_trigger": "Fault detected in a guide wire. This typically means the faulty guide wire is not touching each profile, or that the guide wire has a corner (g1 discontinuity).",
+    "title_en": "Guide Error",
+    "desc_en": "Problem with the Guide. Either it does not touch the profiles, or it has an acute angle (gap G1).",
+    "fix_en": "Tip: The guide should be smooth and touch all profiles. Check the joints."
+  },
+  {
+    "original_trigger": "Fault detected in generated body",
+    "title_en": "Body with error",
+    "desc_en": "A defect has been detected in the generated body.",
+    "fix_en": "Tip: The operation completed, but the result contains topology errors. Try changing the settings."
+  },
+  {
+    "original_trigger": "Fewer than 2 positions for blend parameters have been supplied.",
+    "title_en": "Chamfer parameters error",
+    "desc_en": "Less than 2 positions specified for mixing parameters.",
+    "fix_en": "Tip: For a variable chamfer, you need at least two points (start and end). Add another one."
+  },
+  {
+    "original_trigger": "Filed to offset the face or the face. Likely causes are self intersection or regions of tight curvature on offset surfaces. provide the geometry for the supplied edges.",
+    "title_en": "Face offset error",
+    "desc_en": "Failed to move edge. Probable causes: self-intersection or areas with high curvature.",
+    "fix_en": "Tip: Reduce the offset distance. If there are very sharp bends on the surface, the kernel cannot build the correct offset."
+  },
+  {
+    "original_trigger": "Gap in supplied boundary edges",
+    "title_en": "Hole in the circuit",
+    "desc_en": "Gap in boundary ribs.",
+    "fix_en": "Tip: The circuit is not closed. Find the gap and connect (Join) or extend the curves."
+  },
+  {
+    "original_trigger": "General patterning failure.",
+    "title_en": "Array failure",
+    "desc_en": "General pattern creation error.",
+    "fix_en": "Tip: The array was not built. The geometry may be too complex or the copies may be intersecting in an unacceptable way."
+  },
+  {
+    "original_trigger": "Geometry could not be extended",
+    "title_en": "Cut/Extend error",
+    "desc_en": "The geometry could not be extended to the target.",
+    "fix_en": "Tip: Your 'knife' doesn't reach the object or the shape is too tricky. Extend the cutting object manually before surgery."
+  },
+  {
+    "original_trigger": "Geometry is invalid",
+    "title_en": "Broken geometry",
+    "desc_en": "The geometry is marked as invalid.",
+    "fix_en": "Tip: The object is broken at the core level. Rebuild can help, but not always. Sometimes it's easier to redo it."
+  },
+  {
+    "original_trigger": "Given combination of reference entities currently not supported",
+    "title_en": "Unsupported combination",
+    "desc_en": "This combination of reference objects is not yet supported.",
+    "fix_en": "Tip: You are trying to crossbreed a snake with a hedgehog. Try using other anchors or objects."
+  },
+  {
+    "original_trigger": "Group # has no child set",
+    "title_en": "Dissolve: Empty Group",
+    "desc_en": "The group has no child elements.",
+    "fix_en": "Tip: You are probably trying to dissolve a group (folder) that is already empty or contains incorrect data. Check the contents of the group in the object tree."
+  },
+  {
+    "original_trigger": "Guide wire vertices do not intersect with profile vertices correctly",
+    "title_en": "Vertex mismatch",
+    "desc_en": "Guide vertices do not intersect with profile vertices correctly.",
+    "fix_en": "Tip: The docking points are not the same. Make sure the guide comes out straight from the corner of the profile if required."
+  },
+  {
+    "original_trigger": "Illegal combination of blend properties and/or parameters.",
+    "title_en": "Blend parameters error",
+    "desc_en": "Invalid property combination.",
+    "fix_en": "Tip: You've set something incompatible in the bevel settings. Reset or simplify."
+  },
+  {
+    "original_trigger": "Implied negative distance from the axis.",
+    "title_en": "Negative distance from axis",
+    "desc_en": "A negative distance from the axis is assumed.",
+    "fix_en": "Tip: During the rotation operation (Revolve), the profile intersects the rotation axis, which is unacceptable. Move the profile away from the axis."
+  },
+  {
+    "original_trigger": "Incompatible options specified as follows: - a face appears in 'offset_faces' and in\n 'pierce_faces'\n - a face appears in 'local_faces' and in\n `pierce faces'\n - a face appears in 'offset_faces' and in\n 'local_faces' when using exclude option\n - PK_hollow_local_none_c and\n 'n_local_faces' > 0\n - PK_hollow_local_add_c and\n 'n_local_faces' = 0\n - PK_hollow_local_exclude_c and\n 'n_local_faces' = 0",
+    "title_en": "Conflict Hollow",
+    "desc_en": "Incompatible options: the face is specified simultaneously in different lists (offset/pierce/local).",
+    "fix_en": "Advice: You are trying to remove and leave the same edge. Check the selection of faces."
+  },
+  {
+    "original_trigger": "Inconsistent arguments, or internal error",
+    "title_en": "Inconsistent arguments",
+    "desc_en": "Internal kernel error or incorrect parameters.",
+    "fix_en": "Tip: The kernel is shocked by your settings. Try changing the tool parameters or reselecting the objects."
+  },
+  {
+    "original_trigger": "Inconsistent directions of loops of curves",
+    "title_en": "Curve direction error",
+    "desc_en": "The directions of the contours of the curves do not coincide.",
+    "fix_en": "Tip: You are trying to connect or loft curves that point in different directions. Select the curve and give it Reverse."
+  },
+  {
+    "original_trigger": "Internal algorithm failure",
+    "title_en": "Algorithm failure",
+    "desc_en": "Internal kernel algorithm error.",
+    "fix_en": "Advice: The core stumbled. Try changing the parameters a little, moving the model or restarting the command."
+  },
+  {
+    "original_trigger": "Internal evaluator failure",
+    "title_en": "Computer failure",
+    "desc_en": "Internal failure of the kernel math computer.",
+    "fix_en": "Tip: Geometry broke the brains of the program. Try rebuilding the problem area or doing a Rebuild."
+  },
+  {
+    "original_trigger": "Invalid argument 'SourceFace'",
+    "title_en": "Invalid argument 'SourceFace'",
+    "desc_en": "An invalid 'SourceFace' argument was passed.",
+    "fix_en": "Tip: Internal error. The tool was unable to determine the source face for the operation. Try selecting the objects again."
+  },
+  {
+    "original_trigger": "Invalid face profile: produces multiple sheets",
+    "title_en": "Invalid profile (LoftSurface)",
+    "desc_en": "The operation creates several separate surfaces instead of one.",
+    "fix_en": "Tip: The profile for the operation intersects itself or has breaks. Make the profile outline uniform and closed."
+  },
+  {
+    "original_trigger": "Invalid loft profile",
+    "title_en": "Loft profile error",
+    "desc_en": "Invalid profile for loft.",
+    "fix_en": "Tip: The profile must be correct (without self-intersections). If it is Solid-loft, the profiles must be closed."
+  },
+  {
+    "original_trigger": "Invalid number of faces: #",
+    "title_en": "Invalid Face Count",
+    "desc_en": "The operation does not support this number of faces.",
+    "fix_en": "Tip: Select the exact number of faces required by the tool. If many faces are selected, process them in smaller batches."
+  },
+  {
+    "original_trigger": "Invalid offset value",
+    "title_en": "Offset Error",
+    "desc_en": "Invalid offset value.",
+    "fix_en": "Tip: Most likely, an offset of this magnitude turns the curve or surface into itself. Decrease the value."
+  },
+  {
+    "original_trigger": "Invalid or unsuitable sweep path",
+    "title_en": "Bad way",
+    "desc_en": "Invalid or inappropriate path for Sweep.",
+    "fix_en": "Advice: The path is too broken or has self-intersections."
+  },
+  {
+    "original_trigger": "Invalid precondition",
+    "title_en": "Conditions error",
+    "desc_en": "Invalid precondition.",
+    "fix_en": "Tip: There is something wrong with the source data. Check what exactly is highlighted and whether it is suitable for the operation."
+  },
+  {
+    "original_trigger": "Invalid selection",
+    "title_en": "Selection error",
+    "desc_en": "Wrong choice.",
+    "fix_en": "Tip: For this command you need to choose something else. Read the tips at the bottom of the screen."
+  },
+  {
+    "original_trigger": "Invalid slot: expected # wires, got #",
+    "title_en": "Invalid Wire Count",
+    "desc_en": "The tool received a different number of curves (wires) than it expects.",
+    "fix_en": "Tip: Check your selection. The tool usually works strictly with a pair of curves; deselect the extra ones."
+  },
+  {
+    "original_trigger": "Invalid state transition",
+    "title_en": "Move Face operation failed",
+    "desc_en": "Invalid state transition.",
+    "fix_en": "Advice: The program is confused by your actions. Cancel and try again."
+  },
+  {
+    "original_trigger": "Invalid state transition: [2, aborting-commit] -> [1, committed]",
+    "title_en": "Status Error (Scale)",
+    "desc_en": "Invalid state transition.",
+    "fix_en": "Tip: An internal error occurred while performing the operation. It looks like it crashed in the middle of the process. Try undoing the action and repeating it."
+  },
+  {
+    "original_trigger": "Invalid status: 24893",
+    "title_en": "Unknown kernel status (24893)",
+    "desc_en": "Internal error. The kernel returned an invalid status (24893).",
+    "fix_en": "Tip: Specific math glitch. Try changing the parameters a little or rearranging the geometry."
+  },
+  {
+    "original_trigger": "Knot set is not monotonic increasing",
+    "title_en": "Knots Error",
+    "desc_en": "The set of nodes does not increase monotonically.",
+    "fix_en": "Tip: The math of the curve is broken. Do a Rebuild."
+  },
+  {
+    "original_trigger": "Knife target is undefined",
+    "title_en": "Knife error",
+    "desc_en": "It is not clear what to cut (Knife target is undefined).",
+    "fix_en": "Tip: First select the body you want to cut, and then use the tool."
+  },
+  {
+    "original_trigger": "Line and edge are not co-planar",
+    "title_en": "Not in the same plane",
+    "desc_en": "The line and the edge do not lie in the same plane.",
+    "fix_en": "Tip: For this operation, the selected line and edge must be in the same plane. Check their position in space."
+  },
+  {
+    "original_trigger": "Lofted body has an invalid contact between two of its faces, edges, or vertices",
+    "title_en": "Incorrect contact in Loft",
+    "desc_en": "The constructed body (Loft) has an invalid intersection between faces or vertices.",
+    "fix_en": "Tip: The loft profiles are too different or the guides twist the shape into itself. Simplify the task."
+  },
+  {
+    "original_trigger": "Lofted body has self intersection in at least one of its geometries",
+    "title_en": "Loft intersect",
+    "desc_en": "Loft has self-intersection in at least one of its geometries",
+    "fix_en": "Advice: Be careful!"
+  },
+  {
+    "original_trigger": "Loop is outside face",
+    "title_en": "Past the cash register",
+    "desc_en": "The outline is outside the edge.",
+    "fix_en": "Tip: You're trying to project or cut something that doesn't hit the surface at all."
+  },
+  {
+    "original_trigger": "Low must be less than High",
+    "title_en": "Invalid range",
+    "desc_en": "The lower value ('Low') must be less than the upper value ('High').",
+    "fix_en": "Tip: You entered an incorrect range of values. Make sure the first number is less than the second."
+  },
+  {
+    "original_trigger": "Mixture of sheet and solid tool bodies",
+    "title_en": "Mixture of sheets and solids",
+    "desc_en": "In the tools, both sheet (Sheet) and solid (Solid) bodies are selected at the same time.",
+    "fix_en": "Tip: For Boolean operations, do not mix types. Choose either only surfaces or only solids."
+  },
+  {
+    "original_trigger": "More than one loop of edge geometry",
+    "title_en": "More than one circuit",
+    "desc_en": "The rib geometry consists of several contours.",
+    "fix_en": "Tip: This operation requires one closed edge loop. You have selected several unrelated paths."
+  },
+  {
+    "original_trigger": "Must select a face",
+    "title_en": "Select a face",
+    "desc_en": "You need to select a surface.",
+    "fix_en": "Tip: For this operation, we need to specify which face we are applying the action to."
+  },
+  {
+    "original_trigger": "No coincident edges could be found.",
+    "title_en": "Join Sheets error",
+    "desc_en": "No matching edges found.",
+    "fix_en": "Tip: The surfaces you are trying to stitch do not touch each other. Use Match Face or move them closer."
+  },
+  {
+    "original_trigger": "No node selected",
+    "title_en": "Material error",
+    "desc_en": "The node is not selected.",
+    "fix_en": "Tip: First choose an object, and then throw material on it."
+  },
+  {
+    "original_trigger": "No suitable fill method exists",
+    "title_en": "Nothing to fill",
+    "desc_en": "No suitable filling method found.",
+    "fix_en": "Tip: The hole is too tricky. Try breaking it down into several simple parts or use Loft instead of Patch."
+  },
+  {
+    "original_trigger": "No valid transformations found.",
+    "title_en": "No transformations",
+    "desc_en": "No valid transformations found.",
+    "fix_en": "Tip: There doesn't seem to be anything to move or change."
+  },
+  {
+    "original_trigger": "Not a valid ID",
+    "title_en": "ID error",
+    "desc_en": "Invalid ID.",
+    "fix_en": "And this happens. System glitch, try canceling and repeating."
+  },
+  {
+    "original_trigger": "Not permitted to evaluate outside of range",
+    "title_en": "Out of range",
+    "desc_en": "A calculation attempt was made outside the allowed range.",
+    "fix_en": "Tip: You are trying to get data where there is no geometry anymore. Don't go beyond the boundaries of the curve/surface."
+  },
+  {
+    "original_trigger": "Number of edges must be even",
+    "title_en": "Odd number",
+    "desc_en": "The number of edges must be even.",
+    "fix_en": "Tip: Align Edge aligns edges in pairs. Select an even number."
+  },
+  {
+    "original_trigger": "Offset lies entirely outside body",
+    "title_en": "Offset flew away",
+    "desc_en": "The displacement is completely outside the body.",
+    "fix_en": "Tip: The offset value is set such that the result does not intersect with the original at all or is turned inside out."
+  },
+  {
+    "original_trigger": "Offset operation failed",
+    "title_en": "Offset failed",
+    "desc_en": "The offset operation failed.",
+    "fix_en": "Tip: Standard offset problem. Either the distance is too large, or the geometry is complex and turns inside out."
+  },
+  {
+    "original_trigger": "Offsetting failure",
+    "title_en": "Offset error",
+    "desc_en": "Offset failure.",
+    "fix_en": "Tip: Offset failed. Either a complex shape, or too much distance, which turns the geometry inside out."
+  },
+  {
+    "original_trigger": "Only curves can be flattened",
+    "title_en": "Scale Item",
+    "desc_en": "Only curves can be flattened",
+    "fix_en": "Tip: Turn on the surface points and just try to scale them to zero.."
+  },
+  {
+    "original_trigger": "Operation failed",
+    "title_en": "Operation failed",
+    "desc_en": "Operation failed",
+    "fix_en": "SNAKE? SNAKE!? SNAAAAKE!"
+  },
+  {
+    "original_trigger": "Operation has no effect",
+    "title_en": "No effect",
+    "desc_en": "The operation did not change the geometry.",
+    "fix_en": "Tip: The curves may already be connected or the action duplicates the current state."
+  },
+  {
+    "original_trigger": "Operation has resulted in face/face inconsistency",
+    "title_en": "Dissolve error",
+    "desc_en": "The operation resulted in a discrepancy between the faces.",
+    "fix_en": "Tip: Dissolving an edge caused adjacent faces to 'break' or overlap each other. Try deleting the entire face (Delete) instead of dissolving the edge."
+  },
+  {
+    "original_trigger": "Overlapping blends",
+    "title_en": "Chamfer conflict",
+    "desc_en": "The fillets overlap each other (Overlapping blends).",
+    "fix_en": "Advice: You have a mess of radii there, they intersect. Reduce the size or spread out operations over time."
+  },
+  {
+    "original_trigger": "PK_BODY_make_swept_body_2 suffered an internal algorithmic failure.",
+    "title_en": "Sweep Internal Failure",
+    "desc_en": "The kernel suffered an algorithmic crash when creating Sweep.",
+    "fix_en": "Tip: The path or profile is too rigid for the core. Simplify curves."
+  },
+  {
+    "original_trigger": "PK_EDGE_delete",
+    "title_en": "Kernel error",
+    "desc_en": "The operation is not supported by the kernel (PK_ERROR_not_implemented).",
+    "fix_en": "Tip: The geometry is too complex for this operation. Try simplifying the form or doing the action in parts."
+  },
+  {
+    "original_trigger": "Patterned body is invalid.",
+    "title_en": "Array Error (Pattern)",
+    "desc_en": "The body created by the array is incorrect.",
+    "fix_en": "Tip: Array instances intersect in such a way that the kernel cannot process them correctly. Change the distance or quantity."
+  },
+  {
+    "original_trigger": "Periodic surface is not smooth at the seam",
+    "title_en": "The seam is not smooth",
+    "desc_en": "A periodic (closed) surface is not smooth at the seam.",
+    "fix_en": "Tip: A closed surface (such as a cylinder) has a tangent gap at the seam. This may interfere with some operations. Try to Rebuild the surface."
+  },
+  {
+    "original_trigger": "Positions for blend parameters not given at the start and/or end of an open chain,\n or more than one parameter located at the\n start/end of an open chain.",
+    "title_en": "Chamfer parameters error",
+    "desc_en": "No parameters were specified at the start or end of an open edge chain.",
+    "fix_en": "Tip: With a variable radius, you need to explicitly specify the values ​​​​at the ends of the chain."
+  },
+  {
+    "original_trigger": "Replace face operation failed",
+    "title_en": "Face replacement error",
+    "desc_en": "The face replacement operation was unsuccessful.",
+    "fix_en": "Tip: The new face could not correctly 'fit' into the place of the old one. Make sure the new surface completely covers the old one and has the correct boundaries."
+  },
+  {
+    "original_trigger": "Result tolerance of edge exceeds its original and operational tolerances.",
+    "title_en": "Surface movement error",
+    "desc_en": "The resulting rib tolerance exceeds the original and operational tolerances.",
+    "fix_en": "Advice: This happens when the surface does not understand which edge is defined."
+  },
+  {
+    "original_trigger": "Result tolerance of vertex exceeds its original and operational tolerances.",
+    "title_en": "Tolerance error",
+    "desc_en": "The tolerance on the vertex result exceeds the original and working tolerances.",
+    "fix_en": "And this happens."
+  },
+  {
+    "original_trigger": "Resulting body would become general.",
+    "title_en": "The body will become General",
+    "desc_en": "The result of the operation will turn the body into a General type (not Solid/Sheet).",
+    "fix_en": "Tip: The operation breaks the Manifold topology. The kernel refuses to do this so as not to break the model."
+  },
+  {
+    "original_trigger": "SP curve basis surface differs from 'face's surface.",
+    "title_en": "Mismatch of base surfaces",
+    "desc_en": "The base surface of the curve on the surface (SP curve) is different from the surface of the face.",
+    "fix_en": "Tip: Internal error. The curve that must lie on the face is mathematically defined on another surface. Try recreating the curve."
+  },
+  {
+    "original_trigger": "Select a vertex on a single edge",
+    "title_en": "Vertex selection (AlignVertex)",
+    "desc_en": "Select a vertex on a single edge.",
+    "fix_en": "Advice: You highlighted something wrong. We need exactly one point on one edge."
+  },
+  {
+    "original_trigger": "Select endpoints of two open curves",
+    "title_en": "Selecting Curve Ends (AlignVertex)",
+    "desc_en": "Select the endpoints of two open curves.",
+    "fix_en": "Tip: The tool waits for the ends of open lines. Check if your splines are closed."
+  },
+  {
+    "original_trigger": "Select two edges",
+    "title_en": "Bridge Edge",
+    "desc_en": "Select two edges.",
+    "fix_en": "Tip: For a bridge you need exactly two edges. No more, no less."
+  },
+  {
+    "original_trigger": "Sheet does not have one face",
+    "title_en": "Align Edge Error",
+    "desc_en": "The shield consists of more than one surface.",
+    "fix_en": "Tip: Align Edge works on single surfaces. If you have a composite object (Polysurface), first break it (Unjoin) or select a specific face."
+  },
+  {
+    "original_trigger": "Source edge does not have two vertices",
+    "title_en": "AlignEdge (vertex) error",
+    "desc_en": "The original edge does not have two vertices.",
+    "fix_en": "Tip: This operation requires an edge that is clearly bounded by two vertices (for example, a closed ring without a partition will not work)."
+  },
+  {
+    "original_trigger": "Spin would produce a self intersecting surface",
+    "title_en": "Self-intersection during rotation (Spin)",
+    "desc_en": "Rotation will create a self-intersecting surface.",
+    "fix_en": "Tip: When rotating, the profile intersects itself or the axis. Check the shape of the profile or move it further from the axis."
+  },
+  {
+    "original_trigger": "Supplied 'edges' don't satisfy chain topological requirements (disjoint or\n >= 3 edges in the chain share a vertex)",
+    "title_en": "Edge chain error",
+    "desc_en": "The selected edges do not form a correct chain (break or branch > 2 edges at a point).",
+    "fix_en": "Tip: The chain must be continuous and without forks. Check if you have chosen too much."
+  },
+  {
+    "original_trigger": "Supplied edges are not smoothly connected",
+    "title_en": "Tangency break",
+    "desc_en": "The provided edges are not connected smoothly.",
+    "fix_en": "Tip: This operation requires a continuous chain (G1/G2). Check the joints, make a Join or Bridge Curve."
+  },
+  {
+    "original_trigger": "Surface fails to pass checks",
+    "title_en": "Surface failed testing",
+    "desc_en": "The surface has not passed internal validation tests.",
+    "fix_en": "Tip: The surface geometry is 'broken'. Try using Rebuild or rebuilding it again."
+  },
+  {
+    "original_trigger": "Surface not suitable",
+    "title_en": "Unsuitable surface",
+    "desc_en": "The selected surface is not suitable for this operation.",
+    "fix_en": "Tip: The surface is too difficult, 'broken' or not of the type expected by the tool. Try to rebuild it (Rebuild)."
+  },
+  {
+    "original_trigger": "Sweep along closed path with torsion does not close: end profile rotates such that it is not within tolerance of the start profile.  Returned body consists of profiles at start and end of sweep, instead of failed swept body.",
+    "title_en": "Breaking a closed Sweep",
+    "desc_en": "Pulling along a closed path does not converge: due to twisting, the final profile does not coincide with the initial one. Only profiles have been created.",
+    "fix_en": "Advice: The path is too winding and the profile 'twists' without getting to the beginning. Try changing the Alignment parameters or splitting the path."
+  },
+  {
+    "original_trigger": "Swept body has an invalid contact between two of its faces, edges, or vertices.",
+    "title_en": "Invalid contact in Sweep",
+    "desc_en": "The body obtained by the Sweep operation has unacceptable contact between its elements (faces, edges, vertices).",
+    "fix_en": "Tip: Sweep geometry 'crashes' into itself. This often happens at sharp turns in the path. Try reducing the profile size or smoothing the path."
+  },
+  {
+    "original_trigger": "Swept body has self intersection in at least one of its geometries.",
+    "title_en": "Self-intersection Sweep",
+    "desc_en": "Sweep's body crosses itself.",
+    "fix_en": "Tip: The profile is too large for such a bend in the path. Reduce the profile or smooth the path."
+  },
+  {
+    "original_trigger": "Target entity cannot bound the regions modified by operations such as extension",
+    "title_en": "Target cannot restrict region",
+    "desc_en": "The target cannot restrict areas modified by operations (for example, Cut/Extend).",
+    "fix_en": "Tip: Your 'knife' does not completely intersect the object. Make sure the cutting geometry extends beyond the target."
+  },
+  {
+    "original_trigger": "The application has supplied an invalid parameter spine. An associated value may be returned in is unsuitable.",
+    "title_en": "Invalid parameter 'ridge'",
+    "desc_en": "The application provided an invalid 'spine' parameter.",
+    "fix_en": "Tip: Internal error. The data passed to the kernel for construction is incorrect. Try restarting the operation with different parameters."
+  },
+  {
+    "original_trigger": "The application has supplied an invalid range definition.",
+    "title_en": "Range error",
+    "desc_en": "The application passed an incorrect range definition.",
+    "fix_en": "Tip: Internal parameter error. Try resetting the tool or restarting the operation."
+  },
+  {
+    "original_trigger": "The application has supplied asymmetric ranges which are inconsistent with the underlying geometry.",
+    "title_en": "Asymmetry error",
+    "desc_en": "Asymmetrical ranges are not compatible with the underlying geometry.",
+    "fix_en": "Tip: The geometry does not allow for such an asymmetrical shift or chamfer. Reduce the values ​​or do it symmetrically."
+  },
+  {
+    "original_trigger": "The application has supplied inconsistent data.",
+    "title_en": "Conflicting data",
+    "desc_en": "The application provided the kernel with incompatible data.",
+    "fix_en": "Tip: There is a conflict in the operation parameters. Reset the tool settings or select objects again."
+  },
+  {
+    "original_trigger": "The application has supplied insufficient data to define a blend.",
+    "title_en": "Not enough data",
+    "desc_en": "The application does not have enough data to create a fillet.",
+    "fix_en": "Tip: The selected faces may not intersect or the radius may be too large."
+  },
+  {
+    "original_trigger": "The blend could not be created for an unspecified reason.",
+    "title_en": "Chamfer Error",
+    "desc_en": "The fillet could not be created for an unknown reason.",
+    "fix_en": "Advice: I just couldn’t do it. Try a different radius, order of operations, or type of connection.\nYou are probably trying to make a FullRound, but there is not enough space for the fillet or the lines are too deviated to create a cylinder/cone/donut"
+  },
+  {
+    "original_trigger": "The blend could not be created.",
+    "title_en": "Chamfer/Fillet Error",
+    "desc_en": "Failed to create transition (Blend).",
+    "fix_en": "Tip: The geometry is too complex or the radius is too large for the location. Try less or do it in parts."
+  },
+  {
+    "original_trigger": "The blend has not succeeded. It was possible to create the blend surface, but not attach them to the walls.",
+    "title_en": "Surface Bridge Error",
+    "desc_en": "The blend failed. Bridge probably didn't understand where the rib led.",
+    "fix_en": "Tip: You can create a bridge surface, but disable Trim walls, or increase Propagate to 1"
+  },
+  {
+    "original_trigger": "The blend has partially succeeded. Blend sheet bodies have been created. The walls have not been modified. The associated data is a vector in 'points' and topological entities in 'topols'. These indicate the region where the blend failed.",
+    "title_en": "Partial success of chamfer",
+    "desc_en": "The chamfer is built, but not sewn (partial success).",
+    "fix_en": "Tip: The kernel created the fillet surface, but was unable to cut it into the body correctly. Try reducing the radius or doing Trim/Join manually."
+  },
+  {
+    "original_trigger": "The blend sheet(s) intersect one another and hence could not be attached. The associated data is a vector in 'points' and topological entities in 'topols'. These indicate which sheet(s) clashed and a point at which they clashed.",
+    "title_en": "Intersection of fillet surfaces",
+    "desc_en": "Fillet surfaces intersect each other and cannot be joined.",
+    "fix_en": "Tip: The fillets are too large and overlap each other. Reduce the radii or change the order in which they are created."
+  },
+  {
+    "original_trigger": "The blend sheet(s) intersect one another and hence could not be attached. The associated data is a vector in 'points' and topological tags in 'topols' These indicate which sheet(s) clashed and the point at which they clashed.",
+    "title_en": "Intersection of fillet surfaces",
+    "desc_en": "Fillet surfaces intersect each other and therefore cannot be joined.",
+    "fix_en": "Tip: The fillets are too large and overlap each other. Reduce the radii or change the order in which they are created to avoid conflict."
+  },
+  {
+    "original_trigger": "The boolean failed.",
+    "title_en": "Boolean broke",
+    "desc_en": "The subtraction/addition operation failed.",
+    "fix_en": "Tip: Classic. Check for coplanar faces, inverted normals, or just move the object slightly to the side. \nAlso check that the objects are solid when added."
+  },
+  {
+    "original_trigger": "The boolean succeeded, however there was no interaction between any of the target and tool entities. This means that, taking the material side settings into account, none of the target and tool entities clashed with one another. Also, none of the resulting entities contain solid regions with bounding shells that come from more than one of any of the target or tool entities.",
+    "title_en": "Bulean idle",
+    "desc_en": "The operation was completed, but the objects did not even touch each other.",
+    "fix_en": "Tip: You are trying to subtract or add objects that do not intersect in space. Move them closer."
+  },
+  {
+    "original_trigger": "The edges do not all belong to a single body",
+    "title_en": "Ribs from different bodies",
+    "desc_en": "The selected edges do not belong to the same body.",
+    "fix_en": "Tip: For this operation, all selected edges must belong to the same object. Check your selection."
+  },
+  {
+    "original_trigger": "The entity may not own an attribute with the given definition",
+    "title_en": "Attribute error",
+    "desc_en": "An object cannot own an attribute with this definition.",
+    "fix_en": "Tip: Internal kernel error. It looks like there is a data conflict associated with the geometry. Try recreating the problematic object."
+  },
+  {
+    "original_trigger": "The face normal direction is incompatible with the given constraints.",
+    "title_en": "Sharp Edge/Zero Tangent Error",
+    "desc_en": "The direction of the face normal is inconsistent with the given constraints.",
+    "fix_en": "Tip: Usually this is a complaint that your edge cannot be made higher than G0."
+  },
+  {
+    "original_trigger": "The function did not attempt to fit the input faces, due to\n problems with the input faces. One\n or more Reports will be generated,\n describing the problems. Reports\n may be of the following types:\n PK_REPORT_3_sharp_eds_c\n PK_REPORT_3_tight_curvature_c",
+    "title_en": "Problem with faces (Join Faces)",
+    "desc_en": "Failed to fit input edges (sharp edges or too much curvature).",
+    "fix_en": "Tip: The input faces are too complex or form sharp corners. Try simplifying the geometry or using a different method."
+  },
+  {
+    "original_trigger": "The input faces are not from same body. If you are trying to join two sheet bodies, select both bodies and join them.",
+    "title_en": "Join Faces error",
+    "desc_en": "The input faces belong to different bodies.",
+    "fix_en": "Tip: If you are trying to stitch two sheet bodies, select both entire bodies and press Join (J). You cannot stitch individual faces of different objects without combining them."
+  },
+  {
+    "original_trigger": "The input faces do not form a single connected set.",
+    "title_en": "The edges are not together",
+    "desc_en": "The input faces do not form a single connected set.",
+    "fix_en": "Tip: The selected faces must touch each other. There's a gap somewhere."
+  },
+  {
+    "original_trigger": "The magnitude of an input vector is zero",
+    "title_en": "Null vector",
+    "desc_en": "The length of the vector is zero.",
+    "fix_en": "Tip: Are you trying to extrude or move to 0mm? The kernel doesn't like this. Set at least some value."
+  },
+  {
+    "original_trigger": "The specified interval extends beyond the curve's parameter range.",
+    "title_en": "Going beyond the curve",
+    "desc_en": "The specified interval is outside the range of curve parameters.",
+    "fix_en": "Tip: You are trying to cut or extend a curve further than it mathematically exists."
+  },
+  {
+    "original_trigger": "The supplied or edge tolerance is too large compared to the blend radius",
+    "title_en": "Radius less than tolerance",
+    "desc_en": "The edge tolerance is too large compared to the fillet radius.",
+    "fix_en": "Tip: Your chamfer radius is less than the error of the model itself. Increase the radius or do a Rebuild."
+  },
+  {
+    "original_trigger": "The supplied or edge tolerance is too large compared to the given ranges",
+    "title_en": "Tolerance problem",
+    "desc_en": "The fin tolerance is too large compared to the specified ranges.",
+    "fix_en": "Tip: The model is 'dirty'. Try doing a Rebuild on curves or surfaces before surgery."
+  },
+  {
+    "original_trigger": "The twist value is invalid. If the path is closed, the twist value must be a multiple of\n 360 degrees.",
+    "title_en": "Incorrect twist value",
+    "desc_en": "Invalid curl value. If the path is closed, the value must be a multiple of 360 degrees.",
+    "fix_en": "Tip: When twisting along a closed path (such as a Sweep), the resulting twist must be complete for the geometry to converge on itself. Use values ​​of 360, 720, etc."
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g0 and a g1 constraint. Probably the input geometry and boundary constraints are incompatible.",
+    "title_en": "Problem G0 and G1",
+    "desc_en": "Can't connect or align tangently.",
+    "fix_en": "Tip: Geometry resists. Try to simplify things or use Loft with fewer restrictions."
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g0 and a g2 constraint. Probably the input geometry and boundary constraints are incompatible.",
+    "title_en": "Problem G0 and G2",
+    "desc_en": "The position (G0) and curvature (G2) conditions could not be met.",
+    "fix_en": "Advice: You want to close the hole and get perfect smoothness (G2), but the geometry resists. Reduce requirements to G1."
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g0 constraint. Probably the input geometry and boundary constraints are incompatible.",
+    "title_en": "Problem G0 (Position)",
+    "desc_en": "The edges cannot be joined (gap).",
+    "fix_en": "Tip: The edges are too far apart. Move them closer by hand before stitching."
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g0, a g1, and a g2 constraint. Probably the input geometry and boundary constraints are incompatible.",
+    "title_en": "Complete failure (G0-G2)",
+    "desc_en": "None of the conditions (position, tangency, curvature) could be met.",
+    "fix_en": "Tip: Geometry and boundary conditions are incompatible. Simplify the form."
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g1 and a g2 constraint. Probably the input geometry and boundary constraints are incompatible.",
+    "title_en": "Another warning G1 with G2",
+    "desc_en": "There was a problem satisfying constraints g1 and g2. It is likely that the input geometry and boundary constraints are inconsistent.",
+    "fix_en": "Tip: There may be problems at the corners, but overall it will do just fine as a temporary surface."
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g1 constraint",
+    "title_en": "Warning G1",
+    "desc_en": "Problem executing constraint G1. It is likely that the input geometry and boundary conditions are inconsistent.",
+    "fix_en": "Tip: Try reducing the tension or changing the topology of adjacent surfaces.\n\nTip 2: You have one edge G2 there, and the second one is G1, so he’s indignant"
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g1 constraint. Probably the input geometry and boundary constraints are incompatible.",
+    "title_en": "Problem G1 (incompatibility)",
+    "desc_en": "There was a problem fulfilling the tangency constraint (G1). It is likely that the input geometry and boundary conditions are inconsistent.",
+    "fix_en": "Tip: Try reducing tension or changing the topology of adjacent surfaces."
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g2 constraint. Probably the input geometry and boundary constraints are incompatible.",
+    "title_en": "Problem G2 (Curvature)",
+    "desc_en": "Requirement G2 (Curvature) cannot be met.",
+    "fix_en": "Advice: Conditions are too harsh. Try lowering it to G1 (Tangent) or G0 (Position), or changing the shape of adjacent surfaces."
+  },
+  {
+    "original_trigger": "Tool body is also target body",
+    "title_en": "I cut myself",
+    "desc_en": "The tool and the target are one and the same body.",
+    "fix_en": "Tip: You cannot subtract an object from itself. Make a copy."
+  },
+  {
+    "original_trigger": "Too few 'positions' have been supplied",
+    "title_en": "Too few positions",
+    "desc_en": "Too few positions provided.",
+    "fix_en": "Tip: For this operation, you need to specify more points. For example, a point-to-point curve requires at least one point."
+  },
+  {
+    "original_trigger": "Too few 'positions' have been supplied to support a least square plane.",
+    "title_en": "Few points",
+    "desc_en": "There are too few points to construct the Least Square Plane.",
+    "fix_en": "Tip: A plane needs at least 3 points."
+  },
+  {
+    "original_trigger": "Too few items",
+    "title_en": "Few objects",
+    "desc_en": "There are too few elements for the operation.",
+    "fix_en": "Tip: Select more objects. This command requires at least two (or more, depending on the context)."
+  },
+  {
+    "original_trigger": "Too many derivatives requested",
+    "title_en": "Error G3",
+    "desc_en": "Too many derivatives requested",
+    "fix_en": "Advice: It is rarely possible to calculate G3 continuity on faces. Make a copy of the edge, then rebuild or RaiseDegree/Sub-d, and then do G3 from this curve."
+  },
+  {
+    "original_trigger": "Too many vertices to loft in one go. Try lofting in smaller chunks.",
+    "title_en": "Loft Error",
+    "desc_en": "There are too many vertices to loft at once. Try lofting in small pieces.",
+    "fix_en": "The most idiotic mistake I've ever seen..."
+  },
+  {
+    "original_trigger": "Total thickness is zero",
+    "title_en": "Zero thickness",
+    "desc_en": "The total thickness is zero.",
+    "fix_en": "Tip: Are you trying to make a Thicken or Shell with a null value? Add 'meat'."
+  },
+  {
+    "original_trigger": "Transform operation failed",
+    "title_en": "Transformation error",
+    "desc_en": "Failed to move/rotate/scale.",
+    "fix_en": "Tip: The object may be constrained or the geometry may be broken."
+  },
+  {
+    "original_trigger": "Transform would result in body lying outside the size box. All bodies must be within a -500m,+500m cube.",
+    "title_en": "Going beyond the world",
+    "desc_en": "The transformation will result in the body being outside the workspace. All bodies must be in a cube -500m, +500m.",
+    "fix_en": "Tip: You are trying to move or scale an object so that it is outside the acceptable working area. Check coordinates and scale."
+  },
+  {
+    "original_trigger": "Transforming edges is only possible when adjacent faces are planar, cylindrical, or conical, and the moving edge is a line or a circle",
+    "title_en": "Limiting edge movement",
+    "desc_en": "You can move edges only if the adjacent faces are flat, cylindrical or conical.",
+    "fix_en": "Tip: You are dragging an edge of a complex NURBS surface. Use control points (CV) instead of moving the edge directly."
+  },
+  {
+    "original_trigger": "Two or more edges would cross, or more than two edges would meet at a vertex when not\n allowing a general result",
+    "title_en": "Duplicate Curve And Project",
+    "desc_en": "Two or more edges intersect, or more than two edges converge at the same vertex, so there is no result",
+    "fix_en": "This means that you want to project intersecting curves or edges that are exactly underneath each other\n\nTip: You can make a copy of the silhouette so that nothing intersects or find another projection angle where the curves/edges do not visually intersect."
+  },
+  {
+    "original_trigger": "Unable to complete operation",
+    "title_en": "Error",
+    "desc_en": "Unable to complete operation",
+    "fix_en": "It's a pity."
+  },
+  {
+    "original_trigger": "Unable to find the point associated with a vertex.",
+    "title_en": "Lost Peak",
+    "desc_en": "The point associated with the vertex could not be found.",
+    "fix_en": "Advice: The geometry 'crumbled'. The vertex is in the list, but it is not in space. Rebuild or remove the problem area."
+  },
+  {
+    "original_trigger": "Unable to get new vertex point to fill a gap.",
+    "title_en": "The hole does not close",
+    "desc_en": "Failed to get a new vertex point to fill the gap.",
+    "fix_en": "Tip: The edges of the crack are too crooked or broken. Try pulling them by hand or use another method."
+  },
+  {
+    "original_trigger": "Unable to produce valid edges for offset body.",
+    "title_en": "Offset edges broken",
+    "desc_en": "Cannot create valid edges for an offset body.",
+    "fix_en": "Tip: When thickened, the edges turn to mush. Simplify the shape or reduce the thickness."
+  },
+  {
+    "original_trigger": "Unexpected token 'P', \"PS\u0000\u0000\u00003: TR\"... is not valid JSON",
+    "title_en": "Clipboard error",
+    "desc_en": "Failed to read data from buffer (not valid JSON).",
+    "fix_en": "Advice: You are trying to paste (Paste) some garbage instead of geometry. Copy the object again."
+  },
+  {
+    "original_trigger": "Unexpected token '\u0000', \"\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\"... is not valid JSON",
+    "title_en": "Clipboard error (Import)",
+    "desc_en": "Failed to read data (invalid JSON).",
+    "fix_en": "Tip: It looks like you are trying to insert damaged or empty data. Copy the desired object again."
+  },
+  {
+    "original_trigger": "Unspecified numerical problem with blend",
+    "title_en": "Mixing problem",
+    "desc_en": "Uncertain numerical problem with skew",
+    "fix_en": "Advice: Your chamfer seems to be too big, I wouldn’t delay it and go to the doctor."
+  },
+  {
+    "original_trigger": "Unsuitable continuity conditions specified on the profiles or the guides. Typically this means that specified continuity of the profiles does not match the continuity of the guides (for example, a G2 profile constraint with a G1 guide, or a G1 profile constraint with a G0 guide).",
+    "title_en": "Continuity conflict",
+    "desc_en": "The conditions of continuity of the profiles do not coincide with the guides (for example, the profile is G2, and the rail is G1).",
+    "fix_en": "Tip: Lower the requirements (G2 -> G1) or align the joint of the guides."
+  },
+  {
+    "original_trigger": "Unsupported curve type. Can only extend curves like splines and circles. Try rebuilding the curve, then try again.",
+    "title_en": "Complex curve",
+    "desc_en": "Unsupported curve type for extension.",
+    "fix_en": "Tip: Only simple lines and arcs can be extended. Do a Rebuild or convert to spline."
+  },
+  {
+    "original_trigger": "Unsupported curve type. Can only set endpoints of simple curves like splines, circles, and lines.",
+    "title_en": "Unsupported curve type",
+    "desc_en": "You can only change the end points of simple curves (splines, circles, lines).",
+    "fix_en": "Tip: You are trying to edit a complex compound curve or projection. Do Rebuild or Convert to Spline."
+  },
+  {
+    "original_trigger": "Uvbox is invalid on this surface",
+    "title_en": "UV error",
+    "desc_en": "Incorrect UV box on the surface.",
+    "fix_en": "Tip: Problem with coordinates or parameterization. Unwrap may not work."
+  },
+  {
+    "original_trigger": "Vertex  blend has illegal end boundary",
+    "title_en": "Chamfer boundary error",
+    "desc_en": "The fillet at the vertex has an invalid end boundary.",
+    "fix_en": "Tip: The geometry around the apex is too complex, there is nowhere for the chamfer to end correctly. Try to simplify the angle."
+  },
+  {
+    "original_trigger": "Vertex  boundary of hole is not smooth",
+    "title_en": "Acute angle in a hole",
+    "desc_en": "The hole boundary is not smooth (at the apex).",
+    "fix_en": "Tip: This Patch/Fill requires smooth edges (G1). Round the corners of the hole before closing."
+  },
+  {
+    "original_trigger": "Vertex  configuration of edges at vertex is too complicated",
+    "title_en": "Difficult peak",
+    "desc_en": "The configuration of the ridges at the apex is too complex.",
+    "fix_en": "Tip: Too many lines converge at one point. Simplify the topology, spread out the corners."
+  },
+  {
+    "original_trigger": "Vertex  illegal overlap on end boundary",
+    "title_en": "Hitting vertices",
+    "desc_en": "Invalid overlap of vertices on the border.",
+    "fix_en": "Tip: The vertices on the edge collide with each other. Try simplifying the angle or moving the geometry a little."
+  },
+  {
+    "original_trigger": "Vertex  more than two edges meet at vertex geometry",
+    "title_en": "The heap is small at the top",
+    "desc_en": "More than two edges converge at one vertex.",
+    "fix_en": "Tip: The topology at this point is too complex for operation. Open up the corners and simplify the geometry."
+  },
+  {
+    "original_trigger": "With the given constraints, there is no solution. That means the constraints are bad or unrealistic. In other words, if applying these constraints to a physical model, there is no solution to the physical model.",
+    "title_en": "No solution",
+    "desc_en": "With the given constraints, a solution is impossible. Physically unrealizable form.",
+    "fix_en": "Advice: You are asking for the impossible. Loosen the requirements (G2 -> G1) or change the original form."
+  },
+  {
+    "original_trigger": "XNurbs cannot satisfy the tolerance requirement.",
+    "title_en": "XNurbs error",
+    "desc_en": "The required accuracy cannot be achieved.",
+    "fix_en": "Tip: The surface turns out to be too complex. Try breaking it down into several parts or reducing the accuracy requirements."
+  },
+  {
+    "original_trigger": "`spcurve_sf->curve' would not make a valid spcurve when embedded in\n `spcurve_sf->surf'",
+    "title_en": "The curve on the surface has broken",
+    "desc_en": "The curve cannot be embedded correctly into this surface.",
+    "fix_en": "Advice: The math is too complicated. Try to re-project the curve or Rebuild the surface."
+  },
+  {
+    "original_trigger": "current edge missing from merge inputs: #",
+    "title_en": "Lost Edge",
+    "desc_en": "The current edge is missing from the merge input: the kernel lost geometry during the operation.",
+    "fix_en": "Tip: Undo and try a different approach: move by points instead of the whole edge, change the cut position, or Rebuild the faces."
+  },
+  {
+    "original_trigger": "find vectors failed",
+    "title_en": "Vector search error",
+    "desc_en": "The vectors could not be found.",
+    "fix_en": "Tip: Internal error. The instrument was unable to determine the direction for the operation. Try changing the angle or highlighting other objects."
+  },
+  {
+    "original_trigger": "invalid precondition",
+    "title_en": "Offset Curve Error",
+    "desc_en": "Invalid precondition.",
+    "fix_en": "Tip: This often happens when offseting complex curves or when offset turns the curve inside out. Try reducing the distance or simplifying the curve."
+  },
+  {
+    "original_trigger": "invalid state",
+    "title_en": "Invalid state",
+    "desc_en": "The tool has reached a dead end (invalid state).",
+    "fix_en": "Advice: Cancel the operation and start again, the kernel does not understand what you want from it."
+  },
+  {
+    "original_trigger": "invalid state. If the user did not move their mouse at all, this is ok",
+    "title_en": "No mouse movement",
+    "desc_en": "Invalid state (if the mouse didn't move, that's ok).",
+    "fix_en": "Tip: Looks like you just clicked and didn't pull. Try again and move your mouse."
+  },
+  {
+    "original_trigger": "invalid state: cancelled",
+    "title_en": "Cancel operation",
+    "desc_en": "Invalid state: cancelled.",
+    "fix_en": "Tip: It looks like the operation was interrupted halfway through. Just try again."
+  },
+  {
+    "original_trigger": "invalid state: paused",
+    "title_en": "Pause operation",
+    "desc_en": "Invalid state: paused.",
+    "fix_en": "Tip: The tool is stuck waiting. Try canceling (Esc) and trying again."
+  },
+  {
+    "original_trigger": "no factories",
+    "title_en": "Slide tool error",
+    "desc_en": "Internal error: 'no factories'.",
+    "fix_en": "Tip: The kernel was unable to create the necessary geometry to offset the edge. Try moving the edge to a different distance or simplifying the adjacent faces."
+  },
+  {
+    "original_trigger": "no profiles",
+    "title_en": "No profiles for Loft",
+    "desc_en": "No profiles have been selected for constructing the Loft surface.",
+    "fix_en": "Tip: Select at least two curves or edges to create a surface between them."
+  },
+  {
+    "original_trigger": "parent is not a sheet",
+    "title_en": "This is not a leaf",
+    "desc_en": "The parent object is not a surface (Sheet).",
+    "fix_en": "Tip: You can only Extend the edges of the surface. Make sure it's not a solid body."
+  },
+  {
+    "original_trigger": "The requested curve could not be made.",
+    "title_en": "Failed to Create Curve",
+    "desc_en": "The requested curve cannot be constructed with the current parameters.",
+    "fix_en": "Tip: Simplify the input data or check reference points. Geometry is degenerating."
+  },
+  {
+    "original_trigger": "Instance empty not found",
+    "title_en": "Empty Object Not Found",
+    "desc_en": "The target element or empty object was not found in the scene.",
+    "fix_en": "Tip: The object was already deleted or cleared. Reset selection or refresh."
+  },
+  {
+    "original_trigger": "General fault detected in end conditions",
+    "title_en": "End Conditions Fault",
+    "desc_en": "A fault occurred in the operator's end/boundary conditions.",
+    "fix_en": "Tip: Check tangency and continuity at the endpoints of the profile or guide curve."
+  },
+  {
+    "original_trigger": "Surface is not a B-spline surface",
+    "title_en": "Surface is Not a B-Spline",
+    "desc_en": "The selected surface is not a B-spline surface (BSurf).",
+    "fix_en": "Tip: This operation requires a B-Spline surface. Perform a Rebuild on the surface."
+  },
+  {
+    "original_trigger": "Distance over which profile is to be extruded is zero or negative",
+    "title_en": "Zero Extrusion Distance",
+    "desc_en": "The extrusion distance of the profile is zero or negative.",
+    "fix_en": "Tip: Enter a positive depth value for Extrude. You cannot extrude with zero thickness."
+  },
+  {
+    "original_trigger": "Rational curves are not supported",
+    "title_en": "Rational Curves Not Supported",
+    "desc_en": "This operation does not support rational curves (weighted NURBS).",
+    "fix_en": "Tip: Convert the curve to a standard B-Spline or simplify its structure (Rebuild)."
+  },
+  {
+    "original_trigger": "Cannot delete vertex on an untrimmed curve with only one segment.",
+    "title_en": "Cannot Delete Vertex",
+    "desc_en": "Cannot delete the sole vertex on a single-segment curve.",
+    "fix_en": "Tip: The curve consists of only one segment. Delete the entire curve instead."
+  },
+  {
+    "original_trigger": "Vertex does not have exactly one edge",
+    "title_en": "Invalid Vertex Selection",
+    "desc_en": "The vertex must be connected to exactly one edge (must be an endpoint).",
+    "fix_en": "Tip: You selected an intermediate vertex. Select an open endpoint instead."
+  },
+  {
+    "original_trigger": "Edge    an edge has been supplied which is not on the boundary of a hole",
+    "title_en": "Edge Not on Hole Boundary",
+    "desc_en": "The selected edge does not lie on the boundary of an open hole.",
+    "fix_en": "Tip: Capping or patching a hole requires edges that form an open boundary loop."
+  },
+  {
+    "original_trigger": "'t' at terminator of 'curve'",
+    "title_en": "Curve Parameter Error",
+    "desc_en": "Parameter t hit the terminator endpoint of the curve.",
+    "fix_en": "Tip: Sweep or Pipe along curve reached the end limit. Reduce radius or path length."
+  },
+  {
+    "original_trigger": "control point frame not found",
+    "title_en": "Control Point Frame Not Found",
+    "desc_en": "Could not determine the local coordinate frame for the control point.",
+    "fix_en": "Tip: Switch coordinate systems or recreate the control point."
+  },
+  {
+    "original_trigger": "Cannot remove all faces from body",
+    "title_en": "Cannot Remove All Faces",
+    "desc_en": "Attempting to delete all faces of a body.",
+    "fix_en": "Tip: An object needs at least one face to exist. Delete the object itself if not needed."
+  },
+  {
+    "original_trigger": "Cannot project point onto face",
+    "title_en": "Point Projection Failure",
+    "desc_en": "Could not project point onto the target face.",
+    "fix_en": "Tip: The point lies outside the face boundary or the projection vector doesn't intersect it."
+  },
+  {
+    "original_trigger": "Profile has more than one distinct boundary",
+    "title_en": "Complex Profile Boundary",
+    "desc_en": "The profile has more than one isolated boundary loop.",
+    "fix_en": "Tip: Select a single connected profile loop. This tool cannot handle multiple disjoint profiles."
+  },
+  {
+    "original_trigger": "expected single body after face deletion",
+    "title_en": "Body Split Warning",
+    "desc_en": "Face deletion splits the object into multiple separate bodies.",
+    "fix_en": "Tip: Deleting this face breaks the object apart. Separate or Unjoin them afterwards."
+  },
+  {
+    "original_trigger": "Failed to imprint at least one of 'curves'.",
+    "title_en": "Imprint Failure",
+    "desc_en": "Failed to imprint one or more curves onto the surface.",
+    "fix_en": "Tip: Ensure the curve fully projects onto the target face without overshooting its boundaries."
+  },
+  {
+    "original_trigger": "unsupported curve type for vertex extension",
+    "title_en": "Unsupported Extension Curve",
+    "desc_en": "The curve type is not supported for vertex extension.",
+    "fix_en": "Tip: Perform a Rebuild to convert the curve to a standard B-Spline."
+  },
+  {
+    "original_trigger": "Other failure of the imprint completion algorithm.",
+    "title_en": "Imprint Algorithm Failure",
+    "desc_en": "Internal failure during the imprint completion algorithm.",
+    "fix_en": "Tip: The algorithm got confused by intersections. Try imprinting curves one by one."
+  },
+  {
+    "original_trigger": "Supplied/existing curve cannot be used for edge",
+    "title_en": "Unusable Edge Curve",
+    "desc_en": "The specified curve cannot be used as a valid edge.",
+    "fix_en": "Tip: Curve geometry is degenerate or doesn't match surface boundary limits."
+  },
+  {
+    "original_trigger": "The general wire supporting body supplied in `supporting bodies' does not meet the\n hole boundary at a vertex",
+    "title_en": "Wire Not Touching Boundary",
+    "desc_en": "The supporting wire body does not meet the hole boundary vertex.",
+    "fix_en": "Tip: Check Snap settings. The wire must precisely touch the hole vertices."
+  },
+  {
+    "original_trigger": "Cannot convert endpoint vertex",
+    "title_en": "Cannot Convert Endpoint",
+    "desc_en": "Failed to convert the endpoint vertex of the curve.",
+    "fix_en": "Tip: Endpoint vertices have strict topological constraints. Modify interior control points instead."
+  },
+  {
+    "original_trigger": "Intersection cannot be done",
+    "title_en": "Intersection Failed",
+    "desc_en": "Could not compute the intersection between objects.",
+    "fix_en": "Tip: Objects do not intersect or their surfaces touch along an overly complex region."
+  },
+  {
+    "original_trigger": "Surface is not a BSurf",
+    "title_en": "Surface is Not B-Surf",
+    "desc_en": "The target surface is not a B-Spline surface (BSurf).",
+    "fix_en": "Tip: This operation (Slide/Align) requires a B-Spline surface. Perform a Rebuild."
+  },
+  {
+    "original_trigger": "beginScratch(): already active",
+    "title_en": "Operator State Conflict",
+    "desc_en": "A temporary geometry session (scratch) is already active.",
+    "fix_en": "Tip: Overlapping operations detected. Cancel or finish the current tool (Esc)."
+  },
+  {
+    "original_trigger": "Face(s) succeeded, but invalid face(s) have been produced",
+    "title_en": "Invalid Faces Produced",
+    "desc_en": "Operation completed, but created self-intersecting or invalid faces.",
+    "fix_en": "Tip: The kernel generated bad geometry. Tweak the operator parameters."
+  },
+  {
+    "original_trigger": "face must have four edges",
+    "title_en": "Face Must Have 4 Edges",
+    "desc_en": "The operation requires an untrimmed quad face with 4 boundaries.",
+    "fix_en": "Tip: The selected face is trimmed or has holes. Use an untrimmed 4-sided base face."
+  },
+  {
+    "original_trigger": "Could not find intersection with target",
+    "title_en": "Intersection Not Found",
+    "desc_en": "Could not locate an intersection with the target object.",
+    "fix_en": "Tip: Extend the curve or surface to ensure clear intersection with the target."
+  },
+  {
+    "original_trigger": "vertices must be wire endpoints",
+    "title_en": "Vertices Must Be Endpoints",
+    "desc_en": "Selected vertices must be open endpoints of a wire.",
+    "fix_en": "Tip: Select open endpoint vertices. Intermediate nodes are not valid."
+  },
+  {
+    "original_trigger": "could not intersect B-curve target",
+    "title_en": "B-Curve Intersection Failed",
+    "desc_en": "Failed to intersect with the target B-curve.",
+    "fix_en": "Tip: Check if objects lie in the same plane or increase tolerance."
+  },
+  {
+    "original_trigger": "Unsupported WireVertex endpoint curve type",
+    "title_en": "Unsupported Endpoint Curve",
+    "desc_en": "The curve type at the endpoint WireVertex is not supported.",
+    "fix_en": "Tip: Perform a Rebuild on the curve to convert it to a standard B-Spline."
+  },
+  {
+    "original_trigger": "Unable to align curves",
+    "title_en": "Unable to Align Curves",
+    "desc_en": "Failed to perform curve alignment (Align Curves).",
+    "fix_en": "Tip: Curves have conflicting structure, degree, or length. Simplify them first."
+  },
+  {
+    "original_trigger": "Edge does not have one face",
+    "title_en": "Edge Has Multiple Faces",
+    "desc_en": "The edge must belong to exactly one surface face.",
+    "fix_en": "Tip: Align Edge requires an open boundary edge of a sheet surface."
+  },
+  {
+    "original_trigger": "face edges must be isoparams",
+    "title_en": "Edges Must Be Isoparams",
+    "desc_en": "Face edges must coincide with natural surface isoparameters.",
+    "fix_en": "Tip: The face is trimmed. The operation requires natural UV surface boundaries."
+  },
+  {
+    "original_trigger": "surface boundary isoparam remained an SP-curve",
+    "title_en": "Boundary Isoparam Error",
+    "desc_en": "Surface boundary isoparameter remained an SP-curve.",
+    "fix_en": "Tip: Complex surface parameterization. Perform a Rebuild on the surface."
+  },
+  {
+    "original_trigger": "Invalid edge selection for chamfer",
+    "title_en": "Invalid Edges for Chamfer",
+    "desc_en": "Selected edges are unsuitable for creating a chamfer.",
+    "fix_en": "Tip: Deselect problematic or ultra-short edges."
+  },
+  {
+    "original_trigger": "Invalid edge selection for constant blend",
+    "title_en": "Invalid Edges for Blend",
+    "desc_en": "Selected edges are unsuitable for constant radius fillet/blend.",
+    "fix_en": "Tip: Select a continuous chain of edges without sharp corners or degeneracies."
+  },
+  {
+    "original_trigger": "Curve type is not supported",
+    "title_en": "Curve Type Not Supported",
+    "desc_en": "The current curve type is not supported by this tool.",
+    "fix_en": "Tip: Rebuild the curve or convert it into a standard B-Spline."
+  },
+  {
+    "original_trigger": "Source and target edges must have the same length",
+    "title_en": "Mismatched Edge Lengths",
+    "desc_en": "Source and target edges must be of equal length.",
+    "fix_en": "Tip: Alignment requires equal length edges. Adjust edge lengths prior to alignment."
+  },
+  {
+    "original_trigger": "Wire does not have one edge",
+    "title_en": "Wire Has Multiple Edges",
+    "desc_en": "The wire contour must consist of exactly one edge.",
+    "fix_en": "Tip: Join the edges or select a single edge segment."
+  },
+  {
+    "original_trigger": "Unable to project curve onto plane",
+    "title_en": "Curve Projection Failed",
+    "desc_en": "Could not project curve onto the selected plane.",
+    "fix_en": "Tip: Projection direction is parallel to the plane or the curve is degenerate."
+  },
+  {
+    "original_trigger": "The requested tolerance could not be met.",
+    "title_en": "Tolerance Not Met",
+    "desc_en": "Requested geometric tolerance cannot be satisfied by the kernel.",
+    "fix_en": "Tip: Geometry is microscopic. Scale the object up by 10x or 100x."
+  },
+  {
+    "original_trigger": "Invalid loop combination for surface type",
+    "title_en": "Invalid Loop Combination",
+    "desc_en": "Invalid boundary loop combination for this surface type.",
+    "fix_en": "Tip: Surface boundaries intersect or overlap invalidly."
+  },
+  {
+    "original_trigger": "Thickening failure",
+    "title_en": "Thicken Failure",
+    "desc_en": "Failed to give thickness to the surface (Thicken).",
+    "fix_en": "Tip: Curvature radius is smaller than thickness value. Reduce thickness or smooth surface."
+  },
+  {
+    "original_trigger": "Surface alignment requires a dependent boundary edge",
+    "title_en": "Dependent Edge Required",
+    "desc_en": "Surface alignment requires a dependent boundary edge.",
+    "fix_en": "Tip: Ensure you are selecting the open edge of the dependent surface."
+  },
+  {
+    "original_trigger": "Surface constraints require untrimmed faces",
+    "title_en": "Untrimmed Face Required",
+    "desc_en": "Surface constraints require untrimmed 4-sided faces.",
+    "fix_en": "Tip: Alignment works strictly on clean 4-sided base surfaces without trimming."
+  },
+  {
+    "original_trigger": "Dependent edge does not have two vertices",
+    "title_en": "Edge Lacks Two Vertices",
+    "desc_en": "Dependent edge does not have two distinct endpoint vertices.",
+    "fix_en": "Tip: Closed seam edges have no vertices. Split the edge or select an edge with 2 endpoints."
+  },
+  {
+    "original_trigger": "Surface constraints require single-surface sheet bodies",
+    "title_en": "Single Surface Required",
+    "desc_en": "Surface constraints require single-surface sheet bodies.",
+    "fix_en": "Tip: Object consists of multiple joined faces. Unjoin/Separate into individual sheets."
+  },
+  {
+    "original_trigger": "PolySpline face missing",
+    "title_en": "PolySpline Face Missing",
+    "desc_en": "Target PolySpline face was not found for this operation.",
+    "fix_en": "Tip: Mesh/PolySpline binding lost. Check source object integrity."
+  },
+  {
+    "original_trigger": "Some collinear alignment constraints could not be satisfied. Probably the input geometry and boundary constraints are incompatible.",
+    "title_en": "Collinear Constraint Conflict",
+    "desc_en": "Collinear alignment constraints could not be satisfied.",
+    "fix_en": "Tip: Input geometry and boundary constraints conflict. Relax constraints."
+  },
+  {
+    "original_trigger": "Could not ascertain that 'curve' lies entirely within 'surf' over the given\n parameter 'bounds'.",
+    "title_en": "Curve Out of Surface Bounds",
+    "desc_en": "Could not verify that the curve lies entirely within the surface boundaries.",
+    "fix_en": "Tip: Check if curve endpoints extend past the surface UV boundaries."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'faces')",
+    "title_en": "Structure Error (faces)",
+    "desc_en": "Internal JS error: reading 'faces' of undefined.",
+    "fix_en": "Tip: The tool lost reference to the object. Reselect object and try again."
+  },
+  {
+    "original_trigger": "Constraint status not found: 3",
+    "title_en": "Constraint Status Error",
+    "desc_en": "Unknown constraint solver status (code 3).",
+    "fix_en": "Tip: The constraint solver reached an invalid state. Restart the alignment."
+  },
+  {
+    "original_trigger": "Constraint system requires a joint solve",
+    "title_en": "Joint Solve Required",
+    "desc_en": "Constraint system requires a joint solve for all dependencies.",
+    "fix_en": "Tip: Complex dependencies detected. Align surfaces one at a time instead of all together."
+  },
+  {
+    "original_trigger": "invalid update state: paused",
+    "title_en": "Update State Paused",
+    "desc_en": "Invalid update state: paused.",
+    "fix_en": "Tip: Interactive tool is stuck. Press Esc or restart the tool."
+  },
+  {
+    "original_trigger": "Collinear alignment requires a single-surface sheet",
+    "title_en": "Single Sheet Required",
+    "desc_en": "Collinear alignment requires a single-surface sheet body.",
+    "fix_en": "Tip: Separate joined surface into individual sheets (Unjoin)."
+  },
+  {
+    "original_trigger": "Some constraints could not be satisfied. Probably the input geometry and boundary constraints are incompatible.",
+    "title_en": "Conflicting Constraints",
+    "desc_en": "Some constraints could not be satisfied due to geometric conflicts.",
+    "fix_en": "Tip: Check boundary conditions — they contradict each other. Simplify constraints."
+  },
+  {
+    "original_trigger": "Supplied edges intersect or overlap.",
+    "title_en": "Edges Intersect or Overlap",
+    "desc_en": "Supplied edges intersect or overlap each other.",
+    "fix_en": "Tip: Cannot join edges: they overlap. Clean up overlapping geometry."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'addOnce')",
+    "title_en": "UI Internal Error (addOnce)",
+    "desc_en": "Interface system error: reading 'addOnce' of undefined.",
+    "fix_en": "Tip: Restart the tool or clear your current selection."
+  },
+  {
+    "original_trigger": "Select two vertices",
+    "title_en": "Bridge Vertex",
+    "desc_en": "Select two vertices.",
+    "fix_en": "Tip: Select exactly two vertices before running the command."
+  },
+  {
+    "original_trigger": "Surface constraints require B-spline surfaces",
+    "title_en": "Surface Constraint Error",
+    "desc_en": "Surface constraints work only with B-spline surfaces.",
+    "fix_en": "Tip: Rebuild the face into a B-spline (Rebuild) or remove the surface constraint."
+  },
+  {
+    "original_trigger": "Boundary cannot be projected onto the support surface",
+    "title_en": "Projection Error",
+    "desc_en": "The boundary cannot be projected onto the support surface.",
+    "fix_en": "Tip: Make sure the curve lies over the surface and fully within its bounds."
+  },
+  {
+    "original_trigger": "Expected one projected curve",
+    "title_en": "Projection Error",
+    "desc_en": "The projection produced more than one curve (or none).",
+    "fix_en": "Tip: Use a single continuous curve and make sure it projects onto one face without breaks."
+  },
+  {
+    "original_trigger": "Failed to offset the face or the face. Likely causes are self intersection or regions of tight curvature on offset surfaces. provide the geometry for the supplied edges.",
+    "title_en": "Offset Face Error",
+    "desc_en": "Failed to offset the face. Probable cause: self-intersection or too tight curvature.",
+    "fix_en": "Tip: Reduce the offset value. If the surface is complex, the kernel simply cannot build a mathematically correct copy at such a distance."
+  },
+  {
+    "original_trigger": "Given 'position' is not on or lies outside of the parameteric limits of\n the surface.",
+    "title_en": "Point Outside Surface",
+    "desc_en": "The given point is outside the parametric limits of the surface.",
+    "fix_en": "Tip: Pick the point directly on the face, not on its extension or beyond the edge."
+  },
+  {
+    "original_trigger": "An unavailable functionality is called.",
+    "title_en": "Unavailable Function",
+    "desc_en": "The geometry kernel was asked for a function that is not available in this case.",
+    "fix_en": "Tip: Try another mode or option of the command, or simplify the input geometry."
+  },
+  {
+    "original_trigger": "'faces' come from general body",
+    "title_en": "Unjoin Shells",
+    "desc_en": "The selected faces belong to a general (non-manifold) body.",
+    "fix_en": "Tip: Make the body manifold first, or select faces of a regular solid or sheet."
+  },
+  {
+    "original_trigger": "Precision is too small or too large",
+    "title_en": "Dissolve",
+    "desc_en": "The precision value is out of the allowed range.",
+    "fix_en": "Tip: Check the tolerance and return it to a reasonable range."
+  },
+  {
+    "original_trigger": "Too many items",
+    "title_en": "Too Many Items",
+    "desc_en": "Too many items for this operation.",
+    "fix_en": "Tip: Reduce the selection or split the operation into several steps."
+  },
+  {
+    "original_trigger": "Maximum call stack size exceeded",
+    "title_en": "Internal Error (Stack Overflow)",
+    "desc_en": "Internal recursion error in the application or a mod.",
+    "fix_en": "Tip: Save your work, undo the last action and retry. If it repeats, disable mods one by one to find the cause."
+  },
+  {
+    "original_trigger": "The input faces form a closed connected set, i.e., with no\n boundary edges.",
+    "title_en": "JoinFaces",
+    "desc_en": "The selected faces form a closed set without boundary edges.",
+    "fix_en": "Tip: Leave at least one open edge in the selection, or use an operation for solids."
+  },
+  {
+    "original_trigger": "Draft requires a planar wire profile",
+    "title_en": "Draft",
+    "desc_en": "Draft requires a planar profile.",
+    "fix_en": "Tip: Make sure the profile lies in a single plane."
+  },
+  {
+    "original_trigger": "Must select either pairs of edges or edges with a common face",
+    "title_en": "Measure Continuity",
+    "desc_en": "Select pairs of edges or edges that share a common face.",
+    "fix_en": "Tip: Select two adjacent edges of neighbouring faces."
+  },
+  {
+    "original_trigger": "face UV schema mismatch",
+    "title_en": "UV Mismatch",
+    "desc_en": "The UV parametrization of the faces does not match.",
+    "fix_en": "Tip: Rebuild one of the faces or align their parametrization direction."
+  },
+  {
+    "original_trigger": "Failed to offset the face or the faces. Likely causes are self intersection or regions of tight curvature on offset surfaces. provide the geometry for the supplied edges.",
+    "title_en": "Offset Face Error",
+    "desc_en": "Failed to offset the faces. Probable cause: self-intersection or too tight curvature.",
+    "fix_en": "Tip: Reduce the offset value. If the surface is complex, the kernel simply cannot build a mathematically correct copy at such a distance."
+  },
+  {
+    "original_trigger": "object null is not iterable (cannot read property Symbol(Symbol.iterator))",
+    "title_en": "Internal Error",
+    "desc_en": "Internal error: an empty object was received instead of a list (often a lost selection).",
+    "fix_en": "Tip: Reselect the objects and repeat. If it persists, check recently enabled mods."
+  },
+  {
+    "original_trigger": "Topology creation fault",
+    "title_en": "Topology Error",
+    "desc_en": "Failed to create the topology of the body.",
+    "fix_en": "Tip: Check the source curves or mesh for gaps, duplicates and self-intersections."
+  },
+  {
+    "original_trigger": "Body has faults after creation: Self intersecting geometry",
+    "title_en": "Self-Intersection",
+    "desc_en": "The created body intersects itself.",
+    "fix_en": "Tip: Reduce the operation parameters or fix the source geometry where it crosses itself."
+  },
+  {
+    "original_trigger": "Body has faults after creation: Face face inconsistency, where there is an intersection between two faces that is not along a shared edge or vertex.",
+    "title_en": "Face Intersection",
+    "desc_en": "The created body has faces that intersect away from shared edges or vertices.",
+    "fix_en": "Tip: Reduce the value or simplify the geometry where faces collide."
+  },
+  {
+    "original_trigger": "The uv position of a point constraint or the uv curve of a curve constraint is invalid.",
+    "title_en": "Constraint Error",
+    "desc_en": "The UV position of a point constraint or the UV curve of a curve constraint is invalid.",
+    "fix_en": "Tip: Recreate the constraint by snapping to the surface itself."
+  },
+  {
+    "original_trigger": "invalid height",
+    "title_en": "Invalid Height",
+    "desc_en": "The height value is invalid.",
+    "fix_en": "Tip: Enter a non-zero height."
+  },
+  {
+    "original_trigger": "Curve deformation requires single-edge reference wires",
+    "title_en": "Curve Deform",
+    "desc_en": "Curve deformation needs reference curves made of a single edge.",
+    "fix_en": "Tip: Join or rebuild the reference curve into one segment."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'tag')",
+    "title_en": "Internal Error",
+    "desc_en": "Internal error: an object was lost during the operation.",
+    "fix_en": "Tip: Reselect the objects and repeat. If it persists, check recently enabled mods."
+  },
+  {
+    "original_trigger": "Edge    range inconsistent with adjacent blended edge",
+    "title_en": "Fillet Error",
+    "desc_en": "The edge range does not match the adjacent filleted edge.",
+    "fix_en": "Tip: Fillet the adjacent edges together in one operation or change the radius."
+  },
+  {
+    "original_trigger": "Invalid or unsuitable sweep profile",
+    "title_en": "Sweep Error",
+    "desc_en": "The sweep profile is invalid or unsuitable.",
+    "fix_en": "Tip: Use a single planar curve without self-intersections."
+  },
+  {
+    "original_trigger": "failed to find the edges of a trim span",
+    "title_en": "Trim",
+    "desc_en": "Could not find the edges bounding the trim region.",
+    "fix_en": "Tip: Make sure the trimming curves fully cross the region."
+  },
+  {
+    "original_trigger": "Unsuitable profile mappings in 'matches', or incorrect length of 'profile_matches' in",
+    "title_en": "Loft Error",
+    "desc_en": "Profile matching is invalid: the profiles have a different structure.",
+    "fix_en": "Tip: Use profiles with the same number of segments or adjust the matching points."
+  },
+  {
+    "original_trigger": "invalid commit state: cancelled",
+    "title_en": "Join Sheets",
+    "desc_en": "The operation was cancelled before it was applied.",
+    "fix_en": "Tip: Repeat the command and confirm it without interrupting."
+  },
+  {
+    "original_trigger": "An offset body failed local checking.",
+    "title_en": "Offset Error",
+    "desc_en": "The offset result failed the geometry check.",
+    "fix_en": "Tip: Reduce the offset distance or remove small details and tight fillets."
+  },
+  {
+    "original_trigger": "Can't extrude body with non-manifold boundary",
+    "title_en": "Extrude Error",
+    "desc_en": "Cannot extrude a body with a non-manifold boundary.",
+    "fix_en": "Tip: Fix the edges where more than two faces meet, or extrude separate faces."
+  },
+  {
+    "original_trigger": "Cannot trim the whole curve",
+    "title_en": "Trim",
+    "desc_en": "The entire curve cannot be trimmed away.",
+    "fix_en": "Tip: Click only the segment to remove; at least one part of the curve must remain."
+  },
+  {
+    "original_trigger": "Фабрика не поддерживает настройку поворота. Подробности в журнале.",
+    "title_en": "Move Item",
+    "desc_en": "The operation does not support rotation settings. See the log for details.",
+    "fix_en": "Tip: Move without rotation or apply the rotation as a separate step."
+  },
+  {
+    "original_trigger": "The profile of curve 9 is ambiguous: other curves in the same plane cross it or lie inside it. Move or delete them, or build the shape with boolean.",
+    "title_en": "Extrude",
+    "desc_en": "The curve profile is ambiguous: other curves in the same plane cross it or lie inside it.",
+    "fix_en": "Tip: Move or delete the extra curves, or build the shape with a boolean."
+  },
+  {
+    "original_trigger": "A tool positioning vertex on the path is required but not supplied or the axis\n location does not lie in the plane normal\n to the path at the tool positioning vertex.",
+    "title_en": "Sweep Error",
+    "desc_en": "The sweep needs a tool positioning vertex on the path, or the axis is not in the plane normal to the path.",
+    "fix_en": "Tip: Place the profile perpendicular to the path at its start point."
+  },
+  {
+    "original_trigger": "Expected one fin",
+    "title_en": "Extend Sheet",
+    "desc_en": "Expected a single edge (fin).",
+    "fix_en": "Tip: Select one boundary edge of the sheet."
+  },
+  {
+    "original_trigger": "profiles must have length # or N",
+    "title_en": "Invalid Profile Count",
+    "desc_en": "The number of selected profiles must match 1 or N for this operation.",
+    "fix_en": "Tip: Select a single profile or a complete set of matching profiles."
+  },
+  {
+    "original_trigger": "PolySpline vertex mismatch",
+    "title_en": "PolySpline Vertex Mismatch",
+    "desc_en": "Vertices of the selected PolySpline edges or faces do not match topologically.",
+    "fix_en": "Tip: Ensure the selected elements belong to the same PolySpline cage and share matching corners."
+  },
+  {
+    "original_trigger": "Select all CVs of a polyspline face",
+    "title_en": "InsetPolyspline: Select Face CVs",
+    "desc_en": "All control vertices (CVs) of a single PolySpline face must be selected.",
+    "fix_en": "Tip: Switch to Face selection or select every CV belonging to the target PolySpline face."
+  },
+  {
+    "original_trigger": "Select the two CVs of one polyspline edge",
+    "title_en": "Loop Cut: Select Two Edge CVs",
+    "desc_en": "Select the two control vertices of a single PolySpline edge.",
+    "fix_en": "Tip: Pick two adjacent CVs that form one PolySpline edge and run the command again."
+  },
+  {
+    "original_trigger": "Select a polyspline edge shared by two faces",
+    "title_en": "BevelPolyspline: Select Shared Edge",
+    "desc_en": "The selected PolySpline edge must be shared by two faces.",
+    "fix_en": "Tip: Select an interior PolySpline edge between two faces rather than an open boundary edge."
+  },
+  {
+    "original_trigger": "The offset exceeds the available distance",
+    "title_en": "Offset Exceeds Available Distance",
+    "desc_en": "The offset distance exceeds the available geometry clearance and causes collapse.",
+    "fix_en": "Tip: Reduce the offset distance or simplify tight corners before offsetting."
+  },
+  {
+    "original_trigger": "Face has faults after update: Self intersecting geometry",
+    "title_en": "Self-Intersecting Face",
+    "desc_en": "The face became self-intersecting after the geometry update.",
+    "fix_en": "Tip: Reduce the radius or offset, or adjust guide curves so edges do not cross over."
+  },
+  {
+    "original_trigger": "dissolve would pinch a face",
+    "title_en": "Dissolve Would Pinch Face",
+    "desc_en": "Dissolving the selected edge or vertex would pinch or degenerate an adjacent face.",
+    "fix_en": "Tip: Deselect the critical edge or dissolve surrounding geometry in smaller steps."
+  },
+  {
+    "original_trigger": "The sewing algorithm produced an internal error that forced early termination of the operation.",
+    "title_en": "Sewing Operation Failed (Join)",
+    "desc_en": "The sewing algorithm encountered an internal error and aborted early.",
+    "fix_en": "Tip: Check for gaps, overlapping faces, or self-intersections; join sheets in smaller groups or adjust tolerance."
+  },
+  {
+    "original_trigger": "Faces do not belong to a general body",
+    "title_en": "Faces Not From One Body",
+    "desc_en": "The selected faces do not belong to a single general body.",
+    "fix_en": "Tip: Select faces from the same body or join the sheets first."
+  },
+  {
+    "original_trigger": "Select faces on one polyspline body",
+    "title_en": "InsetPolyspline: Faces From One Body",
+    "desc_en": "Selected faces must belong to a single PolySpline body.",
+    "fix_en": "Tip: Select faces on one PolySpline body only and try again."
+  }
+]

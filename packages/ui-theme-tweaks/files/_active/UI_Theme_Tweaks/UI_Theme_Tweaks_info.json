@@ -1,0 +1,17 @@
+{
+    "title": {
+        "ru": "Системные стили (UI_Theme_Tweaks)",
+        "en": "System Styles (UI_Theme_Tweaks)"
+    },
+    "author": "PCMC Team",
+    "version": "2.2.3",
+    "summary": {
+        "ru": "Набор CSS-исправлений интерфейса Plasticity: оптимизация блюра при прокрутке, расширение сеток материалов и диалогов, стили бокового тулбара и унификация SVG-иконок.",
+        "en": "Core CSS overrides for Plasticity: scroll-aware blur optimization, expanded material grids and command dialogs, side toolbar styling, and SVG icon color fixes."
+    },
+    "description": {
+        "ru": "<p>Базовая таблица стилей коллекции PCMC, адаптирующая нативный интерфейс Plasticity для совместимости с модами, темами и высоким комфортом работы.</p><h4>Основные возможности</h4><ul><li><strong>Оптимизация блюра (<code>[PCMC Blur Fix]</code>):</strong> Переносит <code>backdrop-filter</code> с родительских контейнеров на отдельные карточки и временно отключает его на время прокрутки (<code>.pcmc-is-scrolling</code>) для плавного FPS.</li><li><strong>Исправления интерфейса и диалогов:</strong> Расширяет сетки материалов и пресетов, убирает обрезку скролла в <code>.w-command-dialog</code> под контент модов и корректирует отступы нижних оверлеев.</li><li><strong>Интеграция <code>Icon_Colorizer</code>:</strong> Горизонтальное раскрытие вложенных панелей бокового тулбара с учетом стороны экрана (<code>data-screen-side</code>), акцентная подсветка и единая заливка иконок через <code>currentColor</code>.</li><li><strong>Контрастность и совместимость:</strong> Повышает читаемость полупрозрачных бейджей и индикаторов уровней изоляции, а также сохраняет стили <code>#ui-settings-panel</code> для обратной совместимости.</li></ul>",
+        "en": "<p>Core stylesheet for the PCMC collection that adapts Plasticity's native UI for mod compatibility, theme variables, and smoother rendering.</p><h4>Key Features</h4><ul><li><strong>Blur Optimization (<code>[PCMC Blur Fix]</code>):</strong> Moves <code>backdrop-filter</code> from parent containers onto individual cards and temporarily disables card blur during <code>.pcmc-is-scrolling</code> for smooth scrolling.</li><li><strong>Layout and Dialog Fixes:</strong> Expands material/preset grids, disables clipping inside <code>.w-command-dialog</code> so injected mod controls fit cleanly, and refines bottom overlay spacing.</li><li><strong><code>Icon_Colorizer</code> Side Toolbar Support:</strong> Side-aware horizontal popouts (<code>data-screen-side</code>), accent-tinted active states, and unified <code>currentColor</code> SVG icon fills across sketch and measurement tools.</li><li><strong>Contrast and Legacy Support:</strong> Improves readability of neutral alpha badges and isolation counters, and retains <code>#ui-settings-panel</code> styles for legacy mods.</li></ul>"
+    },
+    "name": "UI_Theme_Tweaks"
+}

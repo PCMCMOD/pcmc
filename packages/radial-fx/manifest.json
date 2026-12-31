@@ -1,0 +1,50 @@
+{
+  "id": "radial-fx",
+  "name": "Radial_FX",
+  "version": "2.4.0",
+  "kind": "mod",
+  "category": "styling",
+  "author": "Community",
+  "icon": "radial",
+  "media": {
+    "cover": "media/radial-fx/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Radial_FX",
+  "description": {
+    "en": "Visual styling enhancements for Plasticity's radial command menu.",
+    "ru": "Визуальная настройка и стилизация радиального меню команд Plasticity."
+  },
+  "longDescription": {
+    "ru": "<p>CSS-расширение, обновляющее внешний вид нативных круговых меню (<code>div.z-radial-menu</code>) в едином стиле с темой оформления из Theme Engine.</p><h4>Основные возможности</h4><ul><li><strong>Стекломорфизм</strong> — использует CSS-переменные <code>--pcmc-neutral-800-opacity</code>, <code>--pcmc-neutral-800-blur</code>, <code>--pcmc-neutral-900-opacity</code> и <code>--pcmc-neutral-900-blur</code> для полупрозрачности и размытия фона секторов и центрального кольца.</li><li><strong>Акцентное кольцо и подсветка</strong> — окрашивает внешнее градиентное кольцо и активные сегменты в цвета <code>--accent-500-rgb</code> / <code>--accent-600-rgb</code>.</li><li><strong>Контрастность текста и иконок</strong> — выравнивает цвета подписей и иконок под текущую светлую или темную палитру нейтральных оттенков.</li></ul>",
+    "en": "<p>A lightweight CSS styling mod that updates Plasticity native radial pie menus (<code>div.z-radial-menu</code>) to match the active Theme Engine palette.</p><h4>Key Features</h4><ul><li><strong>Glassmorphism</strong> — binds slice and center-hole backgrounds to <code>--pcmc-neutral-800-opacity</code>, <code>--pcmc-neutral-800-blur</code>, <code>--pcmc-neutral-900-opacity</code>, and <code>--pcmc-neutral-900-blur</code>.</li><li><strong>Accent Ring and Hover States</strong> — styles the outer masked gradient ring and hovered/active slices using <code>--accent-500-rgb</code> and <code>--accent-600-rgb</code>.</li><li><strong>Contrast Alignment</strong> — adjusts label and icon colors across neutral theme shades for clear readability in both dark and light themes.</li></ul>"
+  },
+  "requires": {},
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 16646,
+  "files": [
+    {
+      "path": "@active/Radial_FX/Radial_FX.js",
+      "bundlePath": "_active/Radial_FX/Radial_FX.js",
+      "repoPath": "packages/radial-fx/files/_active/Radial_FX/Radial_FX.js",
+      "size": 14011,
+      "sha256": "92daf191f8d878dbcababbc98ffef50b9a7e6c48639debe245151769b9151033"
+    },
+    {
+      "path": "@active/Radial_FX/Radial_FX_info.json",
+      "bundlePath": "_active/Radial_FX/Radial_FX_info.json",
+      "repoPath": "packages/radial-fx/files/_active/Radial_FX/Radial_FX_info.json",
+      "size": 2635,
+      "sha256": "1a4640eb29286cac89fba73ade4f419ba4250181b8dd11c6ad065f2861561e81"
+    }
+  ]
+}

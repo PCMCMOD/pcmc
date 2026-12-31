@@ -1,0 +1,20 @@
+{
+    "title": "Редактор реестра",
+    "tab_local": "Хранилище приложения",
+    "tab_storage": "Хранилище модов",
+    "tab_cache": "Кэш модов",
+    "col_key": "Ключ",
+    "col_val": "Значение",
+    "tooltip_edit": "Редактировать",
+    "tooltip_del": "Удалить",
+    "msg_del_confirm": "Удалить этот ключ?",
+    "placeholder_empty": "Пусто.",
+    "placeholder_no_dir": "Папка не найдена:",
+    "lbl_empty_obj": "Пустой объект {}",
+    "lbl_raw_text": "[Сырой текст / Не JSON]",
+    "btn_open_external": "Открыть во внешнем редакторе",
+    "msg_subdir_not_supported": "Подпапки пока не поддерживаются.",
+    "lbl_binary": "[Бинарный файл]",
+    "btn_cancel": "Отмена",
+    "btn_ok": "ОК"
+}

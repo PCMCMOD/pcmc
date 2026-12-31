@@ -1,0 +1,134 @@
+{
+  "id": "pcmc-core",
+  "name": "_PCMC_Core",
+  "version": "2.2.5",
+  "kind": "core",
+  "category": "core",
+  "author": "Community",
+  "icon": "logo.svg",
+  "media": {
+    "cover": "media/pcmc-core/cover.svg"
+  },
+  "core": true,
+  "ghost": true,
+  "defaultEnabled": true,
+  "installRoot": "@active/_PCMC_Core",
+  "description": {
+    "en": "Core UI toolkit, command registry, selection helpers, icon manager, and async WASM loader.",
+    "ru": "Базовый SDK интерфейса, реестр команд, менеджер иконок и асинхронный загрузчик WASM."
+  },
+  "longDescription": {
+    "ru": "<p>Фундаментальный системный модуль коллекции PCMC, объединяющий общие библиотеки и сервисы для работы всех остальных модов в Plasticity.</p><h4>Основные возможности</h4><ul><li><strong>UI-фреймворк (<code>PCMC_UI</code>):</strong> Перетаскиваемые и масштабируемые окна, диалоги, уведомления, палитры цветов (<code>createColorPicker</code>), кастомные списки и спойлеры с поддержкой тем и безопасным рендерингом текста.</li><li><strong>Движок диалогов (<code>command_dialog.js</code>):</strong> Централизованные оверлеи во вьюпорте с изоляцией ввода, закрытием по <code>Esc</code>, отслеживанием нативных диалогов и восстановлением снимка выделения.</li><li><strong>Движок тулбаров и <code>SidebarTracker</code>:</strong> Отрисовка плавающих панелей с 4 пресетами стиля (включая <code>native-glass</code> и <code>solid-dark</code>), привязкой к боковым панелям и дочерних панелей с защитой от циклов.</li><li><strong>Шина команд (<code>PCMC_Commands</code>):</strong> Единый реестр команд Plasticity (Indie/Studio) с нормализацией ключей, автообнаружением в <code>Mods_data/Cache/pcmc_known_commands.json</code> и передачей активных пресетов.</li><li><strong>Выделение и иконки:</strong> Монитор состояния выделения (<code>PCMC_Selection</code>) и кэширующий загрузчик SVG (<code>PCMC_IconManager</code>) с санитизацией разметки.</li><li><strong>Загрузчик <code>PCMC_Loader</code> v2.1:</strong> Неблокирующая загрузка JS и WASM-модулей с мьютексом повторных вызовов и событиями <code>pcmc:core-ready</code> / <code>pcmc:loader:state</code>.</li></ul>",
+    "en": "<p>Foundational system module of the PCMC collection providing shared libraries and services required by other mods in Plasticity.</p><h4>Key Features</h4><ul><li><strong>UI Framework (<code>PCMC_UI</code>):</strong> Draggable and resizable windows, dialogs, toasts, color pickers (<code>createColorPicker</code>), custom selects, and spoilers with theme integration and safe text rendering.</li><li><strong>Command Dialog Engine (<code>command_dialog.js</code>):</strong> Centralized viewport overlays with input isolation, <code>Esc</code> handling, native dialog collision closing, and selection snapshot restoration.</li><li><strong>Toolbar Engine and <code>SidebarTracker</code>:</strong> Floating toolbars with 4 style presets (including <code>native-glass</code> and <code>solid-dark</code>), dynamic left/right sidebar tracking, and cycle-safe panel attachment.</li><li><strong>Command Bus (<code>PCMC_Commands</code>):</strong> Unified Plasticity command registry (Indie/Studio) with key normalization, auto-discovery cached in <code>Mods_data/Cache/pcmc_known_commands.json</code>, and preset handoff markers.</li><li><strong>Selection and Icons:</strong> Live selection state tracker (<code>PCMC_Selection</code>) and caching SVG icon manager (<code>PCMC_IconManager</code>) with markup sanitization.</li><li><strong>Async <code>PCMC_Loader</code> v2.1:</strong> Non-blocking JS and WASM module loader with single-flight deduplication and <code>pcmc:core-ready</code> / <code>pcmc:loader:state</code> events.</li></ul>"
+  },
+  "requires": {},
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [
+      "pcmc_known_commands.json"
+    ],
+    "storage": [],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 371985,
+  "bundle": {
+    "repoPath": "packages/pcmc-core/bundle.zip",
+    "size": 85473,
+    "sha256": "9066d8da357db4a2338d6be0456ffe9c7d63f241ee90e41f58fe2088347e1a6f"
+  },
+  "files": [
+    {
+      "path": "@active/_PCMC_Core/#core/command_dialog.js",
+      "bundlePath": "_active/_PCMC_Core/#core/command_dialog.js",
+      "repoPath": "packages/pcmc-core/files/_active/_PCMC_Core/#core/command_dialog.js",
+      "size": 59119,
+      "sha256": "c35c574ecef30d9c766b3bb7f13db9ecde1933dae89e07f620ab402bbee68d02"
+    },
+    {
+      "path": "@active/_PCMC_Core/#core/toolbars_engine.js",
+      "bundlePath": "_active/_PCMC_Core/#core/toolbars_engine.js",
+      "repoPath": "packages/pcmc-core/files/_active/_PCMC_Core/#core/toolbars_engine.js",
+      "size": 65348,
+      "sha256": "70aba7c4bf3c70a3469b2ed93c18703b9083cd4dc7f6b30a8d7ea4cd742c34bc"
+    },
+    {
+      "path": "@active/_PCMC_Core/#core/toolbars_interact.js",
+      "bundlePath": "_active/_PCMC_Core/#core/toolbars_interact.js",
+      "repoPath": "packages/pcmc-core/files/_active/_PCMC_Core/#core/toolbars_interact.js",
+      "size": 35141,
+      "sha256": "9889c7c96828df3f7c067d3c6dbe6a7a3414329da859609f656e8c83aef60df1"
+    },
+    {
+      "path": "@active/_PCMC_Core/#core/ui_base.js",
+      "bundlePath": "_active/_PCMC_Core/#core/ui_base.js",
+      "repoPath": "packages/pcmc-core/files/_active/_PCMC_Core/#core/ui_base.js",
+      "size": 24851,
+      "sha256": "870407b44f472c4de92b89aa838a703744e971e514fbaeefe89aa9f75067405a"
+    },
+    {
+      "path": "@active/_PCMC_Core/#core/ui_controls.js",
+      "bundlePath": "_active/_PCMC_Core/#core/ui_controls.js",
+      "repoPath": "packages/pcmc-core/files/_active/_PCMC_Core/#core/ui_controls.js",
+      "size": 56405,
+      "sha256": "115255820ffd0d218660175c1e9573f9a54e0a2e444e1b7638fe918ca5153f13"
+    },
+    {
+      "path": "@active/_PCMC_Core/#core/ui_styles.js",
+      "bundlePath": "_active/_PCMC_Core/#core/ui_styles.js",
+      "repoPath": "packages/pcmc-core/files/_active/_PCMC_Core/#core/ui_styles.js",
+      "size": 35844,
+      "sha256": "fb4550822432051d6823781b07abca4ad2f029a79057b329d84ec244bc6d321d"
+    },
+    {
+      "path": "@active/_PCMC_Core/_PCMC_Commands_core.js",
+      "bundlePath": "_active/_PCMC_Core/_PCMC_Commands_core.js",
+      "repoPath": "packages/pcmc-core/files/_active/_PCMC_Core/_PCMC_Commands_core.js",
+      "size": 35773,
+      "sha256": "7fc9ce07808cb1dc6ab28948bbd7e3172cc08afefcb52cd25e5030bf6be6c8cd"
+    },
+    {
+      "path": "@active/_PCMC_Core/_PCMC_Core_info.json",
+      "bundlePath": "_active/_PCMC_Core/_PCMC_Core_info.json",
+      "repoPath": "packages/pcmc-core/files/_active/_PCMC_Core/_PCMC_Core_info.json",
+      "size": 4557,
+      "sha256": "193ad5734df9943410cd5863fea72b441a1d65630ef2549ec24796e83bdfcd03"
+    },
+    {
+      "path": "@active/_PCMC_Core/_PCMC_IconManager.js",
+      "bundlePath": "_active/_PCMC_Core/_PCMC_IconManager.js",
+      "repoPath": "packages/pcmc-core/files/_active/_PCMC_Core/_PCMC_IconManager.js",
+      "size": 24452,
+      "sha256": "d014f1765b872e1cfaea67137a3e9c1df572bc903ad55174485a6bd2623ad220"
+    },
+    {
+      "path": "@active/_PCMC_Core/_PCMC_Loader.js",
+      "bundlePath": "_active/_PCMC_Core/_PCMC_Loader.js",
+      "repoPath": "packages/pcmc-core/files/_active/_PCMC_Core/_PCMC_Loader.js",
+      "size": 7513,
+      "sha256": "5eeb20cb9aa50b30ed059be3bbbd0c917925d7f7de533b7e1feac60176c38d80"
+    },
+    {
+      "path": "@active/_PCMC_Core/_PCMC_Selection_core.js",
+      "bundlePath": "_active/_PCMC_Core/_PCMC_Selection_core.js",
+      "repoPath": "packages/pcmc-core/files/_active/_PCMC_Core/_PCMC_Selection_core.js",
+      "size": 17473,
+      "sha256": "c6f6129b2d48011b0f70a6252026107aafea76dc87d829c13ead64d4b6e52320"
+    },
+    {
+      "path": "@active/_PCMC_Core/_PCMC_UI_Core.js",
+      "bundlePath": "_active/_PCMC_Core/_PCMC_UI_Core.js",
+      "repoPath": "packages/pcmc-core/files/_active/_PCMC_Core/_PCMC_UI_Core.js",
+      "size": 4731,
+      "sha256": "3c8fc1ff60805b19e9f8b39c5feed760404b2b4f19efdc8889ee56a3a8015b3e"
+    },
+    {
+      "path": "@localization/_PCMC_UI_Core_lang_ru.json",
+      "bundlePath": "_localization/_PCMC_UI_Core_lang_ru.json",
+      "repoPath": "packages/pcmc-core/files/_localization/_PCMC_UI_Core_lang_ru.json",
+      "size": 778,
+      "sha256": "e65e0c37c192be7c8c63759ba4b01a2e5da4af08eccc7c44d54e631b270ecd38"
+    }
+  ]
+}

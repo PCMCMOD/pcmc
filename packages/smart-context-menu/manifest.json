@@ -1,0 +1,100 @@
+{
+  "id": "smart-context-menu",
+  "name": "Smart_Context_Menu",
+  "version": "2.4.0",
+  "kind": "mod",
+  "category": "workflow",
+  "author": "PCMC Team",
+  "icon": "edit.svg",
+  "media": {
+    "cover": "media/smart-context-menu/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Smart_Context_Menu",
+  "description": {
+    "ru": "Контекстное меню и панель инструментов, адаптирующиеся под тип выделения (List / Bubbles / Radial), с ручной настройкой, drag-and-drop и режимом автообучения на цепях Маркова.",
+    "en": "Selection-aware context menu and toolbar (List / Bubbles / Radial) featuring manual drag-and-drop presets and an adaptive Markov-chain Trained mode."
+  },
+  "longDescription": {
+    "ru": "<p>Отображает набор релевантных команд в зависимости от текущего выделения (пусто, вершины, CV, кривые, ребра, грани, листы, тела) по горячей клавише, клику ПКМ/СКМ или автоматически при выделении.</p><h4>Основные возможности</h4><ul><li><strong>Три стиля и режимы панели</strong> — отображение в виде списка (<code>List</code>), пузырьков (<code>Bubbles</code>) или радиального меню (<code>Radial</code>) с поддержкой жестового автовыполнения (Pie Mode), а также вывод в тулбар (<code>Menu Only</code> / <code>Menu &amp; Toolbar</code> / <code>Toolbar Only</code>).</li><li><strong>Гибкий редактор и пресеты</strong> — настройка общих и раздельных групп команд, drag-and-drop сортировка, привязка пресетов Command Hub (с временной меткой применения к ближайшей команде), экспорт и импорт JSON по вкладкам или целиком.</li><li><strong>Встроенный обучаемый режим (Trained Mode + Workflow Analytics)</strong> — подмодуль <code>#analytics/</code> собирает локальную статистику команд без сети, строит рекомендации на базе топа и цепей Маркова (глубина 1/2, контекст геометрии, период полураспада, лимиты таблиц) и включает окно менеджера аналитики (импорт/экспорт/сброс баз, сопоставление нераспознанных команд, ретроспективная оценка).</li><li><strong>Гибкий вызов</strong> — поддержка <code>RMB</code>, <code>MMB</code>, клавиатурных хоткеев (раздельных для Manual и Trained, включая комбинированный режим) и режима <code>Auto-show</code> при выделении.</li></ul>",
+    "en": "<p>Displays context-sensitive commands tailored to the active selection type (empty, vertices, CVs, curves, edges, faces, sheets, solids) via mouse trigger, hotkey, or automatic selection trigger.</p><h4>Key Features</h4><ul><li><strong>Three Visual Styles and Toolbar Modes</strong> — renders as <code>List</code>, <code>Bubbles</code>, or <code>Radial Menu</code> with gesture auto-execution (Pie Mode), plus <code>Menu Only</code>, <code>Menu &amp; Toolbar</code>, and <code>Toolbar Only</code> layouts.</li><li><strong>Visual Editor and Presets</strong> — configures shared and type-specific command groups, drag-and-drop reordering, Command Hub preset linking (timestamp-scoped to the next command launch), and per-tab or full JSON preset export/import.</li><li><strong>Built-in Trained Mode (Workflow Analytics)</strong> — bundled <code>#analytics/</code> engine tracks local command usage with zero network telemetry, recommends next commands via Standard Top and depth 1/2 Markov chains (geometry-aware context, configurable half-life and table caps), and ships a built-in analytics manager (import/export/reset, unresolved command alias mapping, offline accuracy evaluation).</li><li><strong>Flexible Activation</strong> — supports <code>RMB</code>, <code>MMB</code>, custom keyboard shortcuts (separate triggers for Manual and Trained or combined display), and <code>Auto-show</code> on selection.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "smart_context_menu_config.json",
+      "smart_context_menu_trained_config.json",
+      "Workflow_Analytics"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 244907,
+  "bundle": {
+    "repoPath": "packages/smart-context-menu/bundle.zip",
+    "size": 60532,
+    "sha256": "bae22846f36bcc8a33c5cb68212189397e8a8958c5aa7b015925f9cb1c5df3f2"
+  },
+  "files": [
+    {
+      "path": "@active/Smart_Context_Menu/#analytics/wa_manager_ui.js",
+      "bundlePath": "_active/Smart_Context_Menu/#analytics/wa_manager_ui.js",
+      "repoPath": "packages/smart-context-menu/files/_active/Smart_Context_Menu/#analytics/wa_manager_ui.js",
+      "size": 49718,
+      "sha256": "5d1af5aaddff77406867957571ae0332a345d948bbed021550a1d3ca3c60751e"
+    },
+    {
+      "path": "@active/Smart_Context_Menu/#analytics/wa_markov.js",
+      "bundlePath": "_active/Smart_Context_Menu/#analytics/wa_markov.js",
+      "repoPath": "packages/smart-context-menu/files/_active/Smart_Context_Menu/#analytics/wa_markov.js",
+      "size": 18028,
+      "sha256": "8b44dabc45d59dafdf20905bd511397d1b80ee5dfb0b0fc02cef72c6eee601d6"
+    },
+    {
+      "path": "@active/Smart_Context_Menu/#analytics/wa_storage.js",
+      "bundlePath": "_active/Smart_Context_Menu/#analytics/wa_storage.js",
+      "repoPath": "packages/smart-context-menu/files/_active/Smart_Context_Menu/#analytics/wa_storage.js",
+      "size": 17118,
+      "sha256": "66ef3b52b24848f315d17984bb95a954ba5e9163a10f929501a44fb3be2b5d84"
+    },
+    {
+      "path": "@active/Smart_Context_Menu/#analytics/wa_tracker.js",
+      "bundlePath": "_active/Smart_Context_Menu/#analytics/wa_tracker.js",
+      "repoPath": "packages/smart-context-menu/files/_active/Smart_Context_Menu/#analytics/wa_tracker.js",
+      "size": 14888,
+      "sha256": "4959e7f7916e242eb70649a63804f4e9f0d5ebf639385a2a68d38dca173e5113"
+    },
+    {
+      "path": "@active/Smart_Context_Menu/Smart_Context_Menu.js",
+      "bundlePath": "_active/Smart_Context_Menu/Smart_Context_Menu.js",
+      "repoPath": "packages/smart-context-menu/files/_active/Smart_Context_Menu/Smart_Context_Menu.js",
+      "size": 130591,
+      "sha256": "7c772341519a48433f85d9f9bb0cb80875c1d3dbd60c8f561fe91f533dbe648d"
+    },
+    {
+      "path": "@active/Smart_Context_Menu/Smart_Context_Menu_info.json",
+      "bundlePath": "_active/Smart_Context_Menu/Smart_Context_Menu_info.json",
+      "repoPath": "packages/smart-context-menu/files/_active/Smart_Context_Menu/Smart_Context_Menu_info.json",
+      "size": 4368,
+      "sha256": "7d3374626fc017bedf1000ca8f0e7e45e0bc4446609cff691d625b6aa6145c00"
+    },
+    {
+      "path": "@localization/Smart_Context_Menu_lang_ru.json",
+      "bundlePath": "_localization/Smart_Context_Menu_lang_ru.json",
+      "repoPath": "packages/smart-context-menu/files/_localization/Smart_Context_Menu_lang_ru.json",
+      "size": 10196,
+      "sha256": "bfa7f75ac6c3b07b3e92349ba6927bc0ecff96e26e60cfa692a9de5930044bbb"
+    }
+  ]
+}

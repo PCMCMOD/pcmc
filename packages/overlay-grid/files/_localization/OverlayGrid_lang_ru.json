@@ -1,0 +1,11 @@
+{
+    "title": "Сетка (Overlay)",
+    "lbl_type": "Тип сетки",
+    "lbl_color": "Цвет",
+    "lbl_opacity": "Прозр.",
+    "lbl_width": "Толщина",
+    "opt_thirds": "Правило третей",
+    "opt_grid4": "Сетка 4x4",
+    "opt_phi": "Золотое сечение",
+    "opt_center": "Центр + Диагонали"
+}

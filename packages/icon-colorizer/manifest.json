@@ -1,0 +1,65 @@
+{
+  "id": "icon-colorizer",
+  "name": "Icon_Colorizer",
+  "version": "1.1.0",
+  "kind": "mod",
+  "category": "styling",
+  "author": "PCMC",
+  "icon": "palette",
+  "media": {
+    "cover": "media/icon-colorizer/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Icon_Colorizer",
+  "description": {
+    "ru": "Расширенная настройка левой панели инструментов Plasticity: цвета по категориям, размеры, отступы и экспорт JSON.",
+    "en": "Detailed styling for the Plasticity SVG toolbar: per-category tool coloring, dimensions, offsets, and JSON import/export."
+  },
+  "longDescription": {
+    "ru": "<p>Панель полной кастомизации стандартной SVG-панели инструментов Plasticity.</p><h4>Основные возможности</h4><ul><li><strong>Раскраска по категориям</strong> — индивидуальные цвета для линий, кривых, полигонов, прямоугольников, операций с кривыми, тел и измерений.</li><li><strong>Геометрия и позиция</strong> — настройка размера кнопок и иконок, межкнопочного интервала, смещения по X/Y, разделителей и скругления каждого угла.</li><li><strong>Фон и анимации</strong> — настройка цвета и прозрачности фона, анимаций при наведении и опционального скрытия панели.</li><li><strong>Экспорт и импорт</strong> — сохранение и перенос настроек в формате JSON, а также сброс к значениям по умолчанию.</li></ul>",
+    "en": "<p>Comprehensive customization panel for Plasticity's native SVG tool sidebar.</p><h4>Key Features</h4><ul><li><strong>Per-Category Coloring</strong> — custom icon colors for lines, curves, polygons, rectangles, curve operations, solids, and measurements.</li><li><strong>Dimensions and Layout</strong> — configurable button and icon sizes, spacing, X/Y icon offsets, separator dimensions, and per-corner border radius.</li><li><strong>Background and Motion</strong> — custom background color, opacity, hover animations, and optional panel hiding (restorable via Command Hub).</li><li><strong>JSON Import/Export</strong> — export, import, and reset toolbar presets cleanly.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "style_svg.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 52581,
+  "files": [
+    {
+      "path": "@active/Icon_Colorizer/Icon_Colorizer.js",
+      "bundlePath": "_active/Icon_Colorizer/Icon_Colorizer.js",
+      "repoPath": "packages/icon-colorizer/files/_active/Icon_Colorizer/Icon_Colorizer.js",
+      "size": 46687,
+      "sha256": "2521f83e8e58c67806bb124e907885ce7075d57e3236733682446aa8fc5737fe"
+    },
+    {
+      "path": "@active/Icon_Colorizer/Icon_Colorizer_info.json",
+      "bundlePath": "_active/Icon_Colorizer/Icon_Colorizer_info.json",
+      "repoPath": "packages/icon-colorizer/files/_active/Icon_Colorizer/Icon_Colorizer_info.json",
+      "size": 2507,
+      "sha256": "d0c2327c8e2247e15bffdf285a36aacd8ec48f31775d29bd0f8a869bcde203d9"
+    },
+    {
+      "path": "@localization/Icon_Colorizer_lang_ru.json",
+      "bundlePath": "_localization/Icon_Colorizer_lang_ru.json",
+      "repoPath": "packages/icon-colorizer/files/_localization/Icon_Colorizer_lang_ru.json",
+      "size": 3387,
+      "sha256": "0f6cfef15420290be3cbcd3dd1a862677cfb667246948787428ae7a9a0e030ad"
+    }
+  ]
+}

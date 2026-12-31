@@ -1,0 +1,67 @@
+{
+  "id": "theme-engine",
+  "name": "Theme_Engine",
+  "version": "2.2.0",
+  "kind": "theme",
+  "category": "styling",
+  "author": "PCMC",
+  "icon": "palette",
+  "media": {
+    "cover": "media/theme-engine/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Theme_Engine",
+  "description": {
+    "ru": "Менеджер и редактор тем интерфейса Plasticity: палитры, цвета сцены и вьюпорта, размеры UI и Glassmorphism.",
+    "en": "Theme manager and live editor for Plasticity: color palettes, viewport/scene colors, UI sizing, and Glassmorphism."
+  },
+  "longDescription": {
+    "ru": "<p>Полноценный менеджер и визуальный редактор тем оформления Plasticity с прямым управлением <code>theme.json</code> и автоматическим бэкапом оригинала.</p><h4>Основные возможности</h4><ul><li><strong>Редактор палитр</strong> — настройка фона вьюпорта, нейтральных и акцентных оттенков, цветов сцены и оконных компонентов.</li><li><strong>Размеры и Glassmorphism</strong> — регулировка отступов, скруглений, прозрачности и блюра окон с поддержкой системных переменных PCMC.</li><li><strong>Пресеты тем</strong> — создание, редактирование, переключение и хранение пользовательских тем с уникальными ID.</li><li><strong>Расширенный режим</strong> — тонкая настройка отдельных токенов и автоподбор комплементарных акцентов.</li><li><strong>Автоакцент</strong> — один выбранный цвет раскладывается на все 10 оттенков акцента.</li></ul>",
+    "en": "<p>Visual theme manager and live editor for Plasticity with direct <code>theme.json</code> integration and automatic original-theme backup.</p><h4>Key Features</h4><ul><li><strong>Palette Editor</strong> — configures viewport background, neutral and accent ramps, scene colors, and window UI surfaces.</li><li><strong>Sizing and Glassmorphism</strong> — controls UI spacing, opacity, and backdrop blur across Plasticity and PCMC mod windows.</li><li><strong>Theme Presets</strong> — create, save, switch, and manage reusable presets with unique IDs.</li><li><strong>Advanced Mode</strong> — fine-grained token overrides and automatic complementary accent color generation.</li><li><strong>Auto Accent</strong> — one picked color is spread into all ten accent shades.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "theme_engine.json",
+      "theme_presets.json",
+      "theme_engine_hard_backup.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 112925,
+  "files": [
+    {
+      "path": "@active/Theme_Engine/Theme_Engine.js",
+      "bundlePath": "_active/Theme_Engine/Theme_Engine.js",
+      "repoPath": "packages/theme-engine/files/_active/Theme_Engine/Theme_Engine.js",
+      "size": 105865,
+      "sha256": "8f66ab42a699b0290e46de155b20ce454372c6529f379d6ff57fda861a36958b"
+    },
+    {
+      "path": "@active/Theme_Engine/Theme_Engine_info.json",
+      "bundlePath": "_active/Theme_Engine/Theme_Engine_info.json",
+      "repoPath": "packages/theme-engine/files/_active/Theme_Engine/Theme_Engine_info.json",
+      "size": 2674,
+      "sha256": "857471c916b0efe5f9ba4bac8ccaf99a723e23f2c82b6c00fb3843eb57dd9c01"
+    },
+    {
+      "path": "@localization/Theme_Engine_lang_ru.json",
+      "bundlePath": "_localization/Theme_Engine_lang_ru.json",
+      "repoPath": "packages/theme-engine/files/_localization/Theme_Engine_lang_ru.json",
+      "size": 4386,
+      "sha256": "6c83b5e3420fb595f485144eb40aa8c3639c75b11e30065808b8f7088fea1c2b"
+    }
+  ]
+}

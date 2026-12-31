@@ -1,0 +1,50 @@
+{
+  "id": "fraction-scale",
+  "name": "FractionScale",
+  "version": "3.0.0",
+  "kind": "mod",
+  "category": "modeling",
+  "author": "Community",
+  "icon": "scale",
+  "media": {
+    "cover": "media/fraction-scale/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/FractionScale",
+  "description": {
+    "en": "Fractional step scaling presets and quick scale multipliers in the viewport.",
+    "ru": "Дробные шаги масштабирования и быстрые множители в окне проекции."
+  },
+  "longDescription": {
+    "ru": "<p>Мод отслеживает активный числовой тултип Plasticity и при прокрутке колеса мыши раскрывает симметричную шкалу быстрых значений, подстраиваясь под тему интерфейса.</p><h4>Основные возможности</h4><ul><li><strong>Шкала дробей по умолчанию</strong> — прокрутка колеса мыши выбирает значения <code>0</code>, <code>1/8</code>, <code>1/4</code>, <code>1/3</code>, <code>3/8</code>, <code>1/2</code>, <code>5/8</code>, <code>2/3</code>, <code>3/4</code>, <code>7/8</code> и <code>1</code> с отображением десятичного числа (до 5 знаков) и процентов.</li><li><strong>Режимы точности с модификаторами</strong> — <code>Shift</code> + колесо меняет целую часть на <code>±1</code> с сохранением дроби; <code>Ctrl</code> + колесо переключает десятые <code>0,0–1,0</code>; <code>Ctrl+Shift</code> + колесо — десятые <code>1,0–2,0</code>; <code>Ctrl+Alt</code> + колесо — сотые внутри текущей десятой.</li><li><strong>Точный ввод без конфликтов</strong> — остается скрытой до первой прокрутки, накапливает точные дельты тачпада, а при обновлении заменяет только ранее введенные шкалой цифры.</li></ul>",
+    "en": "<p>Tracks Plasticity's floating numeric readout and reveals a theme-matched picker scale on the first mouse-wheel scroll.</p><h4>Key Features</h4><ul><li><strong>Default Fraction Scale</strong> — scrolling the wheel selects <code>0</code>, <code>1/8</code>, <code>1/4</code>, <code>1/3</code>, <code>3/8</code>, <code>1/2</code>, <code>5/8</code>, <code>2/3</code>, <code>3/4</code>, <code>7/8</code>, and <code>1</code>, showing both 5-digit decimal values and percentages.</li><li><strong>Modifier Precision Modes</strong> — <code>Shift</code> + wheel steps the integer part by <code>±1</code> while keeping the fraction; <code>Ctrl</code> + wheel selects tenths <code>0,0–1,0</code>; <code>Ctrl+Shift</code> + wheel selects <code>1,0–2,0</code>; <code>Ctrl+Alt</code> + wheel selects hundredths within the active tenth.</li><li><strong>Non-Intrusive Replacement</strong> — stays hidden until scrolled, accumulates fine touchpad deltas smoothly, and replaces only its own wheel-entered digits via keyboard events.</li></ul>"
+  },
+  "requires": {},
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 19324,
+  "files": [
+    {
+      "path": "@active/FractionScale/FractionScale.js",
+      "bundlePath": "_active/FractionScale/FractionScale.js",
+      "repoPath": "packages/fraction-scale/files/_active/FractionScale/FractionScale.js",
+      "size": 16054,
+      "sha256": "9f031207d5366103749f3e96f7dcf7733128db7a6be66878b7cbebcda9409e13"
+    },
+    {
+      "path": "@active/FractionScale/FractionScale_info.json",
+      "bundlePath": "_active/FractionScale/FractionScale_info.json",
+      "repoPath": "packages/fraction-scale/files/_active/FractionScale/FractionScale_info.json",
+      "size": 3270,
+      "sha256": "f9684c2f87c29de85f6855daf01f638b2ae7dcbe64f7feb138e872fa5f629a64"
+    }
+  ]
+}

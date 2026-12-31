@@ -1,0 +1,54 @@
+{
+  "id": "pcmc-camera-bookmarks",
+  "name": "PCMC_CameraBookmarks",
+  "version": "1.1.1",
+  "kind": "mod",
+  "category": "viewport",
+  "author": "PCMC",
+  "icon": "camera",
+  "media": {
+    "cover": "media/pcmc-camera-bookmarks/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "description": {
+    "ru": "Сохранение и управление ракурсами камеры по проектам, точные координаты YXZ, режим Auto Orbit и компактная панель закладок.",
+    "en": "Per-project camera view bookmarks, YXZ Euler coordinate editor, Auto Orbit turntable mode, and a collapsible compact bar."
+  },
+  "longDescription": {
+    "ru": "<p>Позволяет сохранять, переименовывать, обновлять и восстанавливать ракурсы камеры для каждого проекта отдельно. Данные и состояние окна изолируются в <code>localStorage</code> (<code>pcmc_camera_bookmarks</code>), чтобы имена проектов не сохранялись на диск в общих конфигах (с безопасной однократной миграцией из старого файла).</p><h4>Управление закладками</h4><ul><li><strong>Привязка к проекту:</strong> Автоматически очищает суффикс сессии <code>#</code> в ключе проекта, предотвращая потерю закладок после перезапуска, и поддерживает быстрое переключение в свернутой компактной панели.</li><li><strong>Редактирование:</strong> Сохранение текущего вида, обновление существующей закладки, переименование (через диалог <code>PCMC_UI</code> или встроенное поле) и удаление.</li><li><strong>Интеграция:</strong> Кнопка поддерживает док <code>ModPanel</code> (<code>data-pcmc-panel-btn</code>), в заголовке окна есть переключатель языка мода (<code>Авто / EN / RU</code>).</li></ul><h4>Координаты камеры и Auto Orbit</h4><ul><li><strong>Точные координаты (YXZ Euler):</strong> Сворачиваемый блок просмотра и ввода <code>Heading</code>, <code>Pitch</code>, <code>Bank</code>, <code>Position</code> и <code>Target</code> с симметричной математикой без скачков при прокрутке колесиком.</li><li><strong>Auto Orbit:</strong> Плавное вращение камеры с настройкой скорости, синхронизацией <code>setNeedsUpdate</code>, блокировкой в ортографическом виде и автоматической остановкой при ручной навигации (MMB/RMB/Alt+LMB/колесо), сохраняя возможность работы с объектами ЛКМ.</li></ul>",
+    "en": "<p>Saves, renames, updates, and restores viewport camera bookmarks on a per-project basis. All bookmarks and window layout states are stored privately in <code>localStorage</code> (<code>pcmc_camera_bookmarks</code>) so project names never leak to shared configs (with safe one-time migration from legacy files).</p><h4>Bookmark Management</h4><ul><li><strong>Per-Project Storage:</strong> Normalizes session <code>#</code> suffixes in project IDs so bookmarks persist reliably across restarts, and includes a compact collapsed quick-bar mode.</li><li><strong>View Actions:</strong> Save current view, overwrite an existing bookmark with the active camera, rename (via <code>PCMC_UI</code> dialog or inline input), or delete.</li><li><strong>Integration:</strong> Toggle button exposes <code>data-pcmc-panel-btn</code> for <code>ModPanel</code> docking, with a manual language switcher (<code>Auto / EN / RU</code>) in the window header.</li></ul><h4>Camera Coordinates and Auto Orbit</h4><ul><li><strong>YXZ Euler Coordinate Panel:</strong> Expandable editor for <code>Heading</code>, <code>Pitch</code>, <code>Bank</code>, <code>Position</code>, and <code>Target</code> with symmetric YXZ Euler conversion and smooth wheel stepping.</li><li><strong>Auto Orbit:</strong> Continuous turntable rotation with configurable speed, <code>setNeedsUpdate</code> sync, orthographic view guard, and automatic stop on manual camera navigation (MMB/RMB/Alt+LMB/wheel) while still allowing LMB object interaction.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core",
+      "pcmc-editor"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [
+      "pcmc_camera_coords_expanded",
+      "pcmc_camera_presets_expanded"
+    ],
+    "personalLocalStorage": [
+      "pcmc_camera_bookmarks"
+    ]
+  },
+  "totalSize": 117408,
+  "files": [
+    {
+      "path": "@active/PCMC_CameraBookmarks.js",
+      "bundlePath": "_active/PCMC_CameraBookmarks.js",
+      "repoPath": "packages/pcmc-camera-bookmarks/files/_active/PCMC_CameraBookmarks.js",
+      "size": 117408,
+      "sha256": "af4472df4358e5c73a72330ed5397e694ddbc5b3cbc6820b9f72bca1ed0a2661"
+    }
+  ]
+}

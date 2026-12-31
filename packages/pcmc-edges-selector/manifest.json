@@ -1,0 +1,49 @@
+{
+  "id": "pcmc-edges-selector",
+  "name": "PCMC_EdgesSelector",
+  "version": "1.0.2",
+  "kind": "mod",
+  "category": "selection",
+  "author": "Community",
+  "icon": "edges-selector.svg",
+  "media": {
+    "cover": "media/pcmc-edges-selector/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "description": {
+    "en": "Advanced edge selection filters by angle, length, convexity, and loop criteria.",
+    "ru": "Расширенный выбор рёбер по углу, длине, выпуклости и петлям."
+  },
+  "longDescription": {
+    "ru": "<p>Инструмент анализа и быстрого отбора рёбер на выбранном теле (<code>command:pcmc-mod:edges-selector</code>) с поддержкой единиц измерения <code>mm</code>, <code>cm</code>, <code>m</code> и <code>in</code>, а также полной локализацией RU/EN.</p><h4>Режимы отбора</h4><ul><li><strong>По порогу длины (≤):</strong> Выделяет все рёбра тела, длина которых не превышает заданное пороговое значение.</li><li><strong>По точной длине с допуском:</strong> Находит рёбра с заданной целевой длиной в пределах указанного допуска (<code>Target length +- Tolerance</code>).</li><li><strong>Быстрые инструменты:</strong> Поиск самого короткого ребра на теле (<code>Shortest</code>) и поиск точек разрыва с прилегающими рёбрами (<code>Split points &amp; edges</code>).</li><li><strong>Auto-Delete:</strong> Переключатель автоматического удаления найденной выборки.</li></ul>",
+    "en": "<p>Edge inspection and selection utility (<code>command:pcmc-mod:edges-selector</code>) supporting <code>mm</code>, <code>cm</code>, <code>m</code>, and <code>in</code> units with full EN/RU localization.</p><h4>Selection Modes</h4><ul><li><strong>By Length Threshold (≤):</strong> Selects all edges on the active body whose length is less than or equal to the specified threshold.</li><li><strong>By Target Length (Exact):</strong> Matches edges within a configurable length and tolerance range (<code>Target length +- Tolerance</code>).</li><li><strong>Quick Tools:</strong> Locates the shortest edge on a Solid/Sheet body (<code>Shortest</code>) and detects split points together with their adjacent edges (<code>Split points &amp; edges</code>).</li><li><strong>Auto-Delete:</strong> Optional toggle to automatically delete the resulting selection.</li></ul>"
+  },
+  "requires": {},
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 60017,
+  "files": [
+    {
+      "path": "@active/PCMC_EdgesSelector.js",
+      "bundlePath": "_active/PCMC_EdgesSelector.js",
+      "repoPath": "packages/pcmc-edges-selector/files/_active/PCMC_EdgesSelector.js",
+      "size": 57686,
+      "sha256": "96155123b372d17a4f44f8df00d331974a2041042ec8c5bb599074e591856b9d"
+    },
+    {
+      "path": "@localization/PCMC_EdgesSelector_lang_ru.json",
+      "bundlePath": "_localization/PCMC_EdgesSelector_lang_ru.json",
+      "repoPath": "packages/pcmc-edges-selector/files/_localization/PCMC_EdgesSelector_lang_ru.json",
+      "size": 2331,
+      "sha256": "5839cd8000ee7b1c28f2e814b9430f5e29eec6594a645879d7349ca69bcda498"
+    }
+  ]
+}

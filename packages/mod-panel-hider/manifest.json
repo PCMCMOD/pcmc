@@ -1,0 +1,55 @@
+{
+  "id": "mod-panel-hider",
+  "name": "ModPanel_hider",
+  "version": "1.1.0",
+  "kind": "core",
+  "category": "core",
+  "author": "PCMC",
+  "icon": "eye",
+  "media": {
+    "cover": "media/mod-panel-hider/cover.svg"
+  },
+  "core": true,
+  "ghost": true,
+  "defaultEnabled": true,
+  "installRoot": "@active/ModPanel_hider",
+  "description": {
+    "ru": "В режиме Ghost Mode добавляет скрытый триггер в центре верхней панели Plasticity для быстрого показа и скрытия ModPanel и кнопки менеджера модов.",
+    "en": "In Ghost Mode, adds a hidden trigger area at the center of Plasticity's top bar to toggle ModPanel and the mod manager button."
+  },
+  "longDescription": {
+    "ru": "<p>Вспомогательный модуль маскировки интерфейса модификаций, активирующийся исключительно при включенном Ghost Mode (<code>pcmc_ghost_mode = '1'</code>).</p><h4>Основные возможности</h4><ul><li><strong>Скрытый триггер</strong> — размещает невидимую 80-пиксельную зону в центре верхней шапки окна Plasticity, не мешающую перетаскиванию окна.</li><li><strong>Проявление при наведении</strong> — при удержании курсора над зоной в течение 2 секунд плавно проявляет логотип PCMC для визуальной подсказки.</li><li><strong>Мгновенное переключение</strong> — клик по триггеру переключает видимость и кликабельность (<code>opacity</code> и <code>pointer-events</code>) элементов <code>#mod-master-panel</code> и <code>#mod-manager-button</code>, отслеживая перерисовки React через <code>MutationObserver</code>.</li></ul>",
+    "en": "<p>Companion stealth module that activates only when Ghost Mode is enabled (<code>localStorage.pcmc_ghost_mode === '1'</code>).</p><h4>Key Features</h4><ul><li><strong>Hidden Top-Bar Trigger</strong> — injects an invisible 80px trigger zone centered in Plasticity's top bar with window drag exclusion.</li><li><strong>Delayed Hover Reveal</strong> — hovering over the trigger area for 2 seconds fades in the PCMC logo icon as a subtle visual cue.</li><li><strong>Instant Visibility Toggle</strong> — clicking the trigger toggles <code>opacity</code> and <code>pointer-events</code> on <code>#mod-master-panel</code> and <code>#mod-manager-button</code>, surviving React re-renders via <code>MutationObserver</code>.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "mod-panel",
+      "pcmc-core"
+    ]
+  },
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 12691,
+  "files": [
+    {
+      "path": "@active/ModPanel_hider/ModPanel_hider.js",
+      "bundlePath": "_active/ModPanel_hider/ModPanel_hider.js",
+      "repoPath": "packages/mod-panel-hider/files/_active/ModPanel_hider/ModPanel_hider.js",
+      "size": 10107,
+      "sha256": "a828705a667097d272a8b6cec401767420db42d3377d542e748934dfe591f061"
+    },
+    {
+      "path": "@active/ModPanel_hider/ModPanel_hider_info.json",
+      "bundlePath": "_active/ModPanel_hider/ModPanel_hider_info.json",
+      "repoPath": "packages/mod-panel-hider/files/_active/ModPanel_hider/ModPanel_hider_info.json",
+      "size": 2584,
+      "sha256": "be0f1c2272ad2e0be480601a9e8afa4aaa2c0d2b020ea6a174d6dd74f2af9bb2"
+    }
+  ]
+}

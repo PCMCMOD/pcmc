@@ -1,0 +1,17 @@
+{
+    "title": {
+        "ru": "Стиль аутлайнера",
+        "en": "Outliner Groups"
+    },
+    "author": "PCMC",
+    "version": "2.5.1",
+    "summary": {
+        "ru": "Модульная кастомизация аутлайнера Plasticity с вкладками, плагинами, палитрой и синхронизацией стилей.",
+        "en": "Modular Outliner customization with tabs, plugins, color palette sync, and glassmorphism styling."
+    },
+    "description": {
+        "ru": "<p>Модульная система оформления и расширения аутлайнера (<code>#outliner/*</code> и плагины <code>#outliner/modules/*</code>).</p><h4>Основные возможности</h4><ul><li><strong>Модульная архитектура</strong> — ядро с менеджером вкладок, состоянием и подключаемыми плагинами оформления.</li><li><strong>Фон и прозрачность</strong> — настройка пользовательского фона, прозрачности и размытия под темы <code>Theme_Engine</code>.</li><li><strong>Синхронизация иконок и цветов</strong> — импорт палитры из <code>Icon_Colorizer</code> и улучшенное отображение SVG-иконок и подсветки выделения.</li><li><strong>Сохранение конфигурации</strong> — централизованное хранение пресетов и настроек аутлайнера.</li></ul>",
+        "en": "<p>Modular customization and extension engine for the Plasticity Outliner (<code>#outliner/*</code> and plugins in <code>#outliner/modules/*</code>).</p><h4>Key Features</h4><ul><li><strong>Modular Architecture</strong> — core state, tab manager, and pluggable styling modules.</li><li><strong>Background and Blur</strong> — custom outliner background, opacity, and glassmorphism integration with <code>Theme_Engine</code>.</li><li><strong>Palette and Icon Sync</strong> — syncs color palettes from <code>Icon_Colorizer</code> and improves SVG icon rendering and selection highlights.</li><li><strong>Persistent Presets</strong> — centralized storage for outliner style configurations.</li></ul>"
+    },
+    "name": "Outliner_Groups"
+}

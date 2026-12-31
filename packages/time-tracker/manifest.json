@@ -1,0 +1,92 @@
+{
+  "id": "time-tracker",
+  "name": "TimeTracker",
+  "version": "1.3.0",
+  "kind": "mod",
+  "category": "workflow",
+  "author": "Community",
+  "icon": "tt_main.svg",
+  "media": {
+    "cover": "media/time-tracker/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/TimeTracker",
+  "description": {
+    "en": "Per-project active modeling time tracker and shared project identity provider (Project_id).",
+    "ru": "Трекер времени работы по проектам и провайдер идентификатора проекта (Project_id)."
+  },
+  "longDescription": {
+    "ru": "<p>Отслеживает чистое время работы над каждым проектом Plasticity на основе модуля идентификации сцены <code>Project_id.js</code> и сохраняет статистику в <code>localStorage</code> (<code>tt.byProject.v4</code>).</p><h4>Основные возможности</h4><ul><li><strong>Авто-пауза и восстановление:</strong> Таймер автоматически ставится на паузу при потере фокуса окном (<code>blur</code>) и продолжает отсчет при возврате в программу (<code>focus</code>), закрывает активную сессию при выходе и восстанавливает оборванные записи после перезапуска без начисления лишнего времени.</li><li><strong>Привязка к проекту:</strong> Распознает сохраненные файлы по стабильному имени без лишних суффиксов и сохраняет текущий ID для несохраненной сцены при паузе/старте.</li><li><strong>Компактный виджет:</strong> Сворачивается в перетаскиваемую мини-панель поверх интерфейса с таймером, кнопкой Старт/Пауза и разворотом обратно в окно.</li><li><strong>История и экспорт:</strong> Отображает последние 100 сессий (хранит до 1000 на проект с сохранением общего <code>totalMs</code>), поддерживает EN/RU через <code>pls_boot_lang</code> и выгрузку в CSV (UTF-8 BOM) с защитой от формул.</li></ul>",
+    "en": "<p>Tracks active modeling time per Plasticity project using the shared <code>Project_id.js</code> detector and persists per-project history in <code>localStorage</code> (<code>tt.byProject.v4</code>).</p><h4>Key Features</h4><ul><li><strong>Auto-Pause and Recovery:</strong> Automatically pauses on window <code>blur</code> and resumes on window <code>focus</code>, closes active sessions on unload, and recovers interrupted sessions on restart without counting offline time.</li><li><strong>Per-Project Tracking:</strong> Keeps stable IDs for saved documents and preserves the active unsaved scene ID across pause/start cycles.</li><li><strong>Compact Floating Widget:</strong> Minimizes into a draggable mini-bar showing live time, Start/Pause toggle, and expand button.</li><li><strong>Session Log and Export:</strong> Displays the last 100 sessions (stores up to 1000 per project while preserving total <code>totalMs</code>), supports EN/RU via <code>pls_boot_lang</code>, and exports UTF-8 BOM CSV with formula neutralization.</li></ul>"
+  },
+  "requires": {},
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [],
+    "personalLocalStorage": [
+      "tt.byProject.v4"
+    ]
+  },
+  "totalSize": 44741,
+  "bundle": {
+    "repoPath": "packages/time-tracker/bundle.zip",
+    "size": 15478,
+    "sha256": "eacc18d240d69cfbbc2c713284af8ead047daf2730b771253e8963ab89fefd92"
+  },
+  "files": [
+    {
+      "path": "@active/TimeTracker/icons/tt_expand.svg",
+      "bundlePath": "_active/TimeTracker/icons/tt_expand.svg",
+      "repoPath": "packages/time-tracker/files/_active/TimeTracker/icons/tt_expand.svg",
+      "size": 169,
+      "sha256": "b6a9ae1e830365a0d652fb179262e68fef8c1771c2c8febf1e73d8822a88b69a"
+    },
+    {
+      "path": "@active/TimeTracker/icons/tt_main.svg",
+      "bundlePath": "_active/TimeTracker/icons/tt_main.svg",
+      "repoPath": "packages/time-tracker/files/_active/TimeTracker/icons/tt_main.svg",
+      "size": 221,
+      "sha256": "ba4225b963f34b9769712804b973868958ed4c86cd3fe07d4cf1695970fe8264"
+    },
+    {
+      "path": "@active/TimeTracker/icons/tt_pause.svg",
+      "bundlePath": "_active/TimeTracker/icons/tt_pause.svg",
+      "repoPath": "packages/time-tracker/files/_active/TimeTracker/icons/tt_pause.svg",
+      "size": 117,
+      "sha256": "08baa418fe7a3d483b4bd9573274d7d4f25d65684d68e2333d909faf26a78acb"
+    },
+    {
+      "path": "@active/TimeTracker/icons/tt_play.svg",
+      "bundlePath": "_active/TimeTracker/icons/tt_play.svg",
+      "repoPath": "packages/time-tracker/files/_active/TimeTracker/icons/tt_play.svg",
+      "size": 99,
+      "sha256": "e7e8af129ab693fdbc0dec31759c94c2d169b8ab40e543209d39a9945c005e48"
+    },
+    {
+      "path": "@active/TimeTracker/Project_id.js",
+      "bundlePath": "_active/TimeTracker/Project_id.js",
+      "repoPath": "packages/time-tracker/files/_active/TimeTracker/Project_id.js",
+      "size": 6771,
+      "sha256": "b60a5987781a67740c7cf253e34b84d7c5ce1394e8162c188a1693d0ee64dfb5"
+    },
+    {
+      "path": "@active/TimeTracker/Time-tracker.js",
+      "bundlePath": "_active/TimeTracker/Time-tracker.js",
+      "repoPath": "packages/time-tracker/files/_active/TimeTracker/Time-tracker.js",
+      "size": 33879,
+      "sha256": "5deb89407d27593cada62b47dd2651907532d8de3b3f88fd34a0adee5cc19e04"
+    },
+    {
+      "path": "@active/TimeTracker/TimeTracker_info.json",
+      "bundlePath": "_active/TimeTracker/TimeTracker_info.json",
+      "repoPath": "packages/time-tracker/files/_active/TimeTracker/TimeTracker_info.json",
+      "size": 3485,
+      "sha256": "08288dd1fd44ed833dced2dc3cb78852a31159bbf0aaf4e35be39122924cb0df"
+    }
+  ]
+}

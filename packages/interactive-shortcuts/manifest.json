@@ -1,0 +1,42 @@
+{
+  "id": "interactive-shortcuts",
+  "name": "Interactive_Shortcuts",
+  "version": "1.1.0",
+  "kind": "mod",
+  "category": "annotations",
+  "author": "PCMC",
+  "icon": "keyboard",
+  "media": {
+    "cover": "media/interactive-shortcuts/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "description": {
+    "ru": "Превращает нижнюю панель подсказок горячих клавиш Plasticity в кликабельные интерактивные кнопки.",
+    "en": "Turns Plasticity's bottom viewport shortcut hint overlay into clickable interactive buttons."
+  },
+  "longDescription": {
+    "ru": "<p>Отслеживает появление нижней панели подсказок во вьюпорте через <code>MutationObserver</code> и делает сами плашки клавиш кликабельными, оставляя пустые промежутки прозрачными для кликов по сцене.</p><h4>Возможности</h4><ul><li><strong>Интерактивные плашки:</strong> Каждая подсказка (<code>.bg-black-100-alpha</code>) получает курсор-указатель, подсветку при наведении и анимацию нажатия без удаления <code>pointer-events-none</code> у контейнера.</li><li><strong>Эмуляция клавиатуры:</strong> Разбирает комбинацию с пробелами и алиасами, отправляя нативные события <code>keydown</code> и <code>keyup</code> в окно.</li><li><strong>Модификаторы и спецклавиши:</strong> Поддерживает <code>Shift</code>, <code>Ctrl</code>, <code>Alt</code>, <code>Cmd</code>/<code>Meta</code>/<code>Win</code>, буквы (с нормализацией регистра), цифры, пунктуацию, <code>+</code>, <code>Tab</code>, <code>Esc</code>/<code>Escape</code>, <code>Enter</code>, <code>Space</code>, <code>Backspace</code>, <code>Delete</code>, стрелки, клавиши навигации и <code>F1</code>–<code>F12</code>.</li></ul>",
+    "en": "<p>Watches Plasticity's bottom viewport shortcut hint overlay via <code>MutationObserver</code> and makes individual shortcut badges clickable while keeping empty gaps click-through to the viewport.</p><h4>Features</h4><ul><li><strong>Clickable Hint Badges:</strong> Styles each <code>.bg-black-100-alpha</code> badge with pointer feedback, hover highlight, and press animation without removing <code>pointer-events-none</code> from the container.</li><li><strong>Keyboard Event Synthesis:</strong> Parses shortcut labels (including spaces and aliases) and dispatches native <code>keydown</code> and <code>keyup</code> events to <code>window</code>.</li><li><strong>Modifiers and Special Keys:</strong> Supports <code>Shift</code>, <code>Ctrl</code>, <code>Alt</code>, <code>Cmd</code>/<code>Meta</code>/<code>Win</code>, letters (normalized case), digits, punctuation, <code>+</code>, <code>Tab</code>, <code>Esc</code>/<code>Escape</code>, <code>Enter</code>, <code>Space</code>, <code>Backspace</code>, <code>Delete</code>, arrows, navigation keys, and <code>F1</code>–<code>F12</code>.</li></ul>"
+  },
+  "requires": {},
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 16589,
+  "files": [
+    {
+      "path": "@active/Interactive_Shortcuts.js",
+      "bundlePath": "_active/Interactive_Shortcuts.js",
+      "repoPath": "packages/interactive-shortcuts/files/_active/Interactive_Shortcuts.js",
+      "size": 16589,
+      "sha256": "cb3e92300bf480322bb99c170fb89e8c758914794ae6830db6d0bffe8666f57a"
+    }
+  ]
+}

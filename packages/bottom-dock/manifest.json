@@ -1,0 +1,1563 @@
+{
+  "id": "bottom-dock",
+  "name": "Bottom_Dock",
+  "version": "1.3.0",
+  "kind": "mod",
+  "category": "styling",
+  "author": "PCMC",
+  "icon": "layout",
+  "media": {
+    "cover": "media/bottom-dock/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Bottom_Dock",
+  "description": {
+    "ru": "Настраиваемая нижняя панель моделирования с выбором из 30 команд, разделителями, живым предпросмотром цветов и размеров и перемещением по Alt+Drag.",
+    "en": "Customizable bottom modeling toolbar with 30 mapped commands, separators, live style and color preview, and Alt+Drag screen repositioning."
+  },
+  "longDescription": {
+    "ru": "<p>Заменяет стандартный вид нижней панели инструментов Plasticity на гибко настраиваемую панель быстрого доступа.</p><h4>Основные возможности</h4><ul><li><strong>Управление кнопками:</strong> Выбор и сортировка 30 команд из <code>BUTTON_COMMAND_MAP</code> (включая <code>XNurbs</code>, <code>Rect./Rad./Crv. Array</code>, <code>Boolean</code>, <code>Fillet</code> и др.), добавление разделителей и отступов.</li><li><strong>Визуальный редактор с предпросмотром:</strong> Настройка размера кнопок и иконок, отступов, скругления, тени, подписей, подсказок и индивидуальных цветов кнопок/панели (с откатом при отмене и поддержкой <code>color-mix</code>).</li><li><strong>Перемещение и скрытие:</strong> Свободное перетаскивание панели по экрану через <code>Alt+Drag</code>, сброс позиции и возможность скрыть панель с восстановлением через CommandHub (<code>command:interface:custom-bottompanel-lite-settings</code>).</li><li><strong>Хранение и перенос:</strong> Экспорт/импорт конфигурации в JSON с санитизацией параметров и мгновенным сбросом до значений по умолчанию.</li></ul>",
+    "en": "<p>Transforms Plasticity's native bottom modeling toolbar into a customizable quick-access bar with full visual and layout control.</p><h4>Key Features</h4><ul><li><strong>Button Composition:</strong> Toggle and reorder 30 commands from <code>BUTTON_COMMAND_MAP</code> (including <code>XNurbs</code>, <code>Rect./Rad./Crv. Array</code>, <code>Boolean</code>, <code>Fillet</code>, and more), plus separators and gaps.</li><li><strong>Live-Preview Styling:</strong> Customize button/icon sizes, spacing, border radius, shadow, labels, tooltips, hover scale, and per-button or panel colors with revert-on-cancel and <code>color-mix</code> opacity support.</li><li><strong>Repositioning and Visibility:</strong> Move the panel anywhere using <code>Alt+Drag</code>, reset its position, or hide it and restore anytime via CommandHub (<code>command:interface:custom-bottompanel-lite-settings</code>).</li><li><strong>Config Portability:</strong> Import and export validated JSON configurations with instant reset to defaults.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "Custom_bottompanel_config.json",
+      "Custom_bottompanel_lite_config.json",
+      "Custom_bottompanel_lite_position.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 333244,
+  "bundle": {
+    "repoPath": "packages/bottom-dock/bundle.zip",
+    "size": 166991,
+    "sha256": "189938935960bb56805cab57862fb1c94cc12376803aec8c4c93559631122f1b"
+  },
+  "files": [
+    {
+      "path": "@active/Bottom_Dock/Bottom_Dock.js",
+      "bundlePath": "_active/Bottom_Dock/Bottom_Dock.js",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Bottom_Dock.js",
+      "size": 93400,
+      "sha256": "280418f6ba7aa739a7b0d6163c5f5e162efdab7d72554a9328be8fc0215dee28"
+    },
+    {
+      "path": "@active/Bottom_Dock/Bottom_Dock_info.json",
+      "bundlePath": "_active/Bottom_Dock/Bottom_Dock_info.json",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Bottom_Dock_info.json",
+      "size": 3411,
+      "sha256": "e7bd9941ec0133f1630272103fcb62eaca8d547891681034456255ec30ef6f38"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/align.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/align.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/align.svg",
+      "size": 1717,
+      "sha256": "6b9256dab0fbe05dc32b7c4a3116dc3fa720f55bee4cacd82002e96ab4fc6cdd"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/alternative-duplicate.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/alternative-duplicate.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/alternative-duplicate.svg",
+      "size": 1527,
+      "sha256": "ebcfadedb5a7c95e68dee727d4086f59ce6df81fb8e1c1f8da85458e317308f5"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/boolean.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/boolean.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/boolean.svg",
+      "size": 433,
+      "sha256": "bea055e1f59837fbf933dd436e545226a93a296c5dab1d82f3364eef5ec5c1f3"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/bridge-curve.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/bridge-curve.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/bridge-curve.svg",
+      "size": 953,
+      "sha256": "b8e05ff7946753350272ce3e2e8298eb1c15d3b0849babd5a5a3033e583eea9e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/bridge-surface.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/bridge-surface.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/bridge-surface.svg",
+      "size": 953,
+      "sha256": "b8e05ff7946753350272ce3e2e8298eb1c15d3b0849babd5a5a3033e583eea9e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/bridge.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/bridge.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/bridge.svg",
+      "size": 953,
+      "sha256": "b8e05ff7946753350272ce3e2e8298eb1c15d3b0849babd5a5a3033e583eea9e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/center-box.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/center-box.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/center-box.svg",
+      "size": 587,
+      "sha256": "e9b587b757a4032dfa3a5e804179540ca8df2b28c00831dd3151db750c88c9bf"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/center-circle.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/center-circle.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/center-circle.svg",
+      "size": 440,
+      "sha256": "74b26fdf1a6a8e9844b7d764b132a2f778bd7e6e9f040342c59675d966200c95"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/center-point-arc.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/center-point-arc.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/center-point-arc.svg",
+      "size": 281,
+      "sha256": "069a96b310508888951079117e29ff23b74629c3dac492aaf0162f8779d1d292"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/center-rectangle.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/center-rectangle.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/center-rectangle.svg",
+      "size": 488,
+      "sha256": "675ec6e34a1db70c5fb8c09bd9b8b528341928455b0640bb47366640e88750e9"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/check.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/check.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/check.svg",
+      "size": 298,
+      "sha256": "29f58b7a4c573f65b68501c9cbb9b6b2fc40020cf81f7d9bd5b3b9be4a9bdf0e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/complete-edge.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/complete-edge.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/complete-edge.svg",
+      "size": 555,
+      "sha256": "331f72b1024b2f0b20849c3066e437ae885d4f692af7d494a8f5de0cfeab0fc0"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/constrained-surface.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/constrained-surface.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/constrained-surface.svg",
+      "size": 671,
+      "sha256": "2220eb6125a068a91b1fada615f220fd96f9322d2bb402b523d9822910ff607d"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/control-point-curve.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/control-point-curve.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/control-point-curve.svg",
+      "size": 537,
+      "sha256": "f4a2c95622abc80f54081a0c519659717dd7e7e6572906b52af5e5fb747d1158"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/convert-controlpoints.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/convert-controlpoints.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/convert-controlpoints.svg",
+      "size": 582,
+      "sha256": "15b1edd1cebd38208e700b4c8ac78da9ab68b499d59ea04b999dcdacd03e0732"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/convert-edges.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/convert-edges.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/convert-edges.svg",
+      "size": 651,
+      "sha256": "0a0a9b98758a7f29ddea734c27f1837bd42a63e4c118658b79ff1768d3bf390f"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/convert-faces.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/convert-faces.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/convert-faces.svg",
+      "size": 519,
+      "sha256": "4a2ac9ee35ef6ca28d34a9efe6e3b53e232bbad23310507e42c8854f3128a2b7"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/convert-groups.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/convert-groups.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/convert-groups.svg",
+      "size": 2117,
+      "sha256": "9e0cdc955518bae1a9adf5c081c4ea447bb30114bdde786584eec2b5381e77cd"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/convert-solids.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/convert-solids.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/convert-solids.svg",
+      "size": 832,
+      "sha256": "d0cf14dd346fd3924ffe8ac411e4361533cf4b86d83304f018fd6106771a8b83"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/convert-vertex.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/convert-vertex.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/convert-vertex.svg",
+      "size": 696,
+      "sha256": "9b8c65f7ab1bbaa9a1878a06293c45987eea0f0efc6123d4c00e4c572442827e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/copy-with-placement.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/copy-with-placement.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/copy-with-placement.svg",
+      "size": 617,
+      "sha256": "2f4d4c8a5b9690964b35ff9234c8c15d1852dc26a8ae5589fa101edd66d94a7e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/corner-box.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/corner-box.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/corner-box.svg",
+      "size": 417,
+      "sha256": "0a51dedfc28d0fef8f39f503992986b8e035158a3ef15c7367e236448fe369c6"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/corner-rectangle.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/corner-rectangle.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/corner-rectangle.svg",
+      "size": 671,
+      "sha256": "fcbbe9dc909fe23bb901d17635fecf3d1aa22f579f18f6db6e78196aaa3148ca"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/create-instance.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/create-instance.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/create-instance.svg",
+      "size": 3243,
+      "sha256": "a5ab9aafe6c33f16a0e48cb44f45623a3e2a3a9cb3757e7cdf2626fee06da37f"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/create-outline.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/create-outline.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/create-outline.svg",
+      "size": 1345,
+      "sha256": "6d0aac0612e98f3f215bc492cf7dc810d3677279f3767a59b90e5e7460053f93"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/create-viewspace-construction-plane-at-origin.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/create-viewspace-construction-plane-at-origin.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/create-viewspace-construction-plane-at-origin.svg",
+      "size": 1111,
+      "sha256": "8d482ef3f35dca0f82afd100b082bb682006c13d34d0c82f315d104494b1ccdd"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/create-viewspace-construction-plane.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/create-viewspace-construction-plane.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/create-viewspace-construction-plane.svg",
+      "size": 1111,
+      "sha256": "8d482ef3f35dca0f82afd100b082bb682006c13d34d0c82f315d104494b1ccdd"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/curve-array.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/curve-array.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/curve-array.svg",
+      "size": 2433,
+      "sha256": "a5acbe89848af76c790af365a75f8ae9072ae592eae7652d07030ec98f7a8655"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/curve.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/curve.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/curve.svg",
+      "size": 514,
+      "sha256": "5dff1c408cbe359aeb9c6cf775c2527c9a6791bf6ffbfe5052f8a5ddb63b748a"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/cut-curve.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/cut-curve.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/cut-curve.svg",
+      "size": 1881,
+      "sha256": "e3b1f32b9d1c555a5f063e4034af05cc5415c4935162fd8485cfae8600b9a795"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/cut.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/cut.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/cut.svg",
+      "size": 833,
+      "sha256": "d0149bfcb46caf1d9a18d8e65df7c7bb35bc987dd0bdee88fa75db6fa542f9ef"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/cylinder.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/cylinder.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/cylinder.svg",
+      "size": 1304,
+      "sha256": "27bc5af2a6a8429d0d3d997752e1eedb6512ca230f0bed8807cb8ad2fc77bb33"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/deform.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/deform.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/deform.svg",
+      "size": 1538,
+      "sha256": "2a0ba94382e00b293befdf20e1aacb719db85147040f9ee6116588f57aad930d"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/delete-redundant-topology.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/delete-redundant-topology.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/delete-redundant-topology.svg",
+      "size": 877,
+      "sha256": "69ff00f8f43009e052f789d1beaab8a0aad74148e731bc4b2b0c167f838541ce"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/delete.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/delete.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/delete.svg",
+      "size": 585,
+      "sha256": "e606df6535331bf8e6f6bd1472bf03ebb60f8c6a960c724051d4fabfe497376c"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/deselect-all.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/deselect-all.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/deselect-all.svg",
+      "size": 1166,
+      "sha256": "6d6309c46cfa4727e5293baebd2348320d40ca6ec7c08dc16e19b2166b164615"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/dimension.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/dimension.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/dimension.svg",
+      "size": 550,
+      "sha256": "a2ac09d4eb76cd6173335c7d43af46396c11cdd9fdaa05ae3a899273e49887b3"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/dissolve.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/dissolve.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/dissolve.svg",
+      "size": 680,
+      "sha256": "56bbf63a2ba4bdc6c0fca3a0361f1793c653e1fd34f7755ebbcf081f7f609404"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/dolly.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/dolly.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/dolly.svg",
+      "size": 1831,
+      "sha256": "dff2096da9514faad721aec7861e5adf7cf1a0ae8e63ec8c9eb1b89d8f8e80f6"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/draft-face.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/draft-face.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/draft-face.svg",
+      "size": 1105,
+      "sha256": "4882cc4635c8fe91f939c0b3368695052caf260ab50d4d00e023a86e73897aba"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/duplicate.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/duplicate.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/duplicate.svg",
+      "size": 1103,
+      "sha256": "e552895c9c41fdf0dd3a53493f7d31bcd2bb134df9d50d170cacdf90641db218"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/ellipse.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/ellipse.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/ellipse.svg",
+      "size": 807,
+      "sha256": "856c71a7f319b18f9089bc9de7a7daa10549cb9fa89de0c96b736e83376641e4"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/export-3mf.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/export-3mf.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/export-3mf.svg",
+      "size": 2041,
+      "sha256": "bb084fa4c1476cd5688731f3b18fa24ef98618f05e1f0c3ebedac3af121b5029"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/export-hidden-line.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/export-hidden-line.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/export-hidden-line.svg",
+      "size": 718,
+      "sha256": "9273e1d6bf680c5748a28aa1b4718793334688fb2fae34387c4d34cb4f310a3a"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/export-iges.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/export-iges.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/export-iges.svg",
+      "size": 1924,
+      "sha256": "9761f6ea60007b6bb0a93df76afb6f765495d87881aadc6867f936430753d750"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/export-obj.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/export-obj.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/export-obj.svg",
+      "size": 1622,
+      "sha256": "98cb53a4fc14b4baf463000c48948543e6bde6f3c0c3993012f83a9ff64ad2bc"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/export-parasolid.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/export-parasolid.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/export-parasolid.svg",
+      "size": 1714,
+      "sha256": "275ff59e459f4058ab57eb164eb0ec7299eee5bd465e1920f6fa40b7179d08de"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/export-sat.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/export-sat.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/export-sat.svg",
+      "size": 1885,
+      "sha256": "71de41767af52453d62f7847907f7ebe5fa41295c16aad0c0056e4895315815c"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/export-step.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/export-step.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/export-step.svg",
+      "size": 1777,
+      "sha256": "406a61c4391910ce593542315a49e894fbbb57b46cc5c03488ae281563055b8c"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/export-stl.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/export-stl.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/export-stl.svg",
+      "size": 1658,
+      "sha256": "6a722f79f99a5b93d1795cddd07aa0c156432f4b7999c0aee965f3b1afb57244"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/export-svg.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/export-svg.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/export-svg.svg",
+      "size": 3863,
+      "sha256": "c2c8168d67ec917cc93e654bb2aaebaac2e5e6abd57f518048d790a7aacc8ff8"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/export.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/export.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/export.svg",
+      "size": 458,
+      "sha256": "a0490667d8151e2fc31b960003b0e2f734e6595f8b90b1441791516170034308"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/extend.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/extend.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/extend.svg",
+      "size": 1087,
+      "sha256": "40d228daab6c49cd88629df9d688f25f0c966575d9e5fbeae31efc6958b8d6a3"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/extrude.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/extrude.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/extrude.svg",
+      "size": 827,
+      "sha256": "b8f4e0a15ecefaf05ba73bdb13aec1a11d4ee3384719fb8b12b810be364cbae0"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/fillet-shell.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/fillet-shell.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/fillet-shell.svg",
+      "size": 1044,
+      "sha256": "f1c7e1f769f284e9c9a7524fe91c0d8465f0475c8b03307164779aef657e54e3"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/fillet.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/fillet.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/fillet.svg",
+      "size": 1044,
+      "sha256": "f1c7e1f769f284e9c9a7524fe91c0d8465f0475c8b03307164779aef657e54e3"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/find-boundary-edges.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/find-boundary-edges.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/find-boundary-edges.svg",
+      "size": 1011,
+      "sha256": "77346ae045fb1ddd0b12a2940c22571c1da5530b5d345fa666ad2c855f4184d7"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/focus.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/focus.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/focus.svg",
+      "size": 2113,
+      "sha256": "b53abff39c6fd39565ce529b76ac761a724e1510db65c59a3fc155a31280dedd"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/fork-material.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/fork-material.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/fork-material.svg",
+      "size": 2117,
+      "sha256": "274b374742c040f024b0120c7cccb7defad6624e7d4acaec3ff0b65d48aeca32"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/freestyle-mirror.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/freestyle-mirror.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/freestyle-mirror.svg",
+      "size": 1656,
+      "sha256": "c4b6ff4dbbfd49ae8528a254fae9c61bfdbb32e61943984cbe11c169eee6bf2f"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/freestyle-move.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/freestyle-move.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/freestyle-move.svg",
+      "size": 748,
+      "sha256": "111571f6ae51b4dddbb8fdebebc9261dd83c7f78e6ca917da192c768510449c8"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/freestyle-offset-planar-curve.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/freestyle-offset-planar-curve.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/freestyle-offset-planar-curve.svg",
+      "size": 1309,
+      "sha256": "bdc85352af0f12d2df7143ae6e67775c17565e27a5748239eeb1ec07f2e8419c"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/freestyle-rotate.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/freestyle-rotate.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/freestyle-rotate.svg",
+      "size": 612,
+      "sha256": "c3bdde7784c44b0b12b81ce104d37a7cab061ee749724d660c89de930095f447"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/freestyle-scale.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/freestyle-scale.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/freestyle-scale.svg",
+      "size": 937,
+      "sha256": "2ad13e92832e9f960a39e48d15f04c5b47cc12124f6f1f6f1b6100a0a5291ae1"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/grid-decrease.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/grid-decrease.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/grid-decrease.svg",
+      "size": 652,
+      "sha256": "25f5a30ce5e9236fa0172a1110dfe393ddf50e06a496c99550c722b68dc57397"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/grid-increase.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/grid-increase.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/grid-increase.svg",
+      "size": 707,
+      "sha256": "78db5e78d41e1c8f000144ff97c6aed8f8bc97f72e7db65d59476d5e3c523151"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/group-selected.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/group-selected.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/group-selected.svg",
+      "size": 880,
+      "sha256": "ba506aeaa34ada1564d9d7f6207d1f18dfac49b47c63ec7ce72d65840b484c68"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/hide-selected.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/hide-selected.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/hide-selected.svg",
+      "size": 807,
+      "sha256": "54408af3f4c140df44e3ee9d8b060b2442e52b901c2ea020bd630979aff20564"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/hide-unselected.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/hide-unselected.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/hide-unselected.svg",
+      "size": 1622,
+      "sha256": "89606991f0c6d1ae5e199ace3ee9cec49fece5a7a3bdd5ce143e99d51dbde542"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/hollow.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/hollow.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/hollow.svg",
+      "size": 644,
+      "sha256": "9c8669e2e71a904120901463d620cf6c2c78f626638c4bcbff99d15c4ae8983d"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-app-new-window.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-app-new-window.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-app-new-window.svg",
+      "size": 664,
+      "sha256": "e9b3d60a4d4d39602bbe056b007f05129e60501e4385a7e85d58da9949f5dad8"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-app-quit.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-app-quit.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-app-quit.svg",
+      "size": 472,
+      "sha256": "5e7de97d79bfedf980c3ebc74b1218329fb82ad204794a7270390421b1fdfca6"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-edit-repeat-last-command.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-edit-repeat-last-command.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-edit-repeat-last-command.svg",
+      "size": 873,
+      "sha256": "20c95fa866583e16e7cf23c87d927a2fd99130292726a0cd4e40abb458405699"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-orbit-dolly-in.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-orbit-dolly-in.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-orbit-dolly-in.svg",
+      "size": 943,
+      "sha256": "c7df3b08231278efc3ba56e2fb5b3bd76a1b887896bc45b5c2eba24e2bb51554"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-orbit-dolly-out.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-orbit-dolly-out.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-orbit-dolly-out.svg",
+      "size": 853,
+      "sha256": "5348b5da83c812a0a6edcdf86bf064ca8379d32203a17cf075752e0a9e0b9a44"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-orbit-pan-down.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-orbit-pan-down.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-orbit-pan-down.svg",
+      "size": 714,
+      "sha256": "8774fb13ac668ade31fe95da27f11504e2cc5a60b654180160cac62e4274fde2"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-orbit-pan-left.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-orbit-pan-left.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-orbit-pan-left.svg",
+      "size": 713,
+      "sha256": "603e8daf1cb1030e68084442b5c3e9177a54b5d2d8b35a3fbcbf10b497ee8776"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-orbit-pan-right.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-orbit-pan-right.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-orbit-pan-right.svg",
+      "size": 712,
+      "sha256": "2739f8a9d57abe05b5efa6eccde860edf0928955af86aaca327d8eb056a00335"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-orbit-pan-up.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-orbit-pan-up.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-orbit-pan-up.svg",
+      "size": 713,
+      "sha256": "f02dbc432f5052d21b6db3b77f4c8cdecdabce6d559c185c553967b77cd2317e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-orbit-rotate-down.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-orbit-rotate-down.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-orbit-rotate-down.svg",
+      "size": 818,
+      "sha256": "073f5098c5c0e97dd6abebc2105a043725f816d7f848ee31152ad6f87b95fd28"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-orbit-rotate-left.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-orbit-rotate-left.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-orbit-rotate-left.svg",
+      "size": 814,
+      "sha256": "6398e7b5535e940a7113092fb8b8b27bcb7a05a07dc2ffde46ef0a7562a5b0ec"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-orbit-rotate-right.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-orbit-rotate-right.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-orbit-rotate-right.svg",
+      "size": 812,
+      "sha256": "f32a060f1fd1e51f5e8497fe8677026a88504650f19d823448874f8d74d7fad9"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-orbit-rotate-up.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-orbit-rotate-up.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-orbit-rotate-up.svg",
+      "size": 814,
+      "sha256": "5bce0a8933236af4c540a560cbbae5f225cad3731da7374f0452a7ed928dd1b3"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-others.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-others.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-others.svg",
+      "size": 584,
+      "sha256": "509b9d713cdeeee49de48fa6b35b8ef7f35e8ce10fcd0fb3ef727ffba38868ae"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-radial.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-radial.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-radial.svg",
+      "size": 1442,
+      "sha256": "46cebea4e1bfb1f3dba6c676e87c4d297ed4b0860245716ea67ec6784124436f"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-reset.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-reset.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-reset.svg",
+      "size": 562,
+      "sha256": "5d8aa6d18fdb30088824d452ea8fe305207d231124387a1ef9e19ac4684de335"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-search.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-search.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-search.svg",
+      "size": 345,
+      "sha256": "d0893fa7c77bd796a65a93dcd8d6cf0fb0751c5e8351bf711ad1b1b8c4aef506"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/icon-suggested-commands.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/icon-suggested-commands.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/icon-suggested-commands.svg",
+      "size": 260,
+      "sha256": "ecff69c80af154a42f65b29b29cc6b62d6f2317e49bc4ab67d24e83d6cfa9c78"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/import.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/import.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/import.svg",
+      "size": 761,
+      "sha256": "15fea2643b90d1157580add661a0376611c5c2b782cfe7053fc17bc24babd3f0"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/imprint.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/imprint.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/imprint.svg",
+      "size": 1725,
+      "sha256": "794bd272730057b027b9d78e78df08f66ec2b39e710bf67cb5520995a54e89d2"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/insert-knot.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/insert-knot.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/insert-knot.svg",
+      "size": 2955,
+      "sha256": "b28c1761e48f19b0fa4580704ee5ac489082c28d59ac433026d3ad8217638030"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/invert-hidden.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/invert-hidden.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/invert-hidden.svg",
+      "size": 1258,
+      "sha256": "a42fccefbec9b1de5b37c8524462aa145af8735986e7fa80a1b7f1ec91f2437e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/invert-selection.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/invert-selection.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/invert-selection.svg",
+      "size": 1400,
+      "sha256": "56f5b57fd18254529b94aab86e6487cd40aa343d52c3137a2ff0ff294cd2168e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/isolate.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/isolate.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/isolate.svg",
+      "size": 1122,
+      "sha256": "327657869c189aea3c092d9eb1ccf702652de8951ecd8feb58848f5ef7c1516b"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/isoparam.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/isoparam.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/isoparam.svg",
+      "size": 1464,
+      "sha256": "abf3757a0f3300459267529a836cb11536beb5e511d99c5e3a03309b6eb275f0"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/join.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/join.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/join.svg",
+      "size": 311,
+      "sha256": "3efa760c5071f3649792d93a9031dc3129225900099d74d2856a966770838a52"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/line.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/line.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/line.svg",
+      "size": 355,
+      "sha256": "df7d5858eee1e4ef052001a9c50959adbcc4396500cc56c7ce346efa1db01924"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/lock-selected.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/lock-selected.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/lock-selected.svg",
+      "size": 1620,
+      "sha256": "e966655b7d075ae5c1271cafcf8ca549a9b2d234e5c0d9248f0f1f0d35f7837b"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/loft-guide.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/loft-guide.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/loft-guide.svg",
+      "size": 1347,
+      "sha256": "41c0090d832daa67f2eb3457c4fdedef9340450538b99860e8f2b0f3c4d2ef36"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/loft.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/loft.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/loft.svg",
+      "size": 1347,
+      "sha256": "41c0090d832daa67f2eb3457c4fdedef9340450538b99860e8f2b0f3c4d2ef36"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/match-face.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/match-face.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/match-face.svg",
+      "size": 762,
+      "sha256": "78b15ad3a5900ae75e979be90b9e0d21cacb3c78e089b4b9275936b2ef6408d3"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/measure-continuity.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/measure-continuity.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/measure-continuity.svg",
+      "size": 896,
+      "sha256": "2a2f3b635aaf7d7a3fe0f8270de0f4a148e88cbd3eb9fa85d16c47df1aea1e29"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/measure-curvature.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/measure-curvature.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/measure-curvature.svg",
+      "size": 938,
+      "sha256": "34499e76e53652d964f2d6429cba1de29398cf006c76fa752cb8247fc0954962"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/measure-distance.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/measure-distance.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/measure-distance.svg",
+      "size": 1818,
+      "sha256": "9abc9f16b6524581e60670aab2a0198db27580012413247155652198443fe30a"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/measure-radius.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/measure-radius.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/measure-radius.svg",
+      "size": 2355,
+      "sha256": "3798f91e79eaa826eb998d35def0115b6a8cffebdad2e8806ce06bb2cb430f89"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/mirror.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/mirror.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/mirror.svg",
+      "size": 860,
+      "sha256": "0dc5274812602efa8e88772964e8bdbaa84df279765c2e5818aa8e35c28eec30"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/mode-set-all.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/mode-set-all.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/mode-set-all.svg",
+      "size": 2117,
+      "sha256": "9e0cdc955518bae1a9adf5c081c4ea447bb30114bdde786584eec2b5381e77cd"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/mode-set-control-point.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/mode-set-control-point.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/mode-set-control-point.svg",
+      "size": 582,
+      "sha256": "15b1edd1cebd38208e700b4c8ac78da9ab68b499d59ea04b999dcdacd03e0732"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/mode-set-edge.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/mode-set-edge.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/mode-set-edge.svg",
+      "size": 651,
+      "sha256": "0a0a9b98758a7f29ddea734c27f1837bd42a63e4c118658b79ff1768d3bf390f"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/mode-set-face.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/mode-set-face.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/mode-set-face.svg",
+      "size": 519,
+      "sha256": "4a2ac9ee35ef6ca28d34a9efe6e3b53e232bbad23310507e42c8854f3128a2b7"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/mode-set-set-all.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/mode-set-set-all.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/mode-set-set-all.svg",
+      "size": 2117,
+      "sha256": "9e0cdc955518bae1a9adf5c081c4ea447bb30114bdde786584eec2b5381e77cd"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/mode-set-set-controlpoint.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/mode-set-set-controlpoint.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/mode-set-set-controlpoint.svg",
+      "size": 582,
+      "sha256": "15b1edd1cebd38208e700b4c8ac78da9ab68b499d59ea04b999dcdacd03e0732"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/mode-set-set-edge.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/mode-set-set-edge.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/mode-set-set-edge.svg",
+      "size": 651,
+      "sha256": "0a0a9b98758a7f29ddea734c27f1837bd42a63e4c118658b79ff1768d3bf390f"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/mode-set-set-face.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/mode-set-set-face.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/mode-set-set-face.svg",
+      "size": 519,
+      "sha256": "4a2ac9ee35ef6ca28d34a9efe6e3b53e232bbad23310507e42c8854f3128a2b7"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/mode-set-set-solid.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/mode-set-set-solid.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/mode-set-set-solid.svg",
+      "size": 832,
+      "sha256": "d0cf14dd346fd3924ffe8ac411e4361533cf4b86d83304f018fd6106771a8b83"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/mode-set-solid.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/mode-set-solid.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/mode-set-solid.svg",
+      "size": 832,
+      "sha256": "d0cf14dd346fd3924ffe8ac411e4361533cf4b86d83304f018fd6106771a8b83"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/move.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/move.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/move.svg",
+      "size": 748,
+      "sha256": "111571f6ae51b4dddbb8fdebebc9261dd83c7f78e6ca917da192c768510449c8"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/navigate-back.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/navigate-back.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/navigate-back.svg",
+      "size": 414,
+      "sha256": "f52c0de33ac1bc0c1e77249a85176774f7549fbd434c37b4100767b992de9310"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/navigate-bottom.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/navigate-bottom.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/navigate-bottom.svg",
+      "size": 486,
+      "sha256": "6e2e78e9f16223f6908a14cc1fc37f2e3001adf691b2d532239c9d03c97c991b"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/navigate-front.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/navigate-front.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/navigate-front.svg",
+      "size": 417,
+      "sha256": "40e92d07b329948e0b239edc1d5907257e0443d326c98beb127a577a70d965f5"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/navigate-left.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/navigate-left.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/navigate-left.svg",
+      "size": 481,
+      "sha256": "d2b4ac2d42e6c8282e1959edfed3d726d673fc67e080a76131f5cfa0d12097ae"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/navigate-right.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/navigate-right.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/navigate-right.svg",
+      "size": 487,
+      "sha256": "942d4276557c36189860d6a2a516cdf63e14b2a62a748fe4f4ccf3e7121a11eb"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/navigate-selection.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/navigate-selection.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/navigate-selection.svg",
+      "size": 2113,
+      "sha256": "b53abff39c6fd39565ce529b76ac761a724e1510db65c59a3fc155a31280dedd"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/navigate-top.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/navigate-top.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/navigate-top.svg",
+      "size": 482,
+      "sha256": "debbab8777bc60e1e145f685719e33a6a1bb5d57e7142ee5430f0b2d8f88513f"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/new.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/new.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/new.svg",
+      "size": 629,
+      "sha256": "256e8f49465401d5e1e5feac08bc694608cfcc7c230577cdf1c9615104ece8d1"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/offset-curve.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/offset-curve.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/offset-curve.svg",
+      "size": 1162,
+      "sha256": "1ecdd4330e0c635e6bacc256aab80c6a8027cf6fb3a6b470723ebea1ce92afdc"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/open.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/open.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/open.svg",
+      "size": 1148,
+      "sha256": "9aa5c5d4b7205a269de3dce8043b924d6239195d40f0c09c9d24a91c8f063f04"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/pan.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/pan.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/pan.svg",
+      "size": 1149,
+      "sha256": "eb33df55af855bea0c5101ede7e1bd636099da528700827e485af872296b6f12"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/paste-with-placement.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/paste-with-placement.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/paste-with-placement.svg",
+      "size": 593,
+      "sha256": "82939c332902461a78475ad1f121073875ac1ddd1c0e9579d97aa6084caddb84"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/patch.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/patch.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/patch.svg",
+      "size": 1064,
+      "sha256": "d87f53b38bf404ac251b4d4c67e8d537c0e0c52978fed550ba1e3716d8f26fd1"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/pipe.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/pipe.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/pipe.svg",
+      "size": 875,
+      "sha256": "4da903ee6b495e838c43bfe92e9af3ace1660d3a221690eb2e68b38a8908e01e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/place.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/place.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/place.svg",
+      "size": 1072,
+      "sha256": "73a73186a305b53a2d1488d17968f02d59c4e3caf0ccf7c67a612f8c6a6475a9"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/polygon.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/polygon.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/polygon.svg",
+      "size": 601,
+      "sha256": "0ca30b6535ba321af8d004a39c8517e089ba9ae7a8742c0f4df2b0ba4282a882"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/project.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/project.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/project.svg",
+      "size": 1909,
+      "sha256": "f2ebad8eb2b2815e8124a0b14ea2b685429e24281d1ad2bb60de95840594e575"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/publish-to-plasticity-share.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/publish-to-plasticity-share.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/publish-to-plasticity-share.svg",
+      "size": 3368,
+      "sha256": "651ad44cb5f5f808ef1c4c505eadb06d04d4cb75813af320bbac51831659108c"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/push-face.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/push-face.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/push-face.svg",
+      "size": 743,
+      "sha256": "444173e498c858ac1fce93480f446467bb15a3e03dd015c5649c87f5b807c16e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/quick-save-version.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/quick-save-version.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/quick-save-version.svg",
+      "size": 474,
+      "sha256": "e758faabffee9a63762b99c412e0687bfd6c7495f5f8484548649e8226a2b23c"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/radial-array.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/radial-array.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/radial-array.svg",
+      "size": 1972,
+      "sha256": "6a7d278ef00050fd95174140e81412c98a4f0ff5aca724160ec13190293688f1"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/radial-selection-mode.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/radial-selection-mode.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/radial-selection-mode.svg",
+      "size": 1534,
+      "sha256": "4944784f45046fed36b08315624a691543a6f467c1790ce6d979845d170ff485"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/radial-viewport-settings.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/radial-viewport-settings.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/radial-viewport-settings.svg",
+      "size": 1534,
+      "sha256": "4944784f45046fed36b08315624a691543a6f467c1790ce6d979845d170ff485"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/raise-degree.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/raise-degree.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/raise-degree.svg",
+      "size": 1172,
+      "sha256": "9cb8999767a3f32829e59489af71904fcafa286e55f302afe4f120bda2f79e9e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/realize-instances.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/realize-instances.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/realize-instances.svg",
+      "size": 2508,
+      "sha256": "256273d7781b0cdafee103058e7754ddce24a61286c56779d67dc2021e9705d4"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/rebuild.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/rebuild.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/rebuild.svg",
+      "size": 802,
+      "sha256": "5974861a90b6193cb5b8e4284431f87a183c9bb22c338c4d276e47753035045a"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/rectangular-array.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/rectangular-array.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/rectangular-array.svg",
+      "size": 1531,
+      "sha256": "605ccf924bbd795e0fcf06bcab4ae3e29e2fd2e84de028f780ca3544054877a7"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/remove-fillets-from-shell.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/remove-fillets-from-shell.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/remove-fillets-from-shell.svg",
+      "size": 1006,
+      "sha256": "2d67c838f68bd500b42f15a4ebc601d2b819b5e2a391c65e043017aa5d3b163f"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/remove-material.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/remove-material.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/remove-material.svg",
+      "size": 788,
+      "sha256": "9ebfee04eb8388db746db100470db83d122c1cd1d163d51499602805fd132adb"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/remove-nominal-surface.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/remove-nominal-surface.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/remove-nominal-surface.svg",
+      "size": 1310,
+      "sha256": "01ed7537733a3c9d4e3372cc414efa6eda1291e76b896b91f2094c8165c82687"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/repeat-last-command.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/repeat-last-command.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/repeat-last-command.svg",
+      "size": 1845,
+      "sha256": "9d12554226bcc87adc26014da2dfc5aabf5b47c0ef6ab2d0410d7b9d156360ac"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/reverse.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/reverse.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/reverse.svg",
+      "size": 550,
+      "sha256": "b2659e6c00a7945f783fca9be55e2a1a794d4f6a389152f2a4c465da98e78d33"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/revolve.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/revolve.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/revolve.svg",
+      "size": 1540,
+      "sha256": "4b41ec5d6a2c87f4d293941535e0fa679a794824a9514de446e73c39cbbab7ae"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/rotate.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/rotate.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/rotate.svg",
+      "size": 612,
+      "sha256": "c3bdde7784c44b0b12b81ce104d37a7cab061ee749724d660c89de930095f447"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/save-as-startup.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/save-as-startup.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/save-as-startup.svg",
+      "size": 474,
+      "sha256": "e758faabffee9a63762b99c412e0687bfd6c7495f5f8484548649e8226a2b23c"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/save-as.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/save-as.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/save-as.svg",
+      "size": 474,
+      "sha256": "e758faabffee9a63762b99c412e0687bfd6c7495f5f8484548649e8226a2b23c"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/save-version.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/save-version.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/save-version.svg",
+      "size": 474,
+      "sha256": "e758faabffee9a63762b99c412e0687bfd6c7495f5f8484548649e8226a2b23c"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/save.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/save.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/save.svg",
+      "size": 474,
+      "sha256": "e758faabffee9a63762b99c412e0687bfd6c7495f5f8484548649e8226a2b23c"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/scale.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/scale.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/scale.svg",
+      "size": 937,
+      "sha256": "2ad13e92832e9f960a39e48d15f04c5b47cc12124f6f1f6f1b6100a0a5291ae1"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/section-analysis.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/section-analysis.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/section-analysis.svg",
+      "size": 492,
+      "sha256": "55063015ab5387fed6165761a74339d5d9a6fb0dda05253abec7b69021b8fd6c"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/select-adjacent.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/select-adjacent.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/select-adjacent.svg",
+      "size": 681,
+      "sha256": "22541d85815746475bc9eaa0baf5c59c2a82ff32de56b9579bb82c25ab19b82e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/select-all-curves.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/select-all-curves.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/select-all-curves.svg",
+      "size": 1108,
+      "sha256": "eec1620fe387e3352391a6a13717c0d5adcc0de178eaec163ab682391fc96c8e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/select-all-measurements.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/select-all-measurements.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/select-all-measurements.svg",
+      "size": 5080,
+      "sha256": "c69f9726b4cb47ee5ba15f8fdacaf42dc7e0c40e097c1a7dc54328b7a0438eaa"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/select-all-sheets.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/select-all-sheets.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/select-all-sheets.svg",
+      "size": 3741,
+      "sha256": "13110b1696eb9b52b3186ccfcec25ed5fec36cb96ef6e6712cbc8c92eee9bd2a"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/select-all-solids.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/select-all-solids.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/select-all-solids.svg",
+      "size": 3346,
+      "sha256": "ebd7fa487fc45efb103fd757e4b62d8984799bd7dd1a0b6acf7c06a0a0db9b7b"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/select-all.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/select-all.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/select-all.svg",
+      "size": 2379,
+      "sha256": "e1aeab2ae5f64fb4a0b0321764a0201d68552c363704b5351c0ac85bdf3d7871"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/select-next-entity-collection.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/select-next-entity-collection.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/select-next-entity-collection.svg",
+      "size": 386,
+      "sha256": "22012e7a057bde6851435f9e73a3c4f372776577cb6c75d40b11dcd447caa22e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/select-previous-entity-collection.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/select-previous-entity-collection.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/select-previous-entity-collection.svg",
+      "size": 382,
+      "sha256": "0f987da99f7109f2e68d8f8383151f29e25a49844cad190e61009d526edbcd5d"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/set-construction-plane-to-selection.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/set-construction-plane-to-selection.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/set-construction-plane-to-selection.svg",
+      "size": 562,
+      "sha256": "5d8aa6d18fdb30088824d452ea8fe305207d231124387a1ef9e19ac4684de335"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/set-material.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/set-material.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/set-material.svg",
+      "size": 852,
+      "sha256": "b1f67e675488da31caee571a41f8b645ae5601c2488f52cc0c73f3fabcc61372"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/sidebar-toggle-left.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/sidebar-toggle-left.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/sidebar-toggle-left.svg",
+      "size": 741,
+      "sha256": "4d730d9e25506a1f0dfd89a6d630a27615224e31fce11911771ece43b67ec543"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/sidebar-toggle-right.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/sidebar-toggle-right.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/sidebar-toggle-right.svg",
+      "size": 736,
+      "sha256": "65dc568ed611989bbcddf8cb68a28db4c38708ae5076cbf2d7a6373667e99ac3"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/slide.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/slide.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/slide.svg",
+      "size": 881,
+      "sha256": "1e5aa9ecf6d86541475611b7985465c4d35d455d60cfde90d418b8c2c3c7484d"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/smart-command.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/smart-command.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/smart-command.svg",
+      "size": 767,
+      "sha256": "62df784203faa609828bc60fff5eaa7d552ce12fc61a111266b7eef64244205b"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/sphere.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/sphere.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/sphere.svg",
+      "size": 174,
+      "sha256": "ce231f73a051a3e441ccb4bd51c1650f5ed2eec96fe51d14d9b09d34a6d95edf"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/spiral.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/spiral.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/spiral.svg",
+      "size": 2419,
+      "sha256": "d0476c19fe2621888e3927bf2a915b01a4f849b64990f0a0716ae5cb6a70c698"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/split-segment.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/split-segment.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/split-segment.svg",
+      "size": 445,
+      "sha256": "b60b0753b1cbddc8a5122f8c0755a2a053ad2088941e4f7350dfe1235b48b7fb"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/square.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/square.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/square.svg",
+      "size": 3097,
+      "sha256": "f342e89e5ccf16704b13f9ecedcccde2037f1de8e019326a6dff0c4170f06ae7"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/subdivide.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/subdivide.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/subdivide.svg",
+      "size": 474,
+      "sha256": "14c2353bd5658f2cae164a78c56290a929f91c218ec22e047ec4ea48eb37965e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/sweep-tool.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/sweep-tool.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/sweep-tool.svg",
+      "size": 842,
+      "sha256": "c286c7d88da31be29eec8e1ef2ec4737605b8c87df4ac8be34050eefe0b622de"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/sweep.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/sweep.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/sweep.svg",
+      "size": 842,
+      "sha256": "c286c7d88da31be29eec8e1ef2ec4737605b8c87df4ac8be34050eefe0b622de"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/tangent-arc.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/tangent-arc.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/tangent-arc.svg",
+      "size": 827,
+      "sha256": "85b0f824f4525155dc0efa35d6e702f98079664a55c713050059f4b4e30a6118"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/tangent-circle.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/tangent-circle.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/tangent-circle.svg",
+      "size": 1697,
+      "sha256": "7890cb950cae4281db59073167ad5a1bfc2c49ad40175cb8ab73ca8b1ccded01"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/text.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/text.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/text.svg",
+      "size": 1013,
+      "sha256": "929b5ad00bebbe9fb6b077ece0e74e091c377853a235c027ebcd4dc305a584d7"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/thicken.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/thicken.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/thicken.svg",
+      "size": 521,
+      "sha256": "cf74f9ba67aa52c1ff43790930a9e9c7c9bda05475e1ba1c98ecd3254d14eeb2"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/three-point-arc.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/three-point-arc.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/three-point-arc.svg",
+      "size": 548,
+      "sha256": "c0721c083e1137cc86108426ee0bec45565eb51753d4f193c733dec5d011eb21"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/three-point-box.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/three-point-box.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/three-point-box.svg",
+      "size": 744,
+      "sha256": "f262112f6d59f3c073f865e7507023e311729fca21aa12ef3cca1203a4c5f8e4"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/three-point-circle.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/three-point-circle.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/three-point-circle.svg",
+      "size": 1180,
+      "sha256": "0a8c12e53e092ff721ed844d274d0eb94add3d8e3f1e58aaa974cd6549afd165"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/three-point-rectangle.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/three-point-rectangle.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/three-point-rectangle.svg",
+      "size": 688,
+      "sha256": "929b01b2f99d65da51877790fd0f26b85af1ae626c115537b567aafdbfab27ca"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-control-point.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-control-point.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-control-point.svg",
+      "size": 582,
+      "sha256": "15b1edd1cebd38208e700b4c8ac78da9ab68b499d59ea04b999dcdacd03e0732"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-controlpoint.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-controlpoint.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-controlpoint.svg",
+      "size": 582,
+      "sha256": "15b1edd1cebd38208e700b4c8ac78da9ab68b499d59ea04b999dcdacd03e0732"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-curves.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-curves.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-curves.svg",
+      "size": 651,
+      "sha256": "0a0a9b98758a7f29ddea734c27f1837bd42a63e4c118658b79ff1768d3bf390f"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-edge.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-edge.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-edge.svg",
+      "size": 651,
+      "sha256": "0a0a9b98758a7f29ddea734c27f1837bd42a63e4c118658b79ff1768d3bf390f"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-edges.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-edges.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-edges.svg",
+      "size": 651,
+      "sha256": "0a0a9b98758a7f29ddea734c27f1837bd42a63e4c118658b79ff1768d3bf390f"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-face.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-face.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-face.svg",
+      "size": 519,
+      "sha256": "4a2ac9ee35ef6ca28d34a9efe6e3b53e232bbad23310507e42c8854f3128a2b7"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-faces.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-faces.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-faces.svg",
+      "size": 519,
+      "sha256": "4a2ac9ee35ef6ca28d34a9efe6e3b53e232bbad23310507e42c8854f3128a2b7"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-grid.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-grid.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-grid.svg",
+      "size": 568,
+      "sha256": "5db65f860aeccd5283f271a74e2721e21043b5135044e30ededb0f8369d59a4e"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-orthographic-camera.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-orthographic-camera.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-orthographic-camera.svg",
+      "size": 1605,
+      "sha256": "62cea13d91fb97a09b38315badf63eafb47b3cdcfaf0cbe1d7dc9dfb97412113"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-orthographic.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-orthographic.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-orthographic.svg",
+      "size": 1605,
+      "sha256": "62cea13d91fb97a09b38315badf63eafb47b3cdcfaf0cbe1d7dc9dfb97412113"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-overlays.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-overlays.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-overlays.svg",
+      "size": 562,
+      "sha256": "5d8aa6d18fdb30088824d452ea8fe305207d231124387a1ef9e19ac4684de335"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-points.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-points.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-points.svg",
+      "size": 893,
+      "sha256": "c38d8d71a4adea0a9da063fcd213b455fb042592cfaa3a865f092edd689d578c"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-render-mode.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-render-mode.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-render-mode.svg",
+      "size": 642,
+      "sha256": "3a5b45a501267fc73e057d4f517290404e4dbd885e60323030ea45ebcfef47dd"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-snaps.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-snaps.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-snaps.svg",
+      "size": 1293,
+      "sha256": "679b0a3e2d754b2b585e12b7e3a526128f66fe32892130e8f1e3d7b65fc53ba8"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-solid.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-solid.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-solid.svg",
+      "size": 832,
+      "sha256": "d0cf14dd346fd3924ffe8ac411e4361533cf4b86d83304f018fd6106771a8b83"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-x-ray.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-x-ray.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-x-ray.svg",
+      "size": 959,
+      "sha256": "4ec2e26e0c706e76ed8b64e850afcd9531ffba3eb3d91526ab640ce8eda479a9"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/toggle-xray-mode.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/toggle-xray-mode.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/toggle-xray-mode.svg",
+      "size": 959,
+      "sha256": "4ec2e26e0c706e76ed8b64e850afcd9531ffba3eb3d91526ab640ce8eda479a9"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/trim.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/trim.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/trim.svg",
+      "size": 1085,
+      "sha256": "f3ef7d0124b1ef743e1af6b30ead10416c3a9d93e2188f385d7d4042814d7811"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/two-point-circle.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/two-point-circle.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/two-point-circle.svg",
+      "size": 881,
+      "sha256": "5ac5a0ccf5d721084ed554b0500d6576e2af754852d49d97826b73ad4f107cc4"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/ungroup-selected.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/ungroup-selected.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/ungroup-selected.svg",
+      "size": 1148,
+      "sha256": "889e4281f4ad8cd1f8fc0c26a3eca11c86e9ad1568b6f4709590fde20bd06368"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/unhide-all.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/unhide-all.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/unhide-all.svg",
+      "size": 358,
+      "sha256": "60abe97839c93da477bc063a90e5870f6eee87e6834c20dd80653699bc8a5433"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/unisolate.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/unisolate.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/unisolate.svg",
+      "size": 1567,
+      "sha256": "ac5ffa487e8961e13506d9065729a44f20431d042c8bfd956d6f3f53acfe1404"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/unjoin.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/unjoin.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/unjoin.svg",
+      "size": 1092,
+      "sha256": "5f38d0cb8e002f5f57326d5ad18452675957de45c2fdc8e9302608ba894b466d"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/unlock-all.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/unlock-all.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/unlock-all.svg",
+      "size": 3568,
+      "sha256": "cbc1cf3886de553cb933b453dc477cb2e1ee168c4225e9ec36acf1cfe07ca7fa"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/untrim.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/untrim.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/untrim.svg",
+      "size": 887,
+      "sha256": "021729dced83efc387db7a8c092a60a1146802b71eb0e53b6dab99eea3a0cc2c"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/unwrap-face.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/unwrap-face.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/unwrap-face.svg",
+      "size": 1188,
+      "sha256": "b6e17dec534d6c9d1cfadf1541d5518efb41a93bca6c7f2dfd520527d7d940c2"
+    },
+    {
+      "path": "@active/Bottom_Dock/Icons/xnurbs.svg",
+      "bundlePath": "_active/Bottom_Dock/Icons/xnurbs.svg",
+      "repoPath": "packages/bottom-dock/files/_active/Bottom_Dock/Icons/xnurbs.svg",
+      "size": 2052,
+      "sha256": "f5153bed9ea0b34068324c4c323c0c2945d201036845328f4c171cd0fa7f8bd8"
+    },
+    {
+      "path": "@localization/Bottom_Dock_lang_ru.json",
+      "bundlePath": "_localization/Bottom_Dock_lang_ru.json",
+      "repoPath": "packages/bottom-dock/files/_localization/Bottom_Dock_lang_ru.json",
+      "size": 4144,
+      "sha256": "e517778f470c3564d53c3ec81cf673af8fee1097298a14ef48188c557dac209b"
+    }
+  ]
+}

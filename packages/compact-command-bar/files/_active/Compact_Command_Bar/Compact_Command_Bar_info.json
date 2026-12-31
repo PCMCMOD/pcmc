@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Компактная панель команд",
+    "en": "Compact Command Bar"
+  },
+  "author": "PCMC Team",
+  "version": "1.2.0",
+  "summary": {
+    "ru": "Сворачивает диалог команды (command-log) в компактную строку рядом с курсором с режимом следования по Alt, закреплением позиции и спойлером настроек.",
+    "en": "Collapses Plasticity's command-log dialog into a compact single-row bar near the cursor with Alt-follow, position pinning, and an expandable details toggle."
+  },
+  "description": {
+    "ru": "<p>Преобразует стандартный диалог активной команды Plasticity в компактную однострочную панель, появляющуюся рядом с курсором мыши.</p><h4>Основные возможности</h4><ul><li><strong>Позиционирование и следование:</strong> Появляется у курсора, плавно следует за ним при удержании <code>Alt</code> (с автоматическим сбросом при <code>Alt+Tab</code>) и перетаскивается за маркер захвата.</li><li><strong>Закрепление и переключение режима:</strong> Двойной клик по маркеру захвата или кнопка фиксации закрепляет панель в выбранной точке экрана; кнопка спойлера мгновенно разворачивает полный диалог (с учетом секций Persistent Settings).</li><li><strong>Компактные элементы управления:</strong> Заменяет группы кнопок выпадающими списками (закрываются по <code>Esc</code> или клику вне), адаптирует ширину числовых полей и переносит двухсловные подписи через CSS.</li><li><strong>Надежное хранение:</strong> Сохраняет закрепленные координаты и настройки в файловом хранилище (при повреждении JSON сохраняет копию <code>.broken.json</code>) и поддерживает горячую перезагрузку через <code>dispose()</code>.</li></ul>",
+    "en": "<p>Transforms Plasticity's active command dialog into a streamlined single-row bar positioned right next to the cursor.</p><h4>Key Features</h4><ul><li><strong>Cursor Spawn and Alt-Follow:</strong> Spawns near the mouse cursor, follows it smoothly while holding <code>Alt</code> (automatically resetting on window blur / <code>Alt+Tab</code>), and drags via its grip handle.</li><li><strong>Pinning and Expand Toggle:</strong> Double-click the grip handle or click the pin button to lock screen coordinates; toggle the inline spoiler arrow to expand the full native dialog alongside Persistent Settings sections.</li><li><strong>Compact Controls:</strong> Converts button groups into dropdown selects (dismissed with <code>Esc</code> or outside click), dynamically sizes numeric inputs, and wraps two-word labels cleanly via CSS.</li><li><strong>Resilient Storage:</strong> Persists pinned position and layout preferences in file-backed storage (backing up corrupt files as <code>.broken.json</code>) and cleans up on hot reload via <code>dispose()</code>.</li></ul>"
+  }
+}

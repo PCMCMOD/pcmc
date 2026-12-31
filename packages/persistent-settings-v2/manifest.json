@@ -1,0 +1,59 @@
+{
+  "id": "persistent-settings-v2",
+  "name": "Persistent_settings_v2",
+  "version": "2.2.1",
+  "kind": "mod",
+  "category": "workflow",
+  "author": "Community",
+  "icon": "sliders",
+  "media": {
+    "cover": "media/persistent-settings-v2/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Persistent_settings_v2",
+  "description": {
+    "en": "Remembers and restores last-used tool input parameters across commands.",
+    "ru": "Запоминает и восстанавливает последние параметры инструментов между вызовами команд."
+  },
+  "longDescription": {
+    "ru": "<p>Развитие Persistent Settings с двумя режимами работы: выборочным сохранением отдельных параметров команды и классическим запоминанием всей карточки с миграцией настроек из v1.</p><h4>Основные возможности</h4><ul><li><strong>Выбор отдельных параметров (v2.0+)</strong> — клик по заголовку параметра включает или отключает его запоминание (<code>selectedControlKeys</code>) с акцентной подсветкой, галочкой и зеленой вспышкой при мгновенном автосохранении изменений.</li><li><strong>Модификаторы Ctrl и Shift</strong> — <code>Ctrl+Click</code> по заголовку сбрасывает параметр к значению на момент открытия команды, а <code>Shift+Click</code> повторно применяет запомненное значение.</li><li><strong>Два режима сохранения (v2.1.0+)</strong> — глобальный переключатель в настройках между режимами «Выбранные параметры» и «Все параметры» (с автоматическим неразрушающим импортом данных v1 в <code>allControls</code>).</li><li><strong>Пресеты и диагностика</strong> — интеграция полных снимков пресетов через публичный API Command Hub, авто-хоткеи, экспорт/импорт и отключаемое логирование поведения в <code>localStorage</code>.</li></ul>",
+    "en": "<p>Next-generation command memory supporting both selective per-parameter persistence and full-command remembering with seamless non-destructive v1 settings migration.</p><h4>Key Features</h4><ul><li><strong>Selective Parameter Tracking (v2.0+)</strong> — clicking any parameter heading toggles persistence (<code>selectedControlKeys</code>) with accent checkmark indicators and green flash feedback on immediate autosave.</li><li><strong>Ctrl and Shift Heading Modifiers</strong> — <code>Ctrl+Click</code> resets a parameter to its initial value captured when the command opened, while <code>Shift+Click</code> reapplies the remembered value.</li><li><strong>Dual Save Modes (v2.1.0+)</strong> — global selector switching between Selected Parameters mode and All Parameters mode (importing legacy v1 full-command data into <code>allControls</code>).</li><li><strong>Presets and Diagnostics</strong> — full snapshot presets integrated via the Command Hub API, custom auto-hotkeys, JSON export/import, and toggleable behavior trace logging in <code>localStorage</code>.</li></ul>"
+  },
+  "requires": {},
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "persistent_settings_v2.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 111411,
+  "files": [
+    {
+      "path": "@active/Persistent_settings_v2/Persistent_settings_v2.js",
+      "bundlePath": "_active/Persistent_settings_v2/Persistent_settings_v2.js",
+      "repoPath": "packages/persistent-settings-v2/files/_active/Persistent_settings_v2/Persistent_settings_v2.js",
+      "size": 105552,
+      "sha256": "4c1afc13455659cfee5f498a79fbf220e6343023a9bebd752596c38af7366031"
+    },
+    {
+      "path": "@active/Persistent_settings_v2/Persistent_settings_v2_info.json",
+      "bundlePath": "_active/Persistent_settings_v2/Persistent_settings_v2_info.json",
+      "repoPath": "packages/persistent-settings-v2/files/_active/Persistent_settings_v2/Persistent_settings_v2_info.json",
+      "size": 3610,
+      "sha256": "faf290915b899b0142cdc39d2c3fa9eb55a002df19315b7a8035944ad5b606c5"
+    },
+    {
+      "path": "@localization/Persistent_settings_v2_lang_ru.json",
+      "bundlePath": "_localization/Persistent_settings_v2_lang_ru.json",
+      "repoPath": "packages/persistent-settings-v2/files/_localization/Persistent_settings_v2_lang_ru.json",
+      "size": 2249,
+      "sha256": "8380ef54566b62265109df9a7aab318730839fd751876c296d9ad45e9f48796d"
+    }
+  ]
+}

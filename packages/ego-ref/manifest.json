@@ -1,0 +1,58 @@
+{
+  "id": "ego-ref",
+  "name": "EgoRef",
+  "version": "1.2.6",
+  "kind": "mod",
+  "category": "viewport",
+  "author": "Community",
+  "icon": "egoref.svg",
+  "media": {
+    "cover": "media/ego-ref/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "description": {
+    "en": "Floating reference board bound per project with local cache storage and camera bookmark sync.",
+    "ru": "Плавающая доска референсов с привязкой к проектам и кэшированием на диск."
+  },
+  "longDescription": {
+    "ru": "<p>Отображает референсные изображения в экранном пространстве вьюпорта для обводки в ортографических или зафиксированных ракурсах. Бинарные изображения сохраняются как есть (без дедупликации) в <code>Mods_data/Cache/EgoRef/</code>, а метаданные и привязки к проектам — в <code>localStorage</code> (<code>egoref_metadata_v2</code>) с одноразовой очисткой устаревшей базы <code>EasyRefDB</code>.</p><h4>Возможности</h4><ul><li><strong>Кнопка в ModPanel:</strong> Запуск через общую панель модов (<code>data-pcmc-panel-btn</code>), без наложения на углы вьюпорта.</li><li><strong>Добавление референсов:</strong> Кнопка загрузки, drag-and-drop на вьюпорт (только при открытом окне EgoRef) и дебаунсированная вставка из буфера по <code>Ctrl+V</code> (PNG/JPG/WebP/BMP/GIF, лимит 50 МБ для файлов из проводника).</li><li><strong>Трансформации и слои:</strong> Перемещение, масштабирование за угол или колесом мыши (<code>Shift</code> — точный шаг), прозрачность, поворот на +-90 градусов, отражение по H/V, блокировка кликов и переключение глубины <strong>Behind UI / On Top</strong>.</li><li><strong>Привязка к видам и проектам:</strong> Группировка по Project ID (с миграцией из <code>unsaved#...</code> при сохранении файла), привязка к слотам видов или закладкам камеры <code>PCMC_CameraBookmarks</code> и автосинхронизация с видом камеры.</li><li><strong>Горячие клавиши и API:</strong> Показ/скрытие всех референсов по <code>F2</code>, цикл видов по <code>F3</code> (удаление по <code>Delete</code>/<code>Backspace</code> отключено во избежание конфликтов с Plasticity), полная локализация EN/RU и публичный API <code>window.PCMC_EgoRef</code> (задокументирован для будущей интеграции с <code>DualViewportMod</code>).</li></ul>",
+    "en": "<p>Displays screen-space reference images over the viewport for tracing in orthographic or fixed camera views. Binary image files are cached as-is (without deduplication) in <code>Mods_data/Cache/EgoRef/</code> while metadata and project bindings live in <code>localStorage</code> (<code>egoref_metadata_v2</code>), purging the legacy <code>EasyRefDB</code> store once on startup.</p><h4>Features</h4><ul><li><strong>ModPanel Integration:</strong> Docked launcher button (<code>data-pcmc-panel-btn</code>) instead of floating over viewport corners.</li><li><strong>Flexible Input:</strong> File picker, viewport drag-and-drop (active only while the EgoRef window is open), and debounced <code>Ctrl+V</code> clipboard paste (PNG/JPG/WebP/BMP/GIF, 50 MB limit for Explorer file paste).</li><li><strong>Transforms and Depth Layer:</strong> Dragging, corner or wheel scaling (<code>Shift</code> for fine step), opacity slider, +-90 degree rotation, H/V flip, click-through lock mode, and <strong>Behind UI / On Top</strong> depth switching.</li><li><strong>Project and View Binding:</strong> Per-project isolation via <code>Project_id.js</code> (with automatic migration from <code>unsaved#...</code> on save), camera view slots, <code>PCMC_CameraBookmarks</code> matching, and automatic view synchronization.</li><li><strong>Hotkeys and API:</strong> Toggle visibility with <code>F2</code>, cycle view slots with <code>F3</code> (<code>Delete</code>/<code>Backspace</code> hotkeys removed to avoid conflicts with Plasticity), EN/RU localization, and the documented <code>window.PCMC_EgoRef</code> public API for future <code>DualViewportMod</code> integration.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "time-tracker"
+    ]
+  },
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [
+      "EgoRef"
+    ],
+    "storage": [],
+    "localStorage": [
+      "er_hotkey",
+      "er_cycleKey",
+      "er_drop",
+      "er_activeView",
+      "er_syncWithCamera",
+      "er_winPos",
+      "egoref_migrated_v2"
+    ],
+    "personalLocalStorage": [
+      "egoref_metadata_v2"
+    ]
+  },
+  "totalSize": 99027,
+  "files": [
+    {
+      "path": "@active/EgoRef.js",
+      "bundlePath": "_active/EgoRef.js",
+      "repoPath": "packages/ego-ref/files/_active/EgoRef.js",
+      "size": 99027,
+      "sha256": "f224402cb6bff3bf351cabc07cda01258f6c19e3f4cb26c829970db0aca3a84d"
+    }
+  ]
+}

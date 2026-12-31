@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Общая информация о PCMC",
+    "en": "About PCMC Collection"
+  },
+  "author": "PCMC Team",
+  "version": "2.2.4",
+  "summary": {
+    "ru": "Коллекция кроссплатформенных модификаций (Win/macOS) с ядром PCMC, встроенной Витриной модов с проверкой Ed25519 и единым менеджером модов.",
+    "en": "Cross-platform community mod collection (Win/macOS) powered by PCMC Core & Editor, embedded Modcase storefront with Ed25519 trust, and unified Mod Manager."
+  },
+  "description": {
+    "ru": "<h3>О сборке PCMC</h3><p>Коллекция модификаций от сообщества энтузиастов для расширения инструментов моделирования, вьюпорта и интерфейса в Plasticity. Поддерживает кроссплатформенную работу на Windows и macOS с двуязычной локализацией (RU + EN).</p><p><strong>Важно:</strong> Это неофициальные дополнения. Используя их, вы принимаете возможные риски нестабильной работы.</p><h4>Основные компоненты</h4><ul><li><strong>Ядро и мост редактора (<code>_PCMC_Core</code>, <code>_PCMC_Editor</code>):</strong> Единый SDK интерфейса, реестр команд, менеджер SVG-иконок, асинхронный загрузчик и доступ к сцене, вьюпорту и стеку модификаторов Plasticity.</li><li><strong>Менеджер и Витрина модов (<code>_ModManager</code>):</strong> Управление установленными модами, Ghost Mode, резервное копирование и восстановление, установка и обновление пакетов с проверкой криптографической подписи Ed25519 и контролем целостности SHA-256.</li><li><strong>Модульная экосистема:</strong> Инструменты моделирования, навигации, визуализации, настройки интерфейса, горячих клавиш, макросов и рабочего пространства, которые можно устанавливать и отключать независимо друг от друга.</li></ul>",
+    "en": "<h3>About the PCMC Collection</h3><p>A community-built suite of extensions expanding Plasticity modeling, viewport, and UI capabilities. Cross-platform for Windows and macOS with bilingual localization (EN + RU).</p><p><strong>Important:</strong> These are unofficial community modifications. By using them, you accept potential stability risks.</p><h4>Core Components</h4><ul><li><strong>Core &amp; Editor Bridge (<code>_PCMC_Core</code>, <code>_PCMC_Editor</code>):</strong> Shared UI SDK, command registry, SVG icon manager, async loader, and integration with Plasticity scene, viewport, and modifier stack.</li><li><strong>Mod Manager &amp; Modcase (<code>_ModManager</code>):</strong> Installed mod toggling, Ghost Mode, automatic rollback backups, and package installation/updates verified with Ed25519 signatures and SHA-256 integrity checks.</li><li><strong>Modular Ecosystem:</strong> Independent modeling, viewport, styling, toolbar, macro, and workflow extensions that can be installed, updated, or disabled individually.</li></ul>"
+  }
+}

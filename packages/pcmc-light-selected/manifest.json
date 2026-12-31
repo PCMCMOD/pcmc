@@ -1,0 +1,44 @@
+{
+  "id": "pcmc-light-selected",
+  "name": "PCMC_LightSelected",
+  "version": "1.9.9",
+  "kind": "mod",
+  "category": "viewport",
+  "author": "Community",
+  "icon": "lighting.svg",
+  "media": {
+    "cover": "media/pcmc-light-selected/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "description": {
+    "en": "Highlights and isolates selected geometry with customizable shading emphasis.",
+    "ru": "Подсветка и визуальный акцент выделенной геометрии во вьюпорте."
+  },
+  "longDescription": {
+    "ru": "<p>Отрисовывает четкую цветную подсветку выделенной геометрии поверх вьюпорта через каналы <code>PCMC_Editor.overlay</code> и <code>nativeThree</code> (кнопка в ModPanel, ПКМ открывает настройки; команда <code>command:pcmc-mod:lightselected</code>).</p><h4>Категории и стилизация</h4><ul><li><strong>Раздельные цвета и видимость:</strong> Независимые флажки видимости и выбор цвета для категорий: Солиды, Сплайн (отдельно начало и конец для направленного градиента), Рёбра, Поверхности, а также линии UV U и V.</li><li><strong>Толщина, свечение и метки:</strong> Настройка толщины линий (1–8 px), неонового свечения (0–30 px) и настраиваемой текстовой метки в начале сплайна (до 40 символов).</li><li><strong>Силуэты гладких тел:</strong> Автоматически вычисляет силуэт render mesh для сфер и гладких поверхностей без рёбер при движении камеры.</li></ul><h4>UV-сетка и угловые стрелки</h4><ul><li><strong>Режим Grid:</strong> Плотность 1–5 линий на направление, сдвиги U/V (-50..+50%), обрезка по CAD-контуру с учетом отверстий, толщина и свечение.</li><li><strong>Режим Arrows:</strong> Угловые стрелки U/V с выбором параметрического угла, отступов, сохранения пропорций (Save aspect ratio) и единого экранного масштаба в пикселях.</li><li><strong>Canvas / 3D (эксперимент):</strong> Переключатель рендера UV между 2D Canvas и post-render каналом <code>nativeThree</code> с аппаратным Z-буфером; защита от гонок при выполнении команды Join.</li></ul>",
+    "en": "<p>Renders persistent color-coded overlays for selected geometry via <code>PCMC_Editor.overlay</code> and <code>nativeThree</code> channels (ModPanel toggle, right-click for settings; command <code>command:pcmc-mod:lightselected</code>).</p><h4>Categories and Styling</h4><ul><li><strong>Per-Category Colors and Toggles:</strong> Independent visibility checkboxes and color pickers for Solids, Curves (start and end colors for directional tMin-to-tMax gradient), Edges, Faces, and UV U/V lines.</li><li><strong>Width, Glow, and Spline Marker:</strong> Adjustable line width (1-8 px), neon bloom intensity (0-30 px), and configurable spline start text label (up to 40 chars).</li><li><strong>Smooth Surface Silhouettes:</strong> Computes camera-dependent render-mesh silhouettes for spheres and smooth solids without modifying scene materials.</li></ul><h4>Surface UV Grid and Corner Arrows</h4><ul><li><strong>Grid Mode:</strong> Density 1-5 lines per direction, independent U/V offsets (-50% to +50%), CAD boundary trimming with hole support, thickness, and glow.</li><li><strong>Arrows Mode:</strong> Parametric corner U/V arrows with selectable corner, U/V offsets, aspect-ratio lock, and optional fixed screen-pixel sizing.</li><li><strong>Canvas / 3D (Experimental):</strong> Switches UV rendering between 2D Canvas and a depth-buffered post-render <code>nativeThree</code> channel, with Join-command read cancellation safety.</li></ul>"
+  },
+  "requires": {},
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "pcmc_lightselected.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 118671,
+  "files": [
+    {
+      "path": "@active/PCMC_LightSelected.js",
+      "bundlePath": "_active/PCMC_LightSelected.js",
+      "repoPath": "packages/pcmc-light-selected/files/_active/PCMC_LightSelected.js",
+      "size": 118671,
+      "sha256": "06eab469306971700d1a02a83298b211ee34cfabe03c94d2fa3b7aec394fd6c0"
+    }
+  ]
+}

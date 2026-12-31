@@ -1,0 +1,42 @@
+{
+  "id": "toggle-images-f1",
+  "name": "ToggleImages_F1",
+  "version": "1.1.0",
+  "kind": "mod",
+  "category": "viewport",
+  "author": "PCMC",
+  "icon": "eye",
+  "media": {
+    "cover": "media/toggle-images-f1/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "description": {
+    "ru": "Быстро скрывает и показывает группу референс-изображений Images в Outliner по нажатию клавиши F1.",
+    "en": "Toggles visibility of the Images group in the Plasticity Outliner when pressing F1."
+  },
+  "longDescription": {
+    "ru": "<p>Легковесный скрипт горячей клавиши, избавляющий от необходимости искать группу <code>Images</code> / <code>Изображения</code> в дереве сцены вручную.</p><h4>Принцип работы</h4><ul><li><strong>Глобальный перехват <code>F1</code>:</strong> Перехватывает одиночное нажатие <code>F1</code> (без модификаторов, автоповтора и вне полей ввода текста) и находит группу <code>Images</code> / <code>Изображения</code> внутри Outliner.</li><li><strong>Клик по иконке видимости:</strong> Нажимает кнопку видимости (глаз) у найденной группы. Если активна соседняя вкладка (Materials/Assets), временно переключается на Outliner и возвращает вкладку обратно. При закрытом Outliner использует запасной вызов через <code>F13</code>/<code>F14</code> (требуется соответствующая привязка в keymap Plasticity).</li></ul>",
+    "en": "<p>Lightweight hotkey utility that toggles reference image visibility without manually hunting for the <code>Images</code> group in the Outliner.</p><h4>How It Works</h4><ul><li><strong>Global <code>F1</code> Capture:</strong> Intercepts plain <code>F1</code> keydown events (ignoring modifiers, key repeat, and editable text inputs) and locates the <code>Images</code> (or localized) group row inside the Outliner.</li><li><strong>Visibility Toggle:</strong> Clicks the group visibility eye icon directly. If a sibling sidebar tab (Materials/Assets) is active, temporarily switches to Outliner and restores it. If the Outliner is closed, falls back to virtual <code>F13</code>/<code>F14</code> events (requires matching Plasticity keymap bindings).</li></ul>"
+  },
+  "requires": {},
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 9503,
+  "files": [
+    {
+      "path": "@active/ToggleImages_F1.js",
+      "bundlePath": "_active/ToggleImages_F1.js",
+      "repoPath": "packages/toggle-images-f1/files/_active/ToggleImages_F1.js",
+      "size": 9503,
+      "sha256": "533342a9e6da4d40247f528a49cf8d5edb673d1570b3f8cb9018c59b021ebb7e"
+    }
+  ]
+}

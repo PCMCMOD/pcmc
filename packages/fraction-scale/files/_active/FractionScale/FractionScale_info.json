@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Шкала дробей (Fraction Scale)",
+    "en": "Fraction Scale"
+  },
+  "author": "Community",
+  "version": "3.0.0",
+  "summary": {
+    "ru": "Добавляет к плавающему числовому индикатору Plasticity горизонтальную шкалу долей, десятых и сотых долей с выбором колесом мыши.",
+    "en": "Attaches a mouse-wheel driven scale of common fractions, tenths, and hundredths around Plasticity's floating numeric readout."
+  },
+  "description": {
+    "ru": "<p>Мод отслеживает активный числовой тултип Plasticity и при прокрутке колеса мыши раскрывает симметричную шкалу быстрых значений, подстраиваясь под тему интерфейса.</p><h4>Основные возможности</h4><ul><li><strong>Шкала дробей по умолчанию</strong> — прокрутка колеса мыши выбирает значения <code>0</code>, <code>1/8</code>, <code>1/4</code>, <code>1/3</code>, <code>3/8</code>, <code>1/2</code>, <code>5/8</code>, <code>2/3</code>, <code>3/4</code>, <code>7/8</code> и <code>1</code> с отображением десятичного числа (до 5 знаков) и процентов.</li><li><strong>Режимы точности с модификаторами</strong> — <code>Shift</code> + колесо меняет целую часть на <code>±1</code> с сохранением дроби; <code>Ctrl</code> + колесо переключает десятые <code>0,0–1,0</code>; <code>Ctrl+Shift</code> + колесо — десятые <code>1,0–2,0</code>; <code>Ctrl+Alt</code> + колесо — сотые внутри текущей десятой.</li><li><strong>Точный ввод без конфликтов</strong> — остается скрытой до первой прокрутки, накапливает точные дельты тачпада, а при обновлении заменяет только ранее введенные шкалой цифры.</li></ul>",
+    "en": "<p>Tracks Plasticity's floating numeric readout and reveals a theme-matched picker scale on the first mouse-wheel scroll.</p><h4>Key Features</h4><ul><li><strong>Default Fraction Scale</strong> — scrolling the wheel selects <code>0</code>, <code>1/8</code>, <code>1/4</code>, <code>1/3</code>, <code>3/8</code>, <code>1/2</code>, <code>5/8</code>, <code>2/3</code>, <code>3/4</code>, <code>7/8</code>, and <code>1</code>, showing both 5-digit decimal values and percentages.</li><li><strong>Modifier Precision Modes</strong> — <code>Shift</code> + wheel steps the integer part by <code>±1</code> while keeping the fraction; <code>Ctrl</code> + wheel selects tenths <code>0,0–1,0</code>; <code>Ctrl+Shift</code> + wheel selects <code>1,0–2,0</code>; <code>Ctrl+Alt</code> + wheel selects hundredths within the active tenth.</li><li><strong>Non-Intrusive Replacement</strong> — stays hidden until scrolled, accumulates fine touchpad deltas smoothly, and replaces only its own wheel-entered digits via keyboard events.</li></ul>"
+  }
+}

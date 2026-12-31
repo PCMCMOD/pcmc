@@ -1,0 +1,54 @@
+{
+  "id": "floating-outliner",
+  "name": "Floating_Outliner",
+  "version": "1.2.2",
+  "kind": "mod",
+  "category": "styling",
+  "author": "PCMC",
+  "icon": "layout",
+  "media": {
+    "cover": "media/floating-outliner/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Floating_Outliner",
+  "description": {
+    "ru": "Переносит левую панель Outliner/Assets в плавающий контейнер внутри вьюпорта с переключением ширины, скрытием по Ctrl+B и магнитной привязкой панели инструментов.",
+    "en": "Moves the left Outliner/Assets panel into a floating container inside the viewport with width toggling, Ctrl+B visibility toggle, and magnetic toolbar snapping."
+  },
+  "longDescription": {
+    "ru": "<p>Превращает левую панель объектов (<code>.plasticity-outliner</code> / <code>.plasticity-assets</code>) в плавающее полупрозрачное окно со скругленными углами внутри вьюпорта и автоматически подстраивает положение остальных элементов интерфейса.</p><h4>Основные возможности</h4><ul><li><strong>Плавающий Outliner</strong> — переносит левую панель в контейнер вьюпорта, убирает двойную рамку, защищает стили через <code>MutationObserver</code> при переключении вкладок и добавляет кнопку расширения ширины вдвое (<code>220px</code> / <code>440px</code>).</li><li><strong>Быстрое скрытие</strong> — переключение видимости панели по горячей клавише <code>Ctrl+B</code> или кликом по нативной кнопке боковой панели.</li><li><strong>Адаптивное смещение интерфейса</strong> — динамически сдвигает диалог команд (<code>command-log .w-command-dialog</code>) и панель режимов выделения при открытии, сворачивании или расширении аутлайнера, а также окна команд, собранные по шаблону PCMC.</li><li><strong>Магнитная панель инструментов</strong> (при включенном Icon_Colorizer) — заменяет захват <code>#customized-toolbar</code> на <code>#magic-grip-handle</code> с призрачной подсветкой зон привязки к левому/правому краю и сохранением позиции в <code>Mods_data/Storage/move_outliner_layout.json</code>.</li></ul>",
+    "en": "<p>Turns the left object panel (<code>.plasticity-outliner</code> / <code>.plasticity-assets</code>) into a floating translucent rounded window inside the viewport and dynamically adjusts surrounding UI elements.</p><h4>Key Features</h4><ul><li><strong>Floating Outliner</strong> — reparents the left panel into the viewport container, strips double borders, preserves styles across tab switches via <code>MutationObserver</code>, and adds a width toggle button (<code>220px</code> / <code>440px</code>).</li><li><strong>Quick Toggle</strong> — shows or hides the panel with <code>Ctrl+B</code> or via the native left sidebar toggle button.</li><li><strong>Adaptive Layout Shifting</strong> — dynamically shifts the native command dialog (<code>command-log .w-command-dialog</code>) and selection mode bar when the outliner toggles or expands as well as command windows built on the PCMC template.</li><li><strong>Magnetic Toolbar Snapping</strong> (requires Icon_Colorizer) — replaces the drag grip on <code>#customized-toolbar</code> with <code>#magic-grip-handle</code>, showing a snap ghost preview for left/right edges and saving layout state to <code>Mods_data/Storage/move_outliner_layout.json</code>.</li></ul>"
+  },
+  "requires": {},
+  "recommends": [
+    "icon-colorizer"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "move_outliner_layout.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 28666,
+  "files": [
+    {
+      "path": "@active/Floating_Outliner/Floating_Outliner.js",
+      "bundlePath": "_active/Floating_Outliner/Floating_Outliner.js",
+      "repoPath": "packages/floating-outliner/files/_active/Floating_Outliner/Floating_Outliner.js",
+      "size": 24666,
+      "sha256": "dc81794cf349d00dbeec1a745fdacad8c6552f394aacc527f50ed038dee00959"
+    },
+    {
+      "path": "@active/Floating_Outliner/Floating_Outliner_info.json",
+      "bundlePath": "_active/Floating_Outliner/Floating_Outliner_info.json",
+      "repoPath": "packages/floating-outliner/files/_active/Floating_Outliner/Floating_Outliner_info.json",
+      "size": 4000,
+      "sha256": "3267a9ae94dae145bd0429ee0c33450e85369a907e799ca2334e2e41e4becb10"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Набор SVG-иконок (Icons)",
+    "en": "SVG Icon Pack (Icons)"
+  },
+  "author": "PCMC",
+  "version": "1.0.0",
+  "summary": {
+    "ru": "Централизованная коллекция векторных SVG-иконок для интерфейса модов PCMC и команд Plasticity.",
+    "en": "Centralized vector SVG icon pack used by PCMC mods and Plasticity command interfaces."
+  },
+  "description": {
+    "ru": "<p>Ресурсный пакет иконок, используемый менеджером <code>_PCMC_Core/_PCMC_IconManager.js</code> для унифицированного оформления кнопок, панелей и списков команд.</p><h4>Основные возможности</h4><ul><li><strong>Иконки интерфейса и модов</strong> — 239 SVG-файлов в корневой папке для кнопок запуска модов, элементов управления окнами, файлов, фильтров и индикаторов.</li><li><strong>Иконки команд Plasticity</strong> — 214 SVG-файлов в подпапке <code>commands_icons</code>, автоматически подхватываемых по ID команды для <code>CommandHub</code>, <code>Custom_Toolbars</code> и <code>Smart_Context_Menu</code>.</li><li><strong>Адаптивная окраска</strong> — иконки санитизируются, кэшируются и выводятся через CSS-маски с наследованием цвета текущей темы <code>currentColor</code>.</li></ul>",
+    "en": "<p>Resource pack consumed by <code>_PCMC_Core/_PCMC_IconManager.js</code> to provide consistent icons across mod docks, windows, and command lists.</p><h4>Key Features</h4><ul><li><strong>UI and Mod Icons</strong> — 239 root SVG files covering mod launcher buttons, window controls, file types, filters, and status indicators.</li><li><strong>Plasticity Command Icons</strong> — 214 SVG files in <code>commands_icons</code> resolved automatically by command ID for <code>CommandHub</code>, <code>Custom_Toolbars</code>, and <code>Smart_Context_Menu</code>.</li><li><strong>Theme-Adaptive Rendering</strong> — icons are sanitized, cached, and rendered via CSS masks or clean SVG inheriting <code>currentColor</code>.</li></ul>"
+  }
+}

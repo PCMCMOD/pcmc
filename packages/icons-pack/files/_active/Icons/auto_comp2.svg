@@ -1,0 +1,17 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21.1694 8C19.6262 4.46819 16.1021 2 12.0014 2C6.81605 2 2.5525 5.94668 2.05078 11" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 8H21.52C21.7851 8 22 7.7851 22 7.52V4" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.88281 16C4.42593 19.5318 7.95009 22 12.0508 22C17.2361 22 21.4997 18.0533 22.0014 13" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 16H2.65078C2.31941 16 2.05078 16.2686 2.05078 16.6V20" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g clip-path="url(#clip0_2157_20)">
+<path d="M16.2519 10.77C16.2092 10.8897 16.143 10.9995 16.0571 11.0932C15.9712 11.1868 15.8674 11.2622 15.7519 11.315C15.1369 11.5903 14.6144 12.0373 14.2472 12.6023C13.88 13.1673 13.6837 13.8262 13.6819 14.5C13.6826 14.735 13.7061 14.9694 13.7519 15.2C13.7824 15.3409 13.7844 15.4865 13.7578 15.6282C13.7312 15.7698 13.6765 15.9048 13.5969 16.025C13.5295 16.1302 13.4409 16.2202 13.3367 16.2891C13.2325 16.3579 13.115 16.4043 12.9919 16.425C12.7248 16.4752 12.4536 16.5003 12.1819 16.5C11.579 16.5003 10.9821 16.3794 10.4268 16.1446C9.87154 15.9097 9.3691 15.5657 8.94935 15.1328C8.5296 14.7 8.20111 14.1874 7.98338 13.6251C7.76564 13.0629 7.66311 12.4626 7.68187 11.86C7.72067 10.7364 8.17637 9.66747 8.96018 8.86148C9.744 8.05549 10.7998 7.57014 11.9219 7.5H12.1769C13.0147 7.50021 13.8359 7.73434 14.5479 8.17603C15.2599 8.61772 15.8345 9.24942 16.2069 10C16.3215 10.2375 16.3377 10.5106 16.2519 10.76V10.77Z" stroke="black" stroke-width="1.5"/>
+<path d="M10.0234 13.0759L10.0284 13.0703" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.0234 10.4509L10.0284 10.4453" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 9.58368L13.005 9.57812" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_2157_20">
+<rect width="12" height="12" fill="white" transform="translate(6 6)"/>
+</clipPath>
+</defs>
+</svg>

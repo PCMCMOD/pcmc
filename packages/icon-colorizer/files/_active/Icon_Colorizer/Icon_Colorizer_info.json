@@ -1,0 +1,17 @@
+{
+    "title": {
+        "ru": "Стиль SVG-панели инструментов",
+        "en": "SVG Toolbar Styler"
+    },
+    "author": "PCMC",
+    "version": "1.1.0",
+    "summary": {
+        "ru": "Расширенная настройка левой панели инструментов Plasticity: цвета по категориям, размеры, отступы и экспорт JSON.",
+        "en": "Detailed styling for the Plasticity SVG toolbar: per-category tool coloring, dimensions, offsets, and JSON import/export."
+    },
+    "description": {
+        "ru": "<p>Панель полной кастомизации стандартной SVG-панели инструментов Plasticity.</p><h4>Основные возможности</h4><ul><li><strong>Раскраска по категориям</strong> — индивидуальные цвета для линий, кривых, полигонов, прямоугольников, операций с кривыми, тел и измерений.</li><li><strong>Геометрия и позиция</strong> — настройка размера кнопок и иконок, межкнопочного интервала, смещения по X/Y, разделителей и скругления каждого угла.</li><li><strong>Фон и анимации</strong> — настройка цвета и прозрачности фона, анимаций при наведении и опционального скрытия панели.</li><li><strong>Экспорт и импорт</strong> — сохранение и перенос настроек в формате JSON, а также сброс к значениям по умолчанию.</li></ul>",
+        "en": "<p>Comprehensive customization panel for Plasticity's native SVG tool sidebar.</p><h4>Key Features</h4><ul><li><strong>Per-Category Coloring</strong> — custom icon colors for lines, curves, polygons, rectangles, curve operations, solids, and measurements.</li><li><strong>Dimensions and Layout</strong> — configurable button and icon sizes, spacing, X/Y icon offsets, separator dimensions, and per-corner border radius.</li><li><strong>Background and Motion</strong> — custom background color, opacity, hover animations, and optional panel hiding (restorable via Command Hub).</li><li><strong>JSON Import/Export</strong> — export, import, and reset toolbar presets cleanly.</li></ul>"
+    },
+    "name": "Icon_Colorizer"
+}

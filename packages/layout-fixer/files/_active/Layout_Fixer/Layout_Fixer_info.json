@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Фикс раскладки клавиатуры (Layout Fixer)",
+    "en": "Layout Fixer"
+  },
+  "author": "PCMC",
+  "version": "1.0.0",
+  "summary": {
+    "ru": "Позволяет горячим клавишам Plasticity срабатывать при активной русской раскладке клавиатуры без переключения языка.",
+    "en": "Allows Plasticity keyboard shortcuts to work seamlessly while a Russian keyboard layout is active."
+  },
+  "description": {
+    "ru": "<p>Перехватывает нажатия клавиш на уровне окна и транслирует кириллические символы в соответствующие латинские клавиши QWERTY для корректной работы шорткатов.</p><h4>Основные возможности</h4><ul><li><strong>Трансляция RU в EN</strong> — автоматически преобразует строчные и заглавные символы русской раскладки (<code>й–б</code> / <code>Й–Б</code>) в латинские аналоги (<code>q–,</code> / <code>Q–&lt;</code>) с сохранением модификаторов <code>Ctrl</code>, <code>Shift</code>, <code>Alt</code> и <code>Meta</code>.</li><li><strong>Защита полей ввода</strong> — не вмешивается при фокусе в полях <code>INPUT</code>, <code>TEXTAREA</code> и <code>contentEditable</code>, позволяя свободно вводить русский текст.</li><li><strong>Кнопка управления</strong> — добавляет кнопку переключения статуса (зеленая при включении, серая при отключении) с сохранением состояния в <code>api.storage</code> (<code>layout_fixer_state</code>).</li></ul>",
+    "en": "<p>Intercepts keydown events in the capture phase and re-dispatches Cyrillic key presses as their QWERTY English equivalents so modeling shortcuts always trigger.</p><h4>Key Features</h4><ul><li><strong>RU-to-EN Key Mapping</strong> — maps lowercase and uppercase Russian keys (<code>й–б</code> / <code>Й–Б</code>) to English equivalents (<code>q–,</code> / <code>Q–&lt;</code>) while preserving <code>Ctrl</code>, <code>Shift</code>, <code>Alt</code>, and <code>Meta</code> modifiers.</li><li><strong>Input Field Safety</strong> — automatically ignores <code>INPUT</code>, <code>TEXTAREA</code>, and <code>contentEditable</code> targets so typing Russian text remains unaffected.</li><li><strong>Toggle Button</strong> — provides a status button with green/gray visual feedback and persists the enabled state via <code>api.storage</code> (<code>layout_fixer_state</code>).</li></ul>"
+  }
+}

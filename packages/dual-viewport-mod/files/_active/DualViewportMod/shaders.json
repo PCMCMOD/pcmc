@@ -1,0 +1,1620 @@
+{
+  "VS_QUAD": "#version 300 es\nlayout(location=0) in vec2 a_position;\nlayout(location=1) in vec2 a_texCoord;\nout vec2 v_texCoord;\nvoid main() { gl_Position = vec4(a_position, 0, 1); v_texCoord = a_texCoord; }",
+  "EFFECT_DEFS": {
+    "bloom": {
+      "name": "Bloom (Glow)",
+      "icon": "sparkles",
+      "uniforms": {
+        "u_threshold": {
+          "label": "Threshold",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.6
+        },
+        "u_intensity": {
+          "label": "Intensity",
+          "type": "float",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 1
+        },
+        "u_radius": {
+          "label": "Radius",
+          "type": "float",
+          "min": 0,
+          "max": 20,
+          "step": 0.1,
+          "default": 5
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        },
+        "u_samples": {
+          "label": "Quality (Samples)",
+          "type": "float",
+          "min": 8,
+          "max": 48,
+          "step": 4,
+          "default": 24
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_threshold; uniform float u_intensity; uniform float u_radius; uniform float u_samples; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 base = texture(u_image, v_texCoord);\n    vec2 tex_offset = 1.0 / u_resolution;\n    vec3 result = vec3(0.0);\n    float totalWeight = 0.0;\n    float samples = clamp(u_samples, 8.0, 48.0);\n    float golden_angle = 2.39996323;\n    for(float i = 0.0; i < 48.0; i += 1.0) {\n        if (i >= samples) break;\n        float r = sqrt(i) / sqrt(samples) * u_radius;\n        float theta = i * golden_angle;\n        vec2 off = vec2(cos(theta), sin(theta)) * r * tex_offset;\n        vec4 sp = texture(u_image, v_texCoord + off); vec3 s = sp.rgb * sp.a;\n        float weight = 1.0 - (i / samples);\n        result += max(s - vec3(u_threshold), 0.0) * weight;\n        totalWeight += weight;\n    }\n    vec3 bloom = (result / totalWeight) * u_intensity;\n    float glowA = clamp(max(bloom.r, max(bloom.g, bloom.b)), 0.0, 1.0); outColor = vec4(base.rgb * base.a + bloom, max(base.a, glowA));\n}"
+    },
+    "chroma_key": {
+      "name": "Chroma Key",
+      "icon": "chroma",
+      "uniforms": {
+        "u_keyColor": {
+          "label": "Key Color",
+          "type": "vec3",
+          "default": [
+            0,
+            1,
+            0
+          ]
+        },
+        "u_similarity": {
+          "label": "Threshold",
+          "type": "float",
+          "min": 0.01,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.4
+        },
+        "u_smoothness": {
+          "label": "Smoothness",
+          "type": "float",
+          "min": 0,
+          "max": 0.5,
+          "step": 0.01,
+          "default": 0.08
+        },
+        "u_spill": {
+          "label": "Spill",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.1
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec3 u_keyColor; uniform float u_similarity; uniform float u_smoothness; uniform float u_spill; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 texColor = texture(u_image, v_texCoord);\n    float d = length(texColor.rgb - u_keyColor);\n    float edge0 = u_similarity;\n    float edge1 = u_similarity + u_smoothness;\n    float alpha = smoothstep(edge0, edge1, d);\n    if (d < edge1 + 0.1) {\n        float gray = dot(texColor.rgb, vec3(0.299, 0.587, 0.114));\n        texColor.rgb = mix(texColor.rgb, vec3(gray), u_spill * (1.0 - alpha));\n    }\n    outColor = vec4(texColor.rgb, texColor.a * alpha);\n}"
+    },
+    "chromatic_aberration": {
+      "name": "Chromatic Aberration",
+      "icon": "prism",
+      "uniforms": {
+        "u_amount": {
+          "label": "Amount",
+          "type": "float",
+          "min": -0.1,
+          "max": 0.1,
+          "step": 0.001,
+          "default": 0.005
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_amount; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 dist = v_texCoord - 0.5;\n    vec2 offset = dist * u_amount;\n    vec4 cR = texture(u_image, v_texCoord + offset);\n    vec4 cG = texture(u_image, v_texCoord);\n    vec4 cB = texture(u_image, v_texCoord - offset);\n    float a = max(max(cR.a, cG.a), cB.a);\n    outColor = vec4(cR.r, cG.g, cB.b, a);\n}"
+    },
+    "color_correction": {
+      "name": "Color Correction",
+      "icon": "sliders",
+      "uniforms": {
+        "u_brightness": {
+          "label": "Brightness",
+          "type": "float",
+          "min": -0.5,
+          "max": 0.5,
+          "step": 0.01,
+          "default": 0
+        },
+        "u_contrast": {
+          "label": "Contrast",
+          "type": "float",
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "default": 1
+        },
+        "u_saturation": {
+          "label": "Saturation",
+          "type": "float",
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "default": 1
+        },
+        "u_hue": {
+          "label": "Hue",
+          "type": "float",
+          "min": -0.5,
+          "max": 0.5,
+          "step": 0.01,
+          "default": 0
+        },
+        "u_gamma": {
+          "label": "Gamma",
+          "type": "float",
+          "min": 0.1,
+          "max": 3,
+          "step": 0.01,
+          "default": 1
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_brightness; uniform float u_contrast; uniform float u_saturation; uniform float u_hue; uniform float u_gamma; in vec2 v_texCoord; out vec4 outColor;\nvec3 rgb2hsv(vec3 c){vec4 K=vec4(0.,-1./3.,2./3.,-1.);vec4 p=mix(vec4(c.bg,K.wz),vec4(c.gb,K.xy),step(c.b,c.g));vec4 q=mix(vec4(p.xyw,c.r),vec4(c.r,p.yzx),step(p.x,c.r));float d=q.x-min(q.w,q.y);float e=1.0e-10;return vec3(abs(q.z+(q.w-q.y)/(6.*d+e)),d/(q.x+e),q.x);} vec3 hsv2rgb(vec3 c){vec4 K=vec4(1.,2./3.,1./3.,3.);vec3 p=abs(fract(c.xxx+K.xyz)*6.-K.www);return c.z*mix(K.xxx,clamp(p-K.xxx,0.,1.),c.y);} void main() {\n    vec4 color = texture(u_image, v_texCoord);\n    vec3 rgb = color.rgb;\n    rgb += u_brightness;\n    rgb = (rgb - 0.5) * u_contrast + 0.5;\n    if(u_gamma != 1.0 && u_gamma > 0.0) rgb = pow(max(rgb, 0.0), vec3(1.0 / u_gamma));\n    if(u_hue != 0.0 || u_saturation != 1.0) {\n        vec3 hsv = rgb2hsv(rgb);\n        hsv.x += u_hue;\n        hsv.y *= u_saturation;\n        rgb = hsv2rgb(hsv);\n    }\n    outColor = vec4(rgb, color.a);\n}"
+    },
+    "color_fill": {
+      "name": "Solid Color",
+      "icon": "droplet",
+      "uniforms": {
+        "u_color": {
+          "label": "Color",
+          "type": "vec3",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "u_opacity": {
+          "label": "Opacity",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 1
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec3 u_color; uniform float u_opacity; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 c = texture(u_image, v_texCoord);\n    outColor = vec4(mix(c.rgb, u_color, u_opacity), c.a);\n}"
+    },
+    "crosshatch": {
+      "name": "Crosshatch",
+      "icon": "pen",
+      "uniforms": {
+        "u_scale": {
+          "label": "Density",
+          "type": "float",
+          "min": 5,
+          "max": 50,
+          "step": 1,
+          "default": 15
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_scale; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 src = texture(u_image, v_texCoord);\n    float lum = dot(src.rgb, vec3(0.2126, 0.7152, 0.0722));\n    vec3 c = vec3(1.0);\n    if (lum < 0.8) { if (mod(gl_FragCoord.x + gl_FragCoord.y, u_scale) < u_scale * 0.5) c -= 0.2; }\n    if (lum < 0.6) { if (mod(gl_FragCoord.x - gl_FragCoord.y, u_scale) < u_scale * 0.5) c -= 0.2; }\n    if (lum < 0.4) { if (mod(gl_FragCoord.x + gl_FragCoord.y - u_scale * 0.5, u_scale) < u_scale * 0.5) c -= 0.2; }\n    if (lum < 0.2) { if (mod(gl_FragCoord.x - gl_FragCoord.y - u_scale * 0.5, u_scale) < u_scale * 0.5) c -= 0.2; }\n    outColor = vec4(c, src.a);\n}"
+    },
+    "distortion": {
+      "name": "Lens Distortion",
+      "icon": "lens",
+      "uniforms": {
+        "u_distortion": {
+          "label": "Curvature",
+          "type": "float",
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.2
+        },
+        "u_aberration": {
+          "label": "Aberration",
+          "type": "float",
+          "min": -0.1,
+          "max": 0.1,
+          "step": 0.001,
+          "default": 0.01
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_distortion; uniform float u_aberration; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 uv = v_texCoord; vec2 d = uv - 0.5; float r2 = dot(d, d);\n    vec2 uvR = 0.5 + d * (1.0 + (u_distortion + u_aberration) * r2);\n    vec2 uvG = 0.5 + d * (1.0 + u_distortion * r2);\n    vec2 uvB = 0.5 + d * (1.0 + (u_distortion - u_aberration) * r2);\n    if (uvG.x < 0.0 || uvG.x > 1.0 || uvG.y < 0.0 || uvG.y > 1.0) { outColor = vec4(0.0); return; }\n    vec4 cR = texture(u_image, uvR);\n    vec4 cG = texture(u_image, uvG);\n    vec4 cB = texture(u_image, uvB);\n    outColor = vec4(cR.r, cG.g, cB.b, max(max(cR.a, cG.a), cB.a));\n}"
+    },
+    "dither": {
+      "name": "Dithering (Fix Banding)",
+      "icon": "grid",
+      "uniforms": {
+        "u_amount": {
+          "label": "Amount",
+          "type": "float",
+          "min": 0,
+          "max": 0.1,
+          "step": 0.001,
+          "default": 0.02
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_amount; in vec2 v_texCoord; out vec4 outColor;\nfloat random(vec2 c){ return fract(sin(dot(c.xy ,vec2(12.9898,78.233))) * 43758.5453); }\nvoid main() {\n    vec4 color = texture(u_image, v_texCoord);\n    float noise = random(gl_FragCoord.xy) - 0.5;\n    color.rgb += noise * u_amount;\n    outColor = color;\n}"
+    },
+    "emboss": {
+      "name": "Emboss",
+      "icon": "layers",
+      "uniforms": {
+        "u_intensity": {
+          "label": "Depth",
+          "type": "float",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 2
+        },
+        "u_angle": {
+          "label": "Angle",
+          "type": "float",
+          "min": 0,
+          "max": 360,
+          "step": 1,
+          "default": 45
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_intensity; uniform float u_angle; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 onePixel = vec2(1.0) / u_resolution;\n    float rad = radians(u_angle);\n    vec2 dir = vec2(cos(rad), sin(rad));\n    vec4 color = texture(u_image, v_texCoord);\n    vec4 colorL = texture(u_image, v_texCoord - dir * onePixel);\n    vec4 colorR = texture(u_image, v_texCoord + dir * onePixel);\n    float diff = dot((colorL.rgb - colorR.rgb), vec3(0.299, 0.587, 0.114));\n    float gray = 0.5 + diff * u_intensity;\n    outColor = vec4(vec3(gray), color.a);\n}"
+    },
+    "false_color": {
+      "name": "False Color",
+      "icon": "thermometer",
+      "uniforms": {
+        "u_opacity": {
+          "label": "Opacity",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 1
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_opacity; in vec2 v_texCoord; out vec4 outColor;\nvec3 jet(float t) { return clamp(vec3(1.5) - abs(4.0 * t - vec3(1.5, 2.5, 3.5)), 0.0, 1.0); }\nvoid main() {\n    vec4 c = texture(u_image, v_texCoord);\n    float l = dot(c.rgb, vec3(0.299, 0.587, 0.114));\n    vec3 h = jet(l);\n    outColor = vec4(mix(c.rgb, h, u_opacity), c.a);\n}"
+    },
+    "glitch": {
+      "name": "Digital Glitch",
+      "icon": "zap",
+      "uniforms": {
+        "u_amount": {
+          "label": "Amount",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.3
+        },
+        "u_speed": {
+          "label": "Speed",
+          "type": "float",
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "default": 5
+        },
+        "u_time": {
+          "type": "float",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_amount; uniform float u_speed; uniform float u_time; in vec2 v_texCoord; out vec4 outColor;\nfloat rand(vec2 co){return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);}\nvoid main() {\n    vec2 uv = v_texCoord;\n    float time = u_time * u_speed;\n    float split = rand(vec2(floor(uv.y * 20.0), floor(time)));\n    if(split < u_amount) {\n        uv.x += (rand(vec2(uv.y, time)) - 0.5) * 0.1 * u_amount;\n    }\n    vec4 cR = texture(u_image, uv + vec2(0.005 * u_amount, 0.0));\n    vec4 cG = texture(u_image, uv);\n    vec4 cB = texture(u_image, uv - vec2(0.005 * u_amount, 0.0));\n    outColor = vec4(cR.r, cG.g, cB.b, max(max(cR.a, cG.a), cB.a));\n}"
+    },
+    "grain": {
+      "name": "Film Grain",
+      "icon": "noise",
+      "uniforms": {
+        "u_amount": {
+          "label": "Amount",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.15
+        },
+        "u_time": {
+          "type": "float",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_amount; uniform float u_time; in vec2 v_texCoord; out vec4 outColor;\nfloat hash(vec2 p) { p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }\nvoid main() {\n    vec4 c = texture(u_image, v_texCoord);\n    float noise = hash(v_texCoord + mod(u_time, 100.0));\n    outColor = vec4(c.rgb + (noise - 0.5) * u_amount, c.a);\n}"
+    },
+    "halftone": {
+      "name": "Halftone Dots",
+      "icon": "dots",
+      "uniforms": {
+        "u_scale": {
+          "label": "Dot Size",
+          "type": "float",
+          "min": 1,
+          "max": 200,
+          "step": 0.01,
+          "default": 80
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_scale; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 color = texture(u_image, v_texCoord);\n    float gray = dot(color.rgb, vec3(0.299, 0.587, 0.114));\n    vec2 st = gl_FragCoord.xy / u_scale;\n    vec2 nearest = 2.0 * fract(st) - 1.0;\n    float dist = length(nearest);\n    float radius = sqrt(1.0 - gray);\n    float pattern = step(radius, dist);\n    outColor = vec4(color.rgb * pattern, color.a);\n}"
+    },
+    "kaleidoscope": {
+      "name": "Kaleidoscope",
+      "icon": "star",
+      "uniforms": {
+        "u_segments": {
+          "label": "Segments",
+          "type": "float",
+          "min": 2,
+          "max": 32,
+          "step": 1,
+          "default": 6
+        },
+        "u_offset": {
+          "label": "Rotation",
+          "type": "float",
+          "min": 0,
+          "max": 6.28,
+          "step": 0.01,
+          "default": 0
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_segments; uniform float u_offset; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 uv = v_texCoord - 0.5;\n    float r = length(uv);\n    float a = atan(uv.y, uv.x);\n    float s = 6.28318 / u_segments;\n    a = abs(mod(a + u_offset, s) - s * 0.5);\n    uv = r * vec2(cos(a), sin(a)) + 0.5;\n    if(uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) outColor = vec4(0.0);\n    else outColor = texture(u_image, uv);\n}"
+    },
+    "lut": {
+      "name": "Color Grading (LUT)",
+      "icon": "palette",
+      "uniforms": {
+        "u_intensity": {
+          "label": "Intensity",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 1
+        },
+        "u_debug": {
+          "label": "Debug Mode",
+          "type": "float",
+          "min": 0,
+          "max": 3,
+          "step": 1,
+          "default": 0
+        },
+        "u_use_manual": {
+          "label": "Manual Math",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "default": 0
+        },
+        "u_man_scale": {
+          "label": "Scale",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.0001,
+          "default": 0.96875
+        },
+        "u_man_offset": {
+          "label": "Offset",
+          "type": "float",
+          "min": 0,
+          "max": 0.1,
+          "step": 0.0001,
+          "default": 0.015625
+        },
+        "u_lutSize": {
+          "label": "Size",
+          "type": "float",
+          "hidden": true,
+          "default": 0
+        },
+        "u_lut": {
+          "type": "sampler3D",
+          "hidden": true
+        }
+      },
+      "fs": "precision highp float;\nuniform sampler2D u_image; uniform mediump sampler3D u_lut; uniform float u_intensity; uniform float u_lutSize; uniform float u_debug; uniform float u_use_manual; uniform float u_man_scale; uniform float u_man_offset; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 c = texture(u_image, v_texCoord);\n    if (u_lutSize > 0.0) {\n        float scale = (u_lutSize - 1.0) / u_lutSize;\n        float offset = 1.0 / (2.0 * u_lutSize);\n        if (u_use_manual > 0.5) { scale = u_man_scale; offset = u_man_offset; }\n        vec3 coord = c.rgb * scale + offset;\n        vec4 graded = texture(u_lut, coord);\n        if (u_debug > 0.5) {\n            if (u_debug < 1.5) outColor = vec4(coord, 1.0);\n            else if (u_debug < 2.5) outColor = vec4(graded.rgb, 1.0);\n            else outColor = vec4(vec3(graded.a), 1.0);\n        } else {\n            outColor = vec4(mix(c.rgb, graded.rgb, u_intensity), c.a);\n        }\n    } else { outColor = c; }\n}"
+    },
+    "night_vision": {
+      "name": "Night Vision (NVG)",
+      "icon": "eye",
+      "uniforms": {
+        "u_amplification": {
+          "label": "Gain",
+          "type": "float",
+          "min": 1,
+          "max": 10,
+          "step": 0.1,
+          "default": 3
+        },
+        "u_noise": {
+          "label": "Noise",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.3
+        },
+        "u_time": {
+          "type": "float",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_amplification; uniform float u_noise; uniform float u_time; in vec2 v_texCoord; out vec4 outColor;\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }\nvoid main() {\n    vec4 c = texture(u_image, v_texCoord);\n    float lum = dot(c.rgb, vec3(0.299, 0.587, 0.114));\n    lum = min(1.0, lum * u_amplification);\n    vec3 vision = vec3(0.0, 1.0, 0.0) * lum;\n    float n = hash(v_texCoord + u_time) * u_noise;\n    vision += vec3(0.0, n, 0.0);\n    vec2 uv = v_texCoord * (1.0 - v_texCoord.yx);\n    float vig = uv.x * uv.y * 15.0;\n    vig = pow(vig, 0.2);\n    outColor = vec4(vision * vig, c.a);\n}"
+    },
+    "overlay": {
+      "name": "Image Overlay",
+      "icon": "image",
+      "uniforms": {
+        "u_overlay": {
+          "type": "sampler2D",
+          "hidden": true
+        },
+        "u_opacity": {
+          "label": "Opacity",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 1
+        },
+        "u_scale": {
+          "label": "Scale",
+          "type": "float",
+          "min": 0.01,
+          "max": 16,
+          "step": 0.01,
+          "default": 1
+        },
+        "u_rotate": {
+          "label": "Rotate",
+          "type": "float",
+          "min": -180,
+          "max": 180,
+          "step": 1,
+          "default": 0
+        },
+        "u_x": {
+          "label": "Pos X",
+          "type": "float",
+          "min": -3,
+          "max": 3,
+          "step": 0.005,
+          "default": 0
+        },
+        "u_y": {
+          "label": "Pos Y",
+          "type": "float",
+          "min": -3,
+          "max": 3,
+          "step": 0.005,
+          "default": 0
+        },
+        "u_flip_h": {
+          "label": "Flip H",
+          "type": "boolean",
+          "default": false
+        },
+        "u_flip_v": {
+          "label": "Flip V",
+          "type": "boolean",
+          "default": false
+        },
+        "u_img_ratio": {
+          "label": "Aspect",
+          "type": "float",
+          "hidden": true,
+          "default": 1
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        },
+        "u_flipHistory": {
+          "type": "bool",
+          "hidden": true,
+          "default": 0
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform sampler2D u_overlay; uniform vec2 u_resolution; uniform float u_opacity; uniform float u_scale; uniform float u_rotate; uniform float u_x; uniform float u_y; uniform float u_img_ratio; uniform bool u_flipHistory; uniform bool u_srcIsVideo; uniform float u_flip_h; uniform float u_flip_v; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 bg = texture(u_image, v_texCoord);\n    vec2 uv = v_texCoord;\n    if (!u_srcIsVideo && !u_flipHistory) uv.y = 1.0 - uv.y;\n    vec2 center = vec2(0.5);\n    float screen_ratio = u_resolution.x / u_resolution.y;\n    uv -= vec2(u_x, -u_y);\n    uv -= center;\n    uv.x *= screen_ratio;\n    float rad = radians(-u_rotate);\n    float s = sin(rad); float c = cos(rad);\n    uv = vec2(uv.x * c - uv.y * s, uv.x * s + uv.y * c);\n    uv.x /= screen_ratio;\n    uv += center;\n    uv = (uv - center) / u_scale + center;\n    uv -= center;\n    uv.x *= (screen_ratio / u_img_ratio);\n    uv += center;\n    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) outColor = bg;\n    else {\n        if (u_flip_h > 0.5) uv.x = 1.0 - uv.x;\n        if (u_flip_v > 0.5) uv.y = 1.0 - uv.y;\n        vec4 fg = texture(u_overlay, uv);\n        float srcA = u_opacity * fg.a; float outA = srcA + bg.a * (1.0 - srcA); vec3 outRgb = outA > 0.0001 ? (fg.rgb * srcA + bg.rgb * bg.a * (1.0 - srcA)) / outA : vec3(0.0); outColor = vec4(outRgb, outA);\n    }\n}"
+    },
+    "pixelate": {
+      "name": "Pixelate",
+      "icon": "grid",
+      "uniforms": {
+        "u_pixels": {
+          "label": "Size",
+          "type": "float",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "default": 10
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_pixels; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 d = vec2(u_pixels) / u_resolution;\n    vec2 uv = floor(v_texCoord / d) * d;\n    outColor = texture(u_image, uv);\n}"
+    },
+    "posterize": {
+      "name": "Posterize",
+      "icon": "palette",
+      "uniforms": {
+        "u_levels": {
+          "label": "Levels",
+          "type": "float",
+          "min": 2,
+          "max": 32,
+          "step": 1,
+          "default": 8
+        },
+        "u_gamma": {
+          "label": "Gamma",
+          "type": "float",
+          "min": 0.1,
+          "max": 3,
+          "step": 0.1,
+          "default": 0.6
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_levels; uniform float u_gamma; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 c = texture(u_image, v_texCoord);\n    vec3 res = c.rgb;\n    res = pow(res, vec3(u_gamma));\n    res = floor(res * u_levels) / u_levels;\n    res = pow(res, vec3(1.0/u_gamma));\n    outColor = vec4(res, c.a);\n}"
+    },
+    "scanlines": {
+      "name": "CRT Scanlines",
+      "icon": "monitor",
+      "uniforms": {
+        "u_count": {
+          "label": "Lines",
+          "type": "float",
+          "min": 50,
+          "max": 1000,
+          "step": 10,
+          "default": 300
+        },
+        "u_intensity": {
+          "label": "Opacity",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.15
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_count; uniform float u_intensity; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 color = texture(u_image, v_texCoord);\n    float scanline = sin(v_texCoord.y * u_count * 3.14159);\n    color.rgb -= scanline * u_intensity;\n    outColor = color;\n}"
+    },
+    "sharpen": {
+      "name": "Sharpen",
+      "icon": "triangle",
+      "uniforms": {
+        "u_amount": {
+          "label": "Amount",
+          "type": "float",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 1
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_amount; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 step = 1.0 / u_resolution;\n    vec4 src = texture(u_image, v_texCoord);\n    vec3 c = src.rgb;\n    vec3 n = texture(u_image, v_texCoord + vec2(0, -step.y)).rgb;\n    vec3 s = texture(u_image, v_texCoord + vec2(0, step.y)).rgb;\n    vec3 e = texture(u_image, v_texCoord + vec2(step.x, 0)).rgb;\n    vec3 w = texture(u_image, v_texCoord + vec2(-step.x, 0)).rgb;\n    vec3 neighbors = (n+s+e+w) * 0.25;\n    outColor = vec4(c + (c - neighbors) * u_amount, src.a);\n}"
+    },
+    "sobel": {
+      "name": "Edge Detection",
+      "icon": "pen",
+      "uniforms": {
+        "u_intensity": {
+          "label": "Mix",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 1
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_intensity; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 step = 1.0 / u_resolution;\n    float t = texture(u_image, v_texCoord + vec2(0.0, -step.y)).r;\n    float b = texture(u_image, v_texCoord + vec2(0.0, step.y)).r;\n    float l = texture(u_image, v_texCoord + vec2(-step.x, 0.0)).r;\n    float r = texture(u_image, v_texCoord + vec2(step.x, 0.0)).r;\n    float tl = texture(u_image, v_texCoord + vec2(-step.x, -step.y)).r;\n    float tr = texture(u_image, v_texCoord + vec2(step.x, -step.y)).r;\n    float bl = texture(u_image, v_texCoord + vec2(-step.x, step.y)).r;\n    float br = texture(u_image, v_texCoord + vec2(step.x, step.y)).r;\n    float dX = tr + 2.0*r + br - (tl + 2.0*l + bl);\n    float dY = bl + 2.0*b + br - (tl + 2.0*t + tr);\n    float edge = sqrt(dX*dX + dY*dY);\n    vec4 original = texture(u_image, v_texCoord);\n    outColor = vec4(mix(original.rgb, vec3(edge), u_intensity), original.a);\n}"
+    },
+    "thermal": {
+      "name": "Thermal Vision",
+      "icon": "flame",
+      "uniforms": {
+        "u_contrast": {
+          "label": "Contrast",
+          "type": "float",
+          "min": 0.5,
+          "max": 3,
+          "step": 0.1,
+          "default": 1.2
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_contrast; in vec2 v_texCoord; out vec4 outColor;\nvec3 ironbow(float v) { vec3 c = vec3(v); c.r = v < 0.5 ? v * 2.0 : 1.0; c.g = v < 0.5 ? 0.0 : (v - 0.5) * 2.0; c.b = v < 0.5 ? (0.5 - v) * 2.0 : 0.0; return c; }\nvoid main() {\n    vec4 c = texture(u_image, v_texCoord);\n    float lum = dot(c.rgb, vec3(0.299, 0.587, 0.114));\n    lum = pow(lum, u_contrast);\n    outColor = vec4(ironbow(lum), c.a);\n}"
+    },
+    "transform": {
+      "name": "Transform 2D",
+      "icon": "refresh",
+      "uniforms": {
+        "u_scale": {
+          "label": "Scale",
+          "type": "float",
+          "min": 0.1,
+          "max": 3,
+          "step": 0.01,
+          "default": 1
+        },
+        "u_rotate": {
+          "label": "Rotate",
+          "type": "float",
+          "min": -180,
+          "max": 180,
+          "step": 1,
+          "default": 0
+        },
+        "u_x": {
+          "label": "Move X",
+          "type": "float",
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "default": 0
+        },
+        "u_y": {
+          "label": "Move Y",
+          "type": "float",
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "default": 0
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_scale; uniform float u_rotate; uniform float u_x; uniform float u_y; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 uv = v_texCoord; vec2 center = vec2(0.5); float aspect = u_resolution.x / u_resolution.y;\n    uv -= vec2(u_x, -u_y);\n    float rad = radians(-u_rotate); float s = sin(rad); float c = cos(rad);\n    uv -= center; uv.x *= aspect;\n    uv = vec2(uv.x * c - uv.y * s, uv.x * s + uv.y * c);\n    uv.x /= aspect; uv += center;\n    uv = (uv - center) / u_scale + center;\n    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) outColor = vec4(0.0);\n    else outColor = texture(u_image, uv);\n}"
+    },
+    "vignette": {
+      "name": "Vignette",
+      "icon": "circle",
+      "uniforms": {
+        "u_amount": {
+          "label": "Amount",
+          "type": "float",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "default": 0.5
+        },
+        "u_falloff": {
+          "label": "Falloff",
+          "type": "float",
+          "min": 0.1,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.5
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_amount; uniform float u_falloff; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 c = texture(u_image, v_texCoord);\n    float dist = distance(v_texCoord, vec2(0.5));\n    float vig = smoothstep(0.8, 0.8 - u_amount, dist * (1.0/u_falloff));\n    outColor = vec4(c.rgb * vig, c.a);\n}"
+    },
+    "blueprint": {
+      "name": "Blueprint Drawing",
+      "icon": "grid",
+      "uniforms": {
+        "u_edgeColor": {
+          "label": "Edge Color",
+          "type": "vec3",
+          "default": [
+            1,
+            1,
+            1
+          ]
+        },
+        "u_bgColor": {
+          "label": "BG Color",
+          "type": "vec3",
+          "default": [
+            0.039,
+            0.137,
+            0.259
+          ]
+        },
+        "u_thickness": {
+          "label": "Thickness",
+          "type": "float",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.1,
+          "default": 1.5
+        },
+        "u_grid": {
+          "label": "Grid Opacity",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.3
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform vec3 u_edgeColor; uniform vec3 u_bgColor; uniform float u_thickness; uniform float u_grid; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 step = u_thickness / u_resolution;\n    float t = texture(u_image, v_texCoord + vec2(0.0, -step.y)).r;\n    float b = texture(u_image, v_texCoord + vec2(0.0, step.y)).r;\n    float l = texture(u_image, v_texCoord + vec2(-step.x, 0.0)).r;\n    float r = texture(u_image, v_texCoord + vec2(step.x, 0.0)).r;\n    float edge = abs(t - b) + abs(l - r);\n    edge = smoothstep(0.05, 0.15, edge);\n    vec3 color = mix(u_bgColor, u_edgeColor, edge);\n    if (u_grid > 0.0) {\n        vec2 grid = abs(fract(gl_FragCoord.xy / 20.0 - 0.5) - 0.5) / fwidth(gl_FragCoord.xy / 20.0);\n        float line = 1.0 - min(grid.x, grid.y);\n        color = mix(color, u_edgeColor * 0.4, clamp(line, 0.0, 1.0) * u_grid * (1.0 - edge));\n    }\n    outColor = vec4(color, texture(u_image, v_texCoord).a);\n}"
+    },
+    "cavity": {
+      "name": "Cavity & Curvature",
+      "icon": "layers",
+      "uniforms": {
+        "u_radius": {
+          "label": "Radius",
+          "type": "float",
+          "min": 0.5,
+          "max": 10,
+          "step": 0.1,
+          "default": 2
+        },
+        "u_contrast": {
+          "label": "Contrast",
+          "type": "float",
+          "min": 0.5,
+          "max": 10,
+          "step": 0.1,
+          "default": 3
+        },
+        "u_cavityColor": {
+          "label": "Cavity Color",
+          "type": "vec3",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "u_edgeColor": {
+          "label": "Edge Color",
+          "type": "vec3",
+          "default": [
+            1,
+            1,
+            1
+          ]
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_radius; uniform float u_contrast; uniform vec3 u_cavityColor; uniform vec3 u_edgeColor; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 center = texture(u_image, v_texCoord);\n    vec2 step = u_radius / u_resolution;\n    float total = 0.0;\n    const int samples = 8;\n    float angleStep = 6.28318 / float(samples);\n    for (int i = 0; i < samples; i++) {\n        float a = angleStep * float(i);\n        vec2 offset = vec2(cos(a), sin(a)) * step;\n        vec4 s = texture(u_image, v_texCoord + offset);\n        total += dot(s.rgb - center.rgb, vec3(0.299, 0.587, 0.114));\n    }\n    float curvature = total / float(samples);\n    curvature = clamp(curvature * u_contrast, -1.0, 1.0);\n    vec3 result = center.rgb;\n    if (curvature < 0.0) {\n        result = mix(result, u_cavityColor, -curvature);\n    } else {\n        result = mix(result, u_edgeColor, curvature);\n    }\n    outColor = vec4(result, center.a);\n}"
+    },
+    "anamorphic": {
+      "name": "Anamorphic Flare",
+      "icon": "sparkles",
+      "uniforms": {
+        "u_threshold": {
+          "label": "Threshold",
+          "type": "float",
+          "min": 0.1,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.75
+        },
+        "u_stretch": {
+          "label": "Stretch",
+          "type": "float",
+          "min": 5,
+          "max": 100,
+          "step": 1,
+          "default": 30
+        },
+        "u_intensity": {
+          "label": "Intensity",
+          "type": "float",
+          "min": 0.1,
+          "max": 5,
+          "step": 0.1,
+          "default": 1.5
+        },
+        "u_flareColor": {
+          "label": "Flare Color",
+          "type": "vec3",
+          "default": [
+            0.2,
+            0.5,
+            1
+          ]
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_threshold; uniform float u_stretch; uniform float u_intensity; uniform vec3 u_flareColor; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 base = texture(u_image, v_texCoord);\n    vec3 streak = vec3(0.0);\n    float totalWeight = 0.0;\n    const int samples = 16;\n    for (int i = -samples; i <= samples; i++) {\n        float offset = (float(i) / float(samples)) * u_stretch;\n        vec2 uv = v_texCoord + vec2(offset / u_resolution.x, 0.0);\n        vec4 sp = texture(u_image, uv); vec3 color = sp.rgb * sp.a;\n        float lum = dot(color, vec3(0.299, 0.587, 0.114));\n        float weight = 1.0 - abs(float(i)) / float(samples);\n        if (lum > u_threshold) {\n            streak += color * weight;\n        }\n        totalWeight += weight;\n    }\n    vec3 flare = (streak / totalWeight) * u_intensity * u_flareColor;\n    float flareA = clamp(max(flare.r, max(flare.g, flare.b)), 0.0, 1.0); outColor = vec4(base.rgb * base.a + flare, max(base.a, flareA));\n}"
+    },
+    "hologram": {
+      "name": "Sci-Fi Hologram",
+      "icon": "cube",
+      "uniforms": {
+        "u_color": {
+          "label": "Color",
+          "type": "vec3",
+          "default": [
+            0,
+            0.8,
+            1
+          ]
+        },
+        "u_scanSpeed": {
+          "label": "Speed",
+          "type": "float",
+          "min": 0.1,
+          "max": 5,
+          "step": 0.1,
+          "default": 1
+        },
+        "u_noise": {
+          "label": "Noise",
+          "type": "float",
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "default": 0.5
+        },
+        "u_time": {
+          "type": "float",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_time; uniform vec3 u_color; uniform float u_scanSpeed; uniform float u_noise; in vec2 v_texCoord; out vec4 outColor;\nfloat rand(vec2 co) { return fract(sin(dot(co.xy, vec2(12.9898,78.233))) * 43758.5453); }\nvoid main() {\n    vec2 uv = v_texCoord;\n    float time = u_time * u_scanSpeed;\n    if (rand(vec2(floor(uv.y * 10.0), time)) < 0.1 * u_noise) {\n        uv.x += (rand(vec2(uv.y, time)) - 0.5) * 0.02 * u_noise;\n    }\n    vec4 tex = texture(u_image, uv);\n    float gray = dot(tex.rgb, vec3(0.299, 0.587, 0.114));\n    float scanline = sin(uv.y * 400.0 + time * 10.0) * 0.5 + 0.5;\n    float glow = 0.6 + 0.4 * scanline;\n    vec3 holoColor = u_color * gray * glow;\n    holoColor += vec3(rand(uv + time) * 0.08 * u_noise);\n    outColor = vec4(holoColor, tex.a * (gray > 0.05 ? 1.0 : 0.0));\n}"
+    },
+    "kuwahara": {
+      "name": "Kuwahara Paint",
+      "icon": "palette",
+      "uniforms": {
+        "u_radius": {
+          "label": "Brush Size",
+          "type": "float",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 2
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_radius; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 src_size = 1.0 / u_resolution;\n    int radius = int(clamp(u_radius, 1.0, 4.0));\n    vec3 m[4]; vec3 s[4];\n    for (int k = 0; k < 4; ++k) { m[k] = vec3(0.0); s[k] = vec3(0.0); }\n    float n = float((radius + 1) * (radius + 1));\n    for (int j = -4; j <= 0; ++j) {\n        if (j < -radius) continue;\n        for (int i = -4; i <= 0; ++i) {\n            if (i < -radius) continue;\n            vec3 c = texture(u_image, v_texCoord + vec2(float(i), float(j)) * src_size).rgb;\n            m[0] += c; s[0] += c * c;\n        }\n    }\n    for (int j = -4; j <= 0; ++j) {\n        if (j < -radius) continue;\n        for (int i = 0; i <= 4; ++i) {\n            if (i > radius) continue;\n            vec3 c = texture(u_image, v_texCoord + vec2(float(i), float(j)) * src_size).rgb;\n            m[1] += c; s[1] += c * c;\n        }\n    }\n    for (int j = 0; j <= 4; ++j) {\n        if (j > radius) continue;\n        for (int i = 0; i <= 4; ++i) {\n            if (i > radius) continue;\n            vec3 c = texture(u_image, v_texCoord + vec2(float(i), float(j)) * src_size).rgb;\n            m[2] += c; s[2] += c * c;\n        }\n    }\n    for (int j = 0; j <= 4; ++j) {\n        if (j > radius) continue;\n        for (int i = -4; i <= 0; ++i) {\n            if (i < -radius) continue;\n            vec3 c = texture(u_image, v_texCoord + vec2(float(i), float(j)) * src_size).rgb;\n            m[3] += c; s[3] += c * c;\n        }\n    }\n    float min_sigma2 = 1e+2; vec3 finalColor = texture(u_image, v_texCoord).rgb;\n    for (int k = 0; k < 4; ++k) {\n        m[k] /= n;\n        s[k] = abs(s[k] / n - m[k] * m[k]);\n        float sigma2 = s[k].r + s[k].g + s[k].b;\n        if (sigma2 < min_sigma2) { min_sigma2 = sigma2; finalColor = m[k]; }\n    }\n    outColor = vec4(finalColor, texture(u_image, v_texCoord).a);\n}"
+    },
+    "tilt_shift": {
+      "name": "Tilt-Shift DoF",
+      "icon": "lens",
+      "uniforms": {
+        "u_blurSize": {
+          "label": "Blur Size",
+          "type": "float",
+          "min": 0,
+          "max": 15,
+          "step": 0.5,
+          "default": 5
+        },
+        "u_focusRange": {
+          "label": "Focus Range",
+          "type": "float",
+          "min": 0.05,
+          "max": 0.5,
+          "step": 0.01,
+          "default": 0.15
+        },
+        "u_focusPos": {
+          "label": "Focus Pos",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.5
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        },
+        "u_samples": {
+          "label": "Quality (Grid)",
+          "type": "float",
+          "min": 3,
+          "max": 7,
+          "step": 2,
+          "default": 5
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_blurSize; uniform float u_focusRange; uniform float u_focusPos; uniform float u_samples; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 base = texture(u_image, v_texCoord);\n    float dist = abs(v_texCoord.y - u_focusPos);\n    float blurFactor = smoothstep(u_focusRange, u_focusRange + 0.2, dist) * u_blurSize;\n    if (blurFactor < 0.05) { outColor = base; return; }\n    vec3 result = vec3(0.0); float total = 0.0; vec2 step = blurFactor / u_resolution;\n    float samples = clamp(u_samples, 3.0, 7.0);\n    float halfSize = (samples - 1.0) * 0.5;\n    for (float x = -3.0; x <= 3.0; x += 1.0) {\n        if (x < -halfSize) continue;\n        if (x > halfSize) break;\n        for (float y = -3.0; y <= 3.0; y += 1.0) {\n            if (y < -halfSize) continue;\n            if (y > halfSize) break;\n            result += texture(u_image, v_texCoord + vec2(x, y) * step).rgb; total += 1.0;\n        }\n    }\n    outColor = vec4(result / total, base.a);\n}"
+    },
+    "ascii": {
+      "name": "ASCII Art",
+      "icon": "terminal",
+      "uniforms": {
+        "u_charSize": {
+          "label": "Char Size",
+          "type": "float",
+          "min": 4,
+          "max": 32,
+          "step": 1,
+          "default": 8
+        },
+        "u_colorMode": {
+          "label": "Color Mode",
+          "type": "float",
+          "min": 0,
+          "max": 2,
+          "step": 1,
+          "default": 0
+        },
+        "u_chars": {
+          "label": "Characters",
+          "type": "text",
+          "default": " .:-=+*#%@"
+        },
+        "u_charCount": {
+          "type": "float",
+          "hidden": true,
+          "default": 10
+        },
+        "u_asciiAtlas": {
+          "type": "sampler2D",
+          "hidden": true
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform sampler2D u_asciiAtlas; uniform vec2 u_resolution; uniform float u_charSize; uniform float u_colorMode; uniform float u_charCount; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 charCount = u_resolution / max(4.0, u_charSize);\n    vec2 blockUV = floor(v_texCoord * charCount) / charCount;\n    vec2 localUV = fract(v_texCoord * charCount);\n    vec4 tex = texture(u_image, blockUV);\n    float gray = dot(tex.rgb, vec3(0.299, 0.587, 0.114));\n    float numChars = max(1.0, u_charCount);\n    float charIndex = floor(gray * (numChars - 0.001));\n    vec2 atlasUV = vec2((charIndex + localUV.x) / numChars, localUV.y);\n    vec4 charColor = texture(u_asciiAtlas, atlasUV);\n    vec3 color = tex.rgb;\n    if (u_colorMode > 0.5 && u_colorMode < 1.5) {\n        color = vec3(0.0, 1.0, 0.2) * gray;\n    } else if (u_colorMode > 1.5) {\n        color = vec3(gray);\n    }\n    vec3 charRGB = charColor.rgb;\n    vec3 finalRGB;\n    if (abs(charRGB.r - charRGB.g) < 0.02 && abs(charRGB.g - charRGB.b) < 0.02) {\n        finalRGB = color * charRGB;\n    } else {\n        finalRGB = charRGB * (gray * 1.5);\n    }\n    outColor = vec4(finalRGB * charColor.a, tex.a);\n}"
+    },
+    "vhs": {
+      "name": "VHS Retro",
+      "icon": "film",
+      "uniforms": {
+        "u_distortion": {
+          "label": "Distortion",
+          "type": "float",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 1
+        },
+        "u_signalNoise": {
+          "label": "Noise",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.3
+        },
+        "u_time": {
+          "type": "float",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_time; uniform float u_distortion; uniform float u_signalNoise; in vec2 v_texCoord; out vec4 outColor;\nfloat rand(vec2 co) { return fract(sin(dot(co.xy, vec2(12.9898,78.233))) * 43758.5453); }\nvoid main() {\n    vec2 uv = v_texCoord;\n    float wave = sin(uv.y * 10.0 + u_time * 5.0) * 0.01 * u_distortion;\n    wave += (rand(vec2(uv.y, u_time)) - 0.5) * 0.005 * u_distortion;\n    uv.x += wave;\n    vec4 rCol = texture(u_image, uv + vec2(0.01 * u_distortion, 0.0));\n    vec4 gCol = texture(u_image, uv);\n    vec4 bCol = texture(u_image, uv - vec2(0.01 * u_distortion, 0.0));\n    vec3 color = vec3(rCol.r, gCol.g, bCol.b);\n    float noiseLine = step(0.98, fract(uv.y - u_time * 0.2));\n    float noise = rand(uv + u_time) * u_signalNoise;\n    color = mix(color, vec3(noise), noiseLine * 0.5 * u_distortion);\n    color += vec3(noise * 0.1);\n    outColor = vec4(color, gCol.a);\n}"
+    },
+    "cel_shading": {
+      "name": "Cel-Shading Ink",
+      "icon": "pen",
+      "uniforms": {
+        "u_bands": {
+          "label": "Bands",
+          "type": "float",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 4
+        },
+        "u_outlineThickness": {
+          "label": "Outline Thickness",
+          "type": "float",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.1,
+          "default": 1.5
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_bands; uniform float u_outlineThickness; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 tex = texture(u_image, v_texCoord);\n    vec3 color = tex.rgb;\n    if (u_bands > 0.0) {\n        color = floor(color * u_bands) / u_bands;\n    }\n    vec2 step = u_outlineThickness / u_resolution;\n    float t = texture(u_image, v_texCoord + vec2(0.0, -step.y)).r;\n    float b = texture(u_image, v_texCoord + vec2(0.0, step.y)).r;\n    float l = texture(u_image, v_texCoord + vec2(-step.x, 0.0)).r;\n    float r = texture(u_image, v_texCoord + vec2(step.x, 0.0)).r;\n    float edge = abs(t - b) + abs(l - r);\n    float outline = smoothstep(0.08, 0.18, edge);\n    vec3 finalColor = mix(color, vec3(0.0), outline);\n    outColor = vec4(finalColor, tex.a);\n}"
+    },
+    "xray": {
+      "name": "X-Ray Silhouette",
+      "icon": "eye",
+      "uniforms": {
+        "u_glowColor": {
+          "label": "Glow Color",
+          "type": "vec3",
+          "default": [
+            0,
+            0.8,
+            1
+          ]
+        },
+        "u_rimIntensity": {
+          "label": "Rim Intensity",
+          "type": "float",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.1,
+          "default": 2
+        },
+        "u_fillOpacity": {
+          "label": "Fill Opacity",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.2
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform vec3 u_glowColor; uniform float u_rimIntensity; uniform float u_fillOpacity; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 tex = texture(u_image, v_texCoord);\n    float gray = dot(tex.rgb, vec3(0.299, 0.587, 0.114));\n    vec2 step = 1.5 / u_resolution;\n    float t = texture(u_image, v_texCoord + vec2(0.0, -step.y)).r;\n    float b = texture(u_image, v_texCoord + vec2(0.0, step.y)).r;\n    float l = texture(u_image, v_texCoord + vec2(-step.x, 0.0)).r;\n    float r = texture(u_image, v_texCoord + vec2(step.x, 0.0)).r;\n    float edge = abs(t - b) + abs(l - r);\n    edge = smoothstep(0.05, 0.2, edge) * u_rimIntensity;\n    vec3 fill = u_glowColor * gray * u_fillOpacity;\n    vec3 glow = u_glowColor * edge;\n    outColor = vec4(fill + glow, max(edge, u_fillOpacity) * tex.a);\n}"
+    },
+    "zoom_blur": {
+      "name": "Radial Zoom Blur",
+      "icon": "lens",
+      "uniforms": {
+        "u_strength": {
+          "label": "Strength",
+          "type": "float",
+          "min": 0,
+          "max": 10,
+          "step": 0.2,
+          "default": 2
+        },
+        "u_samples": {
+          "label": "Quality (Samples)",
+          "type": "float",
+          "min": 8,
+          "max": 32,
+          "step": 4,
+          "default": 16
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_strength; uniform float u_samples; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 base = texture(u_image, v_texCoord);\n    vec2 dir = 0.5 - v_texCoord;\n    float dist = length(dir);\n    vec2 step = dir * u_strength * 0.05 * dist;\n    vec3 accum = vec3(0.0); float totalWeight = 0.0;\n    float samples = clamp(u_samples, 8.0, 32.0);\n    for (float i = 0.0; i < 32.0; i += 1.0) {\n        if (i >= samples) break;\n        float weight = 1.0 - (i / samples);\n        accum += texture(u_image, v_texCoord + step * i).rgb * weight; totalWeight += weight;\n    }\n    outColor = vec4(accum / totalWeight, base.a);\n}"
+    },
+    "zebra": {
+      "name": "Zebra Stripe Analysis",
+      "icon": "stripes",
+      "uniforms": {
+        "u_stripeCount": {
+          "label": "Stripe Count",
+          "type": "float",
+          "min": 5,
+          "max": 100,
+          "step": 1,
+          "default": 30
+        },
+        "u_sharpness": {
+          "label": "Sharpness",
+          "type": "float",
+          "min": 0.05,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.3
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_stripeCount; uniform float u_sharpness; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 tex = texture(u_image, v_texCoord);\n    float gray = dot(tex.rgb, vec3(0.299, 0.587, 0.114));\n    float stripes = sin(gray * u_stripeCount * 6.28318);\n    float mask = smoothstep(-u_sharpness, u_sharpness, stripes);\n    vec3 color = mix(vec3(0.0), vec3(1.0), mask);\n    outColor = vec4(color, tex.a);\n}"
+    },
+    "iridescent": {
+      "name": "Iridescent Metal",
+      "icon": "prism",
+      "uniforms": {
+        "u_frequency": {
+          "label": "Frequency",
+          "type": "float",
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "default": 3
+        },
+        "u_speed": {
+          "label": "Speed",
+          "type": "float",
+          "min": 0,
+          "max": 5,
+          "step": 0.05,
+          "default": 0.5
+        },
+        "u_intensity": {
+          "label": "Intensity",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.5
+        },
+        "u_time": {
+          "type": "float",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_time; uniform float u_frequency; uniform float u_speed; uniform float u_intensity; in vec2 v_texCoord; out vec4 outColor;\nvec3 cosinePalette(float t) {\n    vec3 a = vec3(0.5, 0.5, 0.5);\n    vec3 b = vec3(0.5, 0.5, 0.5);\n    vec3 c = vec3(1.0, 1.0, 1.0);\n    vec3 d = vec3(0.0, 0.33, 0.67);\n    return a + b * cos(6.28318 * (c * t + d));\n}\nvoid main() {\n    vec4 tex = texture(u_image, v_texCoord);\n    float gray = dot(tex.rgb, vec3(0.299, 0.587, 0.114));\n    float value = gray * u_frequency + u_time * u_speed;\n    vec3 rainbow = cosinePalette(value);\n    vec3 finalColor = mix(tex.rgb, rainbow * gray * 1.5, u_intensity);\n    outColor = vec4(finalColor, tex.a);\n}"
+    },
+    "cmyk_halftone": {
+      "name": "CMYK Comic Dots",
+      "icon": "dots",
+      "uniforms": {
+        "u_dotSize": {
+          "label": "Dot Size",
+          "type": "float",
+          "min": 2,
+          "max": 50,
+          "step": 1,
+          "default": 8
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_dotSize; in vec2 v_texCoord; out vec4 outColor;\nfloat rasterChannel(vec2 uv, float angle, float channelVal) {\n    float s = sin(angle), c = cos(angle);\n    vec2 rotatedUV = vec2(uv.x * c - uv.y * s, uv.x * s + uv.y * c);\n    vec2 grid = fract(rotatedUV / (u_dotSize / u_resolution.x));\n    float dist = distance(grid, vec2(0.5));\n    return step(dist, channelVal * 0.6);\n}\nvoid main() {\n    vec4 tex = texture(u_image, v_texCoord);\n    float k = 1.0 - max(tex.r, max(tex.g, tex.b));\n    float c = (1.0 - tex.r - k) / (1.0 - k + 1e-6);\n    float m = (1.0 - tex.g - k) / (1.0 - k + 1e-6);\n    float y = (1.0 - tex.b - k) / (1.0 - k + 1e-6);\n    float dotC = rasterChannel(v_texCoord, 0.26, c);\n    float dotM = rasterChannel(v_texCoord, 1.31, m);\n    float dotY = rasterChannel(v_texCoord, 0.0,  y);\n    float dotK = rasterChannel(v_texCoord, 0.78, k);\n    float r = (1.0 - dotC) * (1.0 - dotK);\n    float g = (1.0 - dotM) * (1.0 - dotK);\n    float b = (1.0 - dotY) * (1.0 - dotK);\n    outColor = vec4(r, g, b, tex.a);\n}"
+    },
+    "orton_glow": {
+      "name": "Orton Dream Glow",
+      "icon": "sparkles",
+      "uniforms": {
+        "u_blurSize": {
+          "label": "Blur Size",
+          "type": "float",
+          "min": 1,
+          "max": 15,
+          "step": 0.5,
+          "default": 5
+        },
+        "u_glowStrength": {
+          "label": "Glow Strength",
+          "type": "float",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.6
+        },
+        "u_samples": {
+          "label": "Quality (Grid)",
+          "type": "float",
+          "min": 3,
+          "max": 7,
+          "step": 2,
+          "default": 5
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_blurSize; uniform float u_glowStrength; uniform float u_samples; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 base = texture(u_image, v_texCoord);\n    vec3 blur = vec3(0.0); float total = 0.0; vec2 step = u_blurSize / u_resolution;\n    float samples = clamp(u_samples, 3.0, 7.0);\n    float halfSize = (samples - 1.0) * 0.5;\n    for (float x = -3.0; x <= 3.0; x += 1.0) {\n        if (x < -halfSize) continue;\n        if (x > halfSize) break;\n        for (float y = -3.0; y <= 3.0; y += 1.0) {\n            if (y < -halfSize) continue;\n            if (y > halfSize) break;\n            blur += texture(u_image, v_texCoord + vec2(x, y) * step).rgb; total += 1.0;\n        }\n    }\n    blur /= total;\n    vec3 glow = 1.0 - (1.0 - base.rgb) * (1.0 - blur * u_glowStrength);\n    vec3 dark = base.rgb * mix(vec3(1.0), blur, 0.3);\n    vec3 result = mix(dark, glow, u_glowStrength * 0.5);\n    outColor = vec4(result, base.a);\n}"
+    },
+    "prism": {
+      "name": "Gemstone Prism",
+      "icon": "prism",
+      "uniforms": {
+        "u_dispersion": {
+          "label": "Dispersion",
+          "type": "float",
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "default": 3
+        },
+        "u_edgeThickness": {
+          "label": "Edge Thickness",
+          "type": "float",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.1,
+          "default": 1.5
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_dispersion; uniform float u_edgeThickness; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 step = u_edgeThickness / u_resolution;\n    float t = texture(u_image, v_texCoord + vec2(0.0, -step.y)).r;\n    float b = texture(u_image, v_texCoord + vec2(0.0, step.y)).r;\n    float l = texture(u_image, v_texCoord + vec2(-step.x, 0.0)).r;\n    float r = texture(u_image, v_texCoord + vec2(step.x, 0.0)).r;\n    float edge = abs(t - b) + abs(l - r);\n    edge = smoothstep(0.05, 0.2, edge);\n    vec2 offset = vec2(edge * u_dispersion) / u_resolution;\n    float rChannel = texture(u_image, v_texCoord + offset).r;\n    float gChannel = texture(u_image, v_texCoord).g;\n    float bChannel = texture(u_image, v_texCoord - offset).b;\n    outColor = vec4(rChannel, gChannel, bChannel, texture(u_image, v_texCoord).a);\n}"
+    },
+    "sketch": {
+      "name": "Pencil Sketch",
+      "icon": "pen",
+      "uniforms": {
+        "u_shakiness": {
+          "label": "Shakiness",
+          "type": "float",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 1.5
+        },
+        "u_contrast": {
+          "label": "Contrast",
+          "type": "float",
+          "min": 0.5,
+          "max": 3,
+          "step": 0.1,
+          "default": 1.5
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_shakiness; uniform float u_contrast; in vec2 v_texCoord; out vec4 outColor;\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }\nvoid main() {\n    vec2 noiseUV = v_texCoord + vec2(hash(v_texCoord * 100.0) - 0.5) * (u_shakiness / u_resolution);\n    vec2 step = 1.5 / u_resolution;\n    float t = texture(u_image, noiseUV + vec2(0.0, -step.y)).r;\n    float b = texture(u_image, noiseUV + vec2(0.0, step.y)).r;\n    float l = texture(u_image, noiseUV + vec2(-step.x, 0.0)).r;\n    float r = texture(u_image, noiseUV + vec2(step.x, 0.0)).r;\n    float edge = abs(t - b) + abs(l - r);\n    float outline = smoothstep(0.05, 0.15, edge);\n    vec4 tex = texture(u_image, v_texCoord);\n    float gray = dot(tex.rgb, vec3(0.299, 0.587, 0.114));\n    float hatch = sin((gl_FragCoord.x + gl_FragCoord.y) * 0.8) * 0.5 + 0.5;\n    float shading = mix(1.0, hatch, smoothstep(0.7, 0.2, gray) * 0.4);\n    float paper = 0.95 + 0.05 * hash(gl_FragCoord.xy);\n    float result = min(paper - outline * u_contrast, shading);\n    outColor = vec4(vec3(result), tex.a);\n}"
+    },
+    "watercolor": {
+      "name": "Watercolor Wash",
+      "icon": "droplet",
+      "uniforms": {
+        "u_bleed": {
+          "label": "Bleed Radius",
+          "type": "float",
+          "min": 0.5,
+          "max": 10,
+          "step": 0.5,
+          "default": 3
+        },
+        "u_pigmentIntensity": {
+          "label": "Pigment Edge",
+          "type": "float",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 2
+        },
+        "u_samples": {
+          "label": "Quality (Grid)",
+          "type": "float",
+          "min": 3,
+          "max": 7,
+          "step": 2,
+          "default": 5
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_bleed; uniform float u_pigmentIntensity; uniform float u_samples; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 base = texture(u_image, v_texCoord);\n    vec3 blur = vec3(0.0); float total = 0.0; vec2 step = u_bleed / u_resolution;\n    float samples = clamp(u_samples, 3.0, 7.0);\n    float halfSize = (samples - 1.0) * 0.5;\n    for (float x = -3.0; x <= 3.0; x += 1.0) {\n        if (x < -halfSize) continue;\n        if (x > halfSize) break;\n        for (float y = -3.0; y <= 3.0; y += 1.0) {\n            if (y < -halfSize) continue;\n            if (y > halfSize) break;\n            blur += texture(u_image, v_texCoord + vec2(x, y) * step).rgb; total += 1.0;\n        }\n    }\n    blur /= total;\n    float t = dot(texture(u_image, v_texCoord + vec2(0.0, -step.y)).rgb, vec3(0.3));\n    float b = dot(texture(u_image, v_texCoord + vec2(0.0, step.y)).rgb, vec3(0.3));\n    float l = dot(texture(u_image, v_texCoord + vec2(-step.x, 0.0)).rgb, vec3(0.3));\n    float r = dot(texture(u_image, v_texCoord + vec2(step.x, 0.0)).rgb, vec3(0.3));\n    float edge = abs(t - b) + abs(l - r);\n    float pigment = 1.0 - edge * u_pigmentIntensity;\n    vec3 watercolor = blur * pigment;\n    outColor = vec4(watercolor, base.a);\n}"
+    },
+    "vectrex": {
+      "name": "Vectrex Display",
+      "icon": "monitor",
+      "uniforms": {
+        "u_color": {
+          "label": "Line Color",
+          "type": "vec3",
+          "default": [
+            0,
+            1,
+            0.3
+          ]
+        },
+        "u_glow": {
+          "label": "Glow Strength",
+          "type": "float",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 2
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform vec3 u_color; uniform float u_glow; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 step = 1.5 / u_resolution;\n    float t = texture(u_image, v_texCoord + vec2(0.0, -step.y)).r;\n    float b = texture(u_image, v_texCoord + vec2(0.0, step.y)).r;\n    float l = texture(u_image, v_texCoord + vec2(-step.x, 0.0)).r;\n    float r = texture(u_image, v_texCoord + vec2(step.x, 0.0)).r;\n    float edge = abs(t - b) + abs(l - r);\n    float line = smoothstep(0.02, 0.1, edge);\n    float glow = smoothstep(0.0, 0.4, edge) * u_glow;\n    vec3 vectrexColor = u_color * (line + glow);\n    outColor = vec4(vectrexColor, texture(u_image, v_texCoord).a);\n}"
+    },
+    "lego": {
+      "name": "Lego Voxelizer",
+      "icon": "cube",
+      "uniforms": {
+        "u_blockSize": {
+          "label": "Block Size",
+          "type": "float",
+          "min": 4,
+          "max": 40,
+          "step": 1,
+          "default": 12
+        },
+        "u_depthGlow": {
+          "label": "Bevel Contrast",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.4
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_blockSize; uniform float u_depthGlow; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 size = vec2(u_blockSize) / u_resolution;\n    vec2 blockUV = floor(v_texCoord / size) * size + size * 0.5;\n    vec2 localUV = fract(v_texCoord / size);\n    vec4 tex = texture(u_image, blockUV);\n    float gray = dot(tex.rgb, vec3(0.299, 0.587, 0.114));\n    float edgeX = smoothstep(0.0, 0.1, localUV.x) * smoothstep(1.0, 0.9, localUV.x);\n    float edgeY = smoothstep(0.0, 0.1, localUV.y) * smoothstep(1.0, 0.9, localUV.y);\n    float blockShadow = edgeX * edgeY;\n    vec2 center = localUV - vec2(0.5);\n    float dist = length(center);\n    float pin = step(dist, 0.25);\n    vec2 lightDir = normalize(vec2(-1.0, 1.0));\n    float highlight = dot(normalize(center + 1e-5), lightDir) * 0.4 + 0.6;\n    float pinShading = mix(1.0, highlight, pin * 0.8);\n    float pinShadow = smoothstep(0.25, 0.35, dist);\n    vec3 color = tex.rgb;\n    if (dist <= 0.25) {\n        color *= pinShading;\n    } else {\n        color *= mix(0.7, 1.0, pinShadow);\n    }\n    color *= mix(1.0 - u_depthGlow, 1.0, blockShadow);\n    outColor = vec4(color, tex.a);\n}"
+    },
+    "voronoi_shatter": {
+      "name": "Voronoi Glass Shatter",
+      "icon": "polygon",
+      "uniforms": {
+        "u_shards": {
+          "label": "Shard Count",
+          "type": "float",
+          "min": 2,
+          "max": 50,
+          "step": 1,
+          "default": 15
+        },
+        "u_refraction": {
+          "label": "Refraction",
+          "type": "float",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 1.5
+        },
+        "u_crackWidth": {
+          "label": "Crack Width",
+          "type": "float",
+          "min": 0,
+          "max": 0.1,
+          "step": 0.005,
+          "default": 0.02
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_shards; uniform float u_refraction; uniform float u_crackWidth; in vec2 v_texCoord; out vec4 outColor;\nvec2 hash22(vec2 p) {\n    vec3 p3 = fract(vec3(p.xyx) * vec3(.1031, .1030, .0973));\n    p3 += dot(p3, p3.yzx + 33.33);\n    return fract((p3.xx + p3.yz) * p3.zy);\n}\nvoid main() {\n    vec2 p = v_texCoord * u_shards;\n    vec2 ip = floor(p);\n    vec2 fp = fract(p);\n    float minDist = 8.0;\n    vec2 closestCellOffset = vec2(0.0);\n    for(int y = -1; y <= 1; y++) {\n        for(int x = -1; x <= 1; x++) {\n            vec2 cellOffset = vec2(float(x), float(y));\n            vec2 cellPoint = hash22(ip + cellOffset);\n            vec2 r = cellOffset + cellPoint - fp;\n            float d = dot(r, r);\n            if(d < minDist) {\n                minDist = d;\n                closestCellOffset = r;\n            }\n        }\n    }\n    float minEdgeDist = 8.0;\n    for(int y = -2; y <= 2; y++) {\n        for(int x = -2; x <= 2; x++) {\n            vec2 cellOffset = vec2(float(x), float(y));\n            vec2 cellPoint = hash22(ip + cellOffset);\n            vec2 r = cellOffset + cellPoint - fp;\n            if(dot(r - closestCellOffset, r - closestCellOffset) > 0.00001) {\n                float d = dot(0.5 * (closestCellOffset + r), normalize(r - closestCellOffset));\n                minEdgeDist = min(minEdgeDist, d);\n            }\n        }\n    }\n    float crack = smoothstep(u_crackWidth, 0.0, minEdgeDist);\n    vec2 refractionOffset = closestCellOffset * u_refraction * 0.05;\n    vec4 tex = texture(u_image, clamp(v_texCoord + refractionOffset, 0.0, 1.0));\n    vec3 color = mix(tex.rgb, vec3(1.0), crack * 0.5);\n    outColor = vec4(color, tex.a);\n}"
+    },
+    "liquid_flow": {
+      "name": "Liquid Dissolve Flow",
+      "icon": "waves",
+      "uniforms": {
+        "u_viscosity": {
+          "label": "Viscosity",
+          "type": "float",
+          "min": 1,
+          "max": 15,
+          "step": 0.5,
+          "default": 5
+        },
+        "u_speed": {
+          "label": "Flow Speed",
+          "type": "float",
+          "min": 0,
+          "max": 5,
+          "step": 0.05,
+          "default": 0.5
+        },
+        "u_time": {
+          "type": "float",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_time; uniform float u_viscosity; uniform float u_speed; in vec2 v_texCoord; out vec4 outColor;\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }\nfloat noise(vec2 p) {\n    vec2 i = floor(p); vec2 f = fract(p);\n    vec2 u = f*f*(3.0-2.0*f);\n    return mix(mix(hash(i + vec2(0.0,0.0)), hash(i + vec2(1.0,0.0)), u.x),\n               mix(hash(i + vec2(0.0,1.0)), hash(i + vec2(1.0,1.0)), u.x), u.y);\n}\nfloat fbm(vec2 p) {\n    float v = 0.0; float a = 0.5; vec2 shift = vec2(100.0);\n    mat2 rot = mat2(cos(0.5), sin(0.5), -sin(0.5), cos(0.5));\n    for (int i = 0; i < 4; ++i) {\n        v += a * noise(p); p = rot * p * 2.0 + shift; a *= 0.5;\n    }\n    return v;\n}\nvoid main() {\n    vec2 p = v_texCoord * u_viscosity;\n    float t = u_time * u_speed * 0.5;\n    vec2 q = vec2(fbm(p + vec2(0.0, 0.0) + t), fbm(p + vec2(5.2, 1.3) + t));\n    vec2 r = vec2(fbm(p + 4.0*q + vec2(1.7, 9.2) + t), fbm(p + 4.0*q + vec2(8.3, 2.8) + t));\n    vec2 flowUV = v_texCoord + r * 0.08;\n    outColor = texture(u_image, clamp(flowUV, 0.0, 1.0));\n}"
+    },
+    "matrix_3d": {
+      "name": "3D Digital Matrix Rain",
+      "icon": "terminal",
+      "uniforms": {
+        "u_speed": {
+          "label": "Rain Speed",
+          "type": "float",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 1
+        },
+        "u_density": {
+          "label": "Rain Density",
+          "type": "float",
+          "min": 10,
+          "max": 1500,
+          "step": 5,
+          "default": 80
+        },
+        "u_time": {
+          "type": "float",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_time; uniform float u_speed; uniform float u_density; in vec2 v_texCoord; out vec4 outColor;\nfloat rand(vec2 co) { return fract(sin(dot(co.xy, vec2(12.9898,78.233))) * 43758.5453); }\nvoid main() {\n    vec4 tex = texture(u_image, v_texCoord);\n    float gray = dot(tex.rgb, vec3(0.299, 0.587, 0.114));\n    if (gray < 0.02) {\n        outColor = vec4(0.0, 0.0, 0.0, tex.a);\n        return;\n    }\n    vec2 uv = v_texCoord;\n    float colId = floor(uv.x * u_density);\n    float colOffset = rand(vec2(colId, 31.42)) * 10.0;\n    float fallSpeed = u_speed * (0.8 + 0.4 * rand(vec2(colId, 7.85)));\n    float yPos = uv.y + u_time * fallSpeed + colOffset;\n    float drop = fract(yPos);\n    float tail = pow(drop, 4.0);\n    float symbolGrid = step(0.1, rand(vec2(colId, floor(yPos * 25.0))));\n    float codeIntensity = tail * symbolGrid * (gray * 2.0);\n    vec3 matrixColor = vec3(0.05, 1.0, 0.2) * codeIntensity;\n    if (drop > 0.95) {\n        matrixColor += vec3(0.8, 1.0, 0.9) * (codeIntensity * 2.0);\n    }\n    outColor = vec4(matrixColor, tex.a);\n}"
+    },
+    "chrome": {
+      "name": "Liquid Chrome",
+      "icon": "circle",
+      "uniforms": {
+        "u_chromeGloss": {
+          "label": "Glossiness",
+          "type": "float",
+          "min": 0.5,
+          "max": 10,
+          "step": 0.1,
+          "default": 3
+        },
+        "u_chromaticAb": {
+          "label": "Edge Dispersion",
+          "type": "float",
+          "min": -50,
+          "max": 50,
+          "step": 0.1,
+          "default": 1.5
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_chromeGloss; uniform float u_chromaticAb; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 step = 2.0 / u_resolution;\n    float t = dot(texture(u_image, v_texCoord + vec2(0.0, -step.y)).rgb, vec3(0.3));\n    float b = dot(texture(u_image, v_texCoord + vec2(0.0, step.y)).rgb, vec3(0.3));\n    float l = dot(texture(u_image, v_texCoord + vec2(-step.x, 0.0)).rgb, vec3(0.3));\n    float r = dot(texture(u_image, v_texCoord + vec2(step.x, 0.0)).rgb, vec3(0.3));\n    vec2 normal = vec2(r - l, t - b) * u_chromeGloss;\n    vec2 shift = normal * u_chromaticAb * 0.02;\n    float reflectionY_r = (normal.y + shift.y) * 0.5 + 0.5;\n    float reflectionY_g = normal.y * 0.5 + 0.5;\n    float reflectionY_b = (normal.y - shift.y) * 0.5 + 0.5;\n    float refl_r = sin(reflectionY_r * 6.283) * 0.5 + 0.5;\n    float refl_g = sin(reflectionY_g * 6.283) * 0.5 + 0.5;\n    float refl_b = sin(reflectionY_b * 6.283) * 0.5 + 0.5;\n    vec3 reflectionColor = vec3(pow(refl_r, 2.0) * 1.5, pow(refl_g, 2.0) * 1.5, pow(refl_b, 2.0) * 1.5);\n    float rc = texture(u_image, v_texCoord + shift).r;\n    float gc = texture(u_image, v_texCoord).g;\n    float bc = texture(u_image, v_texCoord - shift).b;\n    vec3 baseColor = vec3(rc, gc, bc);\n    vec3 chrome = mix(baseColor * 0.3, reflectionColor, 0.7);\n    outColor = vec4(chrome, texture(u_image, v_texCoord).a);\n}"
+    },
+    "gameboy": {
+      "name": "Game Boy LCD",
+      "icon": "monitor",
+      "uniforms": {
+        "u_pixelSize": {
+          "label": "Pixel Size",
+          "type": "float",
+          "min": 2,
+          "max": 16,
+          "step": 1,
+          "default": 6
+        },
+        "u_shadowDepth": {
+          "label": "Shadow Depth",
+          "type": "float",
+          "min": 0,
+          "max": 4,
+          "step": 0.2,
+          "default": 1.2
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_pixelSize; uniform float u_shadowDepth; in vec2 v_texCoord; out vec4 outColor;\nvec3 getGBColor(float val) {\n    vec3 c0 = vec3(0.058, 0.219, 0.058);\n    vec3 c1 = vec3(0.188, 0.384, 0.188);\n    vec3 c2 = vec3(0.545, 0.674, 0.058);\n    vec3 c3 = vec3(0.607, 0.737, 0.058);\n    if (val < 0.25) return c0;\n    if (val < 0.50) return c1;\n    if (val < 0.75) return c2;\n    return c3;\n}\nvoid main() {\n    vec2 size = vec2(u_pixelSize) / u_resolution;\n    vec2 blockUV = floor(v_texCoord / size) * size;\n    vec2 localUV = fract(v_texCoord / size);\n    vec4 tex = texture(u_image, blockUV);\n    float gray = dot(tex.rgb, vec3(0.299, 0.587, 0.114));\n    vec2 shadowOffset = vec2(-u_shadowDepth) / u_resolution;\n    vec4 shadowTex = texture(u_image, floor((v_texCoord + shadowOffset) / size) * size);\n    float shadowGray = dot(shadowTex.rgb, vec3(0.299, 0.587, 0.114));\n    float grid = step(0.08, localUV.x) * step(0.08, localUV.y);\n    vec3 gbColor = getGBColor(gray);\n    if (shadowGray < gray) {\n        gbColor = mix(gbColor, getGBColor(0.0), 0.25);\n    }\n    vec3 finalColor = mix(vec3(0.15, 0.3, 0.15), gbColor, grid);\n    outColor = vec4(finalColor, tex.a);\n}"
+    },
+    "tron": {
+      "name": "Tron Edge Flow",
+      "icon": "zap",
+      "uniforms": {
+        "u_flowSpeed": {
+          "label": "Flow Speed",
+          "type": "float",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 1.5
+        },
+        "u_glowStrength": {
+          "label": "Glow Strength",
+          "type": "float",
+          "min": 0.1,
+          "max": 5,
+          "step": 0.1,
+          "default": 2
+        },
+        "u_time": {
+          "type": "float",
+          "hidden": true
+        },
+        "u_resolution": {
+          "type": "vec2",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform vec2 u_resolution; uniform float u_time; uniform float u_flowSpeed; uniform float u_glowStrength; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 step = 1.5 / u_resolution;\n    float t = texture(u_image, v_texCoord + vec2(0.0, -step.y)).r;\n    float b = texture(u_image, v_texCoord + vec2(0.0, step.y)).r;\n    float l = texture(u_image, v_texCoord + vec2(-step.x, 0.0)).r;\n    float r = texture(u_image, v_texCoord + vec2(step.x, 0.0)).r;\n    float edge = abs(t - b) + abs(l - r);\n    float line = smoothstep(0.02, 0.1, edge);\n    float flow = sin((v_texCoord.x + v_texCoord.y) * 40.0 - u_time * u_flowSpeed * 8.0) * 0.5 + 0.5;\n    vec3 neonColor = vec3(0.0, 0.8, 1.0) * line * (0.3 + 0.7 * flow) * u_glowStrength;\n    vec4 tex = texture(u_image, v_texCoord);\n    vec3 finalColor = mix(tex.rgb * 0.1, neonColor, line);\n    outColor = vec4(finalColor, tex.a);\n}"
+    },
+    "crt_lens": {
+      "name": "CRT Monitor Glass",
+      "icon": "monitor",
+      "uniforms": {
+        "u_curvature": {
+          "label": "Curvature",
+          "type": "float",
+          "min": 0,
+          "max": 0.8,
+          "step": 0.05,
+          "default": 0.25
+        },
+        "u_chromaticStrength": {
+          "label": "Corner Fringe",
+          "type": "float",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 1.5
+        },
+        "u_time": {
+          "type": "float",
+          "hidden": true
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform float u_time; uniform float u_curvature; uniform float u_chromaticStrength; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec2 uv = v_texCoord - vec2(0.5);\n    float dist = dot(uv, uv);\n    vec2 crtUV = v_texCoord + uv * dist * u_curvature;\n    if (crtUV.x < 0.0 || crtUV.x > 1.0 || crtUV.y < 0.0 || crtUV.y > 1.0) {\n        outColor = vec4(0.0);\n        return;\n    }\n    vec2 shift = uv * dist * u_chromaticStrength * 0.05;\n    float r = texture(u_image, crtUV + shift).r;\n    float g = texture(u_image, crtUV).g;\n    float b = texture(u_image, crtUV - shift).b;\n    vec3 color = vec3(r, g, b);\n    float scanline = sin(crtUV.y * 800.0) * 0.04;\n    float refresh = sin(crtUV.y * 10.0 - u_time * 4.0) * 0.02 + 0.98;\n    color = (color + scanline) * refresh;\n    float vignette = smoothstep(0.6, 0.35, length(uv));\n    color *= mix(0.5, 1.0, vignette);\n    outColor = vec4(color, texture(u_image, crtUV).a);\n}"
+    },
+    "gradient_map": {
+      "name": "Ramp / Gradient Map",
+      "icon": "gradient",
+      "uniforms": {
+        "u_gradient": {
+          "label": "Gradient",
+          "type": "gradient",
+          "default": "linear-gradient(to right, #000000 0%, #ffffff 100%)"
+        },
+        "u_scale": {
+          "label": "Scale",
+          "type": "float",
+          "min": 0.1,
+          "max": 10,
+          "step": 0.05,
+          "default": 1
+        },
+        "u_speed": {
+          "label": "Scroll Speed",
+          "type": "float",
+          "min": -5,
+          "max": 5,
+          "step": 0.1,
+          "default": 0
+        },
+        "u_mirror": {
+          "label": "Mirror Wrap",
+          "type": "boolean",
+          "default": false
+        },
+        "u_intensity": {
+          "label": "Intensity",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 1
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform sampler2D u_gradientTex; uniform float u_time; uniform float u_speed; uniform float u_scale; uniform float u_mirror; uniform float u_intensity; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 tex = texture(u_image, v_texCoord);\n    float gray = dot(tex.rgb, vec3(0.299, 0.587, 0.114));\n    float x = gray * u_scale + u_time * u_speed * 0.1;\n    float sampleX;\n    if (u_mirror > 0.5) {\n        float val = fract(x * 0.5) * 2.0;\n        sampleX = val > 1.0 ? 2.0 - val : val;\n    } else {\n        sampleX = fract(x);\n    }\n    vec4 gradColor = texture(u_gradientTex, vec2(sampleX, 0.5));\n    vec3 finalColor = mix(tex.rgb, gradColor.rgb, u_intensity);\n    outColor = vec4(finalColor, tex.a);\n}"
+    },
+    "paint": {
+      "name": "Drawing (Paint)",
+      "icon": "pen",
+      "uniforms": {
+        "u_opacity": {
+          "label": "Opacity",
+          "type": "float",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 1
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform sampler2D u_overlay; uniform float u_opacity; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 base = texture(u_image, v_texCoord);\n    vec4 draw = texture(u_overlay, v_texCoord);\n    float srcA = draw.a * u_opacity;\n    float outA = srcA + base.a * (1.0 - srcA);\n    vec3 outRgb = outA > 0.0001 ? (draw.rgb * srcA + base.rgb * base.a * (1.0 - srcA)) / outA : vec3(0.0);\n    outColor = vec4(outRgb, outA);\n}"
+    },
+    "crop_mask": {
+      "name": "Crop Mask",
+      "icon": "scissors",
+      "uniforms": {
+        "u_feather": {
+          "label": "Feather",
+          "type": "float",
+          "min": 0,
+          "max": 100,
+          "step": 0.5,
+          "default": 0
+        },
+        "u_invert": {
+          "label": "Invert",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "fs": "precision mediump float; uniform sampler2D u_image; uniform sampler2D u_overlay; uniform float u_invert; in vec2 v_texCoord; out vec4 outColor;\nvoid main() {\n    vec4 color = texture(u_image, v_texCoord);\n    float mask = texture(u_overlay, v_texCoord).a;\n    if (u_invert > 0.5) {\n        mask = 1.0 - mask;\n    }\n    outColor = vec4(color.rgb, color.a * mask);\n}"
+    }
+  }
+}

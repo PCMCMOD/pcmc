@@ -1,0 +1,60 @@
+{
+  "id": "overlay-grid",
+  "name": "OverlayGrid",
+  "version": "13.1.0",
+  "kind": "mod",
+  "category": "viewport",
+  "author": "Community",
+  "icon": "grid.svg",
+  "media": {
+    "cover": "media/overlay-grid/cover.svg",
+    "screenshots": [
+      "media/overlay-grid/screen_1.svg",
+      "media/overlay-grid/screen_2.svg"
+    ]
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/OverlayGrid",
+  "description": {
+    "en": "Customizable composition and proportion overlay grids (rule of thirds, golden ratio, guides).",
+    "ru": "Настраиваемые композиционные сетки поверх вьюпорта (правило третей, золотое сечение, направляющие)."
+  },
+  "longDescription": {
+    "ru": "<p>Накладывает неблокирующие клики SVG-направляющие поверх окна Plasticity (<code>#grid-overlay-container</code>), автоматически подстраиваясь под изменение размеров окна. Настройки сохраняются в <code>Mods_data/Storage/overlay_grid.json</code>.</p><h4>Типы сеток и параметры</h4><ul><li><strong>Rule of Thirds:</strong> Классическая сетка правила третей 3x3.</li><li><strong>Grid 4x4:</strong> Равномерная сетка деления кадра 4x4.</li><li><strong>Golden Ratio:</strong> Сетка золотого сечения на основе пропорции Фи (0.618).</li><li><strong>Center + Diagonals:</strong> Центральные оси и диагонали кадра для проверки баланса композиции.</li><li><strong>Настройка вида:</strong> Выбор цвета через палитру <code>PCMC_UI</code>, прозрачность (0.1–1.0), толщина линий (0.5–5.0 px) и кнопка быстрого включения в правом нижнем углу вьюпорта.</li></ul>",
+    "en": "<p>Renders a click-through SVG composition overlay across the viewport (<code>#grid-overlay-container</code>) that automatically adapts to window resizing. Settings are saved to <code>Mods_data/Storage/overlay_grid.json</code>.</p><h4>Grid Types and Controls</h4><ul><li><strong>Rule of Thirds:</strong> Classic 3x3 framing grid.</li><li><strong>Grid 4x4:</strong> Uniform 4x4 viewport subdivisions.</li><li><strong>Golden Ratio:</strong> Phi proportion (0.618) guide lines.</li><li><strong>Center + Diagonals:</strong> Center crosshairs and frame diagonals for composition balance.</li><li><strong>Appearance Controls:</strong> <code>PCMC_UI</code> color picker, opacity slider (0.1-1.0), line thickness (0.5-5.0 px), and a quick bottom-right toggle button.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core"
+    ]
+  },
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "overlay_grid.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 15432,
+  "files": [
+    {
+      "path": "@active/OverlayGrid/OverlayGrid.js",
+      "bundlePath": "_active/OverlayGrid/OverlayGrid.js",
+      "repoPath": "packages/overlay-grid/files/_active/OverlayGrid/OverlayGrid.js",
+      "size": 15072,
+      "sha256": "5392982d90eec6d2eff2dc82aefda6deda53e40b400fec19110632ed4e07f60f"
+    },
+    {
+      "path": "@localization/OverlayGrid_lang_ru.json",
+      "bundlePath": "_localization/OverlayGrid_lang_ru.json",
+      "repoPath": "packages/overlay-grid/files/_localization/OverlayGrid_lang_ru.json",
+      "size": 360,
+      "sha256": "422d77e8b48cac546cf3d2bf93a27889bc671d542a840b1f744c94522368f2ce"
+    }
+  ]
+}

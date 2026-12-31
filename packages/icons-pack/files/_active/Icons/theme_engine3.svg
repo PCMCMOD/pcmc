@@ -1,0 +1,18 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2122_576)">
+<path d="M12 21H4C2.89543 21 2 20.1046 2 19V5C2 3.89543 2.89543 3 4 3H20C21.1046 3 22 3.89543 22 5V12" stroke="black" stroke-width="2" stroke-linecap="round"/>
+<path d="M2 7H22" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 5.01013L5.01 4.99902" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 5.01013L8.01 4.99902" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 5.01013L11.01 4.99902" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.2499 16.4475L17.0784 13.6191L20.4725 17.0133L17.644 19.8417C17.3316 20.1541 16.8251 20.1541 16.5127 19.8417L14.2499 17.5789C13.9375 17.2665 13.9375 16.76 14.2499 16.4475Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.9219 12.4629L17.0797 13.6198" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M22.0014 20.6553C22.0014 20.6553 22.9015 21.552 22.9016 22.1191C22.9017 22.6151 22.4983 23.0178 22.0016 23.0178C21.5049 23.0178 21.1052 22.6151 21.1016 22.1191C21.1045 21.5517 22.0014 20.6553 22.0014 20.6553Z" stroke="black" stroke-width="2" stroke-miterlimit="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.5821 16.6473L16.997 15.2324L18.6948 16.9303L17.2799 18.3452C17.1237 18.5015 16.8703 18.5015 16.714 18.3452L15.5821 17.2133C15.4258 17.057 15.4258 16.8036 15.5821 16.6473Z" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_2122_576">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

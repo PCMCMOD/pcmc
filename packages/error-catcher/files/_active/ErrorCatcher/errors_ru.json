@@ -1,0 +1,2162 @@
+[
+  {
+    "original_trigger": "(1) failed to offset the face or the face is only partially offset. Likely causes are self intersection or regions of tight curvature on offset surfaces. provide the geometry for the supplied edges.",
+    "title_ru": "Ошибка Offset Face",
+    "desc_ru": "Не удалось сместить грань. Вероятная причина: самопересечение или слишком крутая кривизна.",
+    "fix_ru": "Совет: Уменьши значение офсета. Если поверхность сложная, ядро просто не может построить математически корректную копию на таком расстоянии."
+  },
+  {
+    "original_trigger": "'faces' not all from same body",
+    "title_ru": "Грани из разных тел",
+    "desc_ru": "Выделенные грани не принадлежат одному телу.",
+    "fix_ru": "Совет: Для этой операции нужно выбрать грани в рамках одного объекта. Если объекты разные — сначала объедини их (Boolean Union)."
+  },
+  {
+    "original_trigger": "'radius' <= zero",
+    "title_ru": "Некорректный радиус",
+    "desc_ru": "Радиус <= нулю.",
+    "fix_ru": "Совет: Радиус должен быть больше нуля. Не жадничай."
+  },
+  {
+    "original_trigger": "'radius' or 'height' <= zero.",
+    "title_ru": "Некорректный размер",
+    "desc_ru": "Радиус или высота <= нулю.",
+    "fix_ru": "Совет: Объекты не могут быть нулевыми или отрицательными. Введи нормальные числа."
+  },
+  {
+    "original_trigger": "'target' is a solid body and all the edges are not in the same body",
+    "title_ru": "Ребра из разных тел",
+    "desc_ru": "Цель является твердым телом, но не все ребра принадлежат этому телу.",
+    "fix_ru": "Совет: Вы выбрали ребра, принадлежащие разным объектам, для операции, которая требует ребра одного тела. Убедитесь, что все выбранные ребра принадлежат одному объекту."
+  },
+  {
+    "original_trigger": "A bad B-Spline.",
+    "title_ru": "Плохой сплайн",
+    "desc_ru": "Некорректный B-Spline.",
+    "fix_ru": "Совет: Кривая сломана математически. Сделай Rebuild."
+  },
+  {
+    "original_trigger": "A curve has failed the vertex checking (if enabled).",
+    "title_ru": "Битая кривая",
+    "desc_ru": "Кривая не прошла проверку вершин.",
+    "fix_ru": "Совет: В кривой есть вырожденные сегменты или дублирующиеся точки. Сделай Rebuild."
+  },
+  {
+    "original_trigger": "A guide curve is not touching a profile",
+    "title_ru": "Ошибка Loft/Sweep",
+    "desc_ru": "Направляющая кривая не касается профиля.",
+    "fix_ru": "Совет: Рельса должна физически касаться профиля. Проверь привязки (Snap) и дотяни кривую."
+  },
+  {
+    "original_trigger": "A member of 'curves' fails the geometry checks (if enabled).",
+    "title_ru": "Кривая битая",
+    "desc_ru": "Кривая не прошла проверку геометрии.",
+    "fix_ru": "Совет: Одна из кривых имеет самопересечения или вырожденные сегменты. Исправь исходник."
+  },
+  {
+    "original_trigger": "A member of 'positions' occurs more than once within an edge, or more than twice at a\n vertex, or twice at a vertex with\n insufficient data in 'mitre_fins'.",
+    "title_ru": "Ошибка позиционирования на ребре",
+    "desc_ru": "Одна из позиций встречается на ребре несколько раз, или более двух раз в вершине.",
+    "fix_ru": "Совет: Ошибка при задании переменной фаски. Вы пытаетесь задать несколько значений в одной и той же точке. Проверьте расстановку точек."
+  },
+  {
+    "original_trigger": "A patch to fill the hole was created but could not successfully be attached to the\n target body",
+    "title_ru": "Заплатка не прилипла",
+    "desc_ru": "Заплатка создана, но не удалось пришить её к телу.",
+    "fix_ru": "Совет: Края дыры слишком сложные или имеют разрывы. Попробуй упростить границы."
+  },
+  {
+    "original_trigger": "A position is outside size box; or two or more consecutive positions are coincident\n and parameters have not been supplied for\n them; or curve is periodic and start and\n end are coincident without parameters\n supplied",
+    "title_ru": "Ошибка геометрии кривой",
+    "desc_ru": "Точка вне допустимых границ или дублирующиеся точки.",
+    "fix_ru": "Совет: Кривая сломана. Либо точки наехали друг на друга, либо она улетела в бесконечность. Сделай Rebuild или удали лишние вершины."
+  },
+  {
+    "original_trigger": "A surface was created, but failed to replace the faces with the new\n geometry, or failed to return a\n trimmed sheet.",
+    "title_ru": "Заплатка не встала",
+    "desc_ru": "Поверхность создана, но не смогла заменить старые грани.",
+    "fix_ru": "Совет: Геометрия построилась, но вшить её обратно не вышло. Проверь стыки и допуски."
+  },
+  {
+    "original_trigger": "Advanced Edition has a problem with the parameterization. you may need to improve your initial parameterization.",
+    "title_ru": "Проблема параметризации",
+    "desc_ru": "Проблема с параметризацией поверхности.",
+    "fix_ru": "Совет: Сетка поверхности кривая (UV). Попробуй Rebuild или перестрой поверхность заново."
+  },
+  {
+    "original_trigger": "All patterned faces are invalid. They may mutually intersect.",
+    "title_ru": "Ошибка массива",
+    "desc_ru": "Все созданные копии невалидны. Возможно, они пересекаются друг с другом.",
+    "fix_ru": "Совет: Элементы массива наезжают друг на друга. Увеличь расстояние между ними."
+  },
+  {
+    "original_trigger": "An edge is not completely on plane of 'normal'",
+    "title_ru": "Ребро не в плоскости",
+    "desc_ru": "Ребро не лежит полностью в плоскости нормали.",
+    "fix_ru": "Совет: Твое ребро изогнуто в 3D, а инструмент требует плоского (2D) контура."
+  },
+  {
+    "original_trigger": "An invalid curve constraint.",
+    "title_ru": "Неверное ограничение кривой",
+    "desc_ru": "Недопустимое ограничение.",
+    "fix_ru": "Совет: Ты пытаешься привязать кривую туда, куда она физически не может привязаться."
+  },
+  {
+    "original_trigger": "An invalid setting for Advanced Edition",
+    "title_ru": "Ошибка перестроения",
+    "desc_ru": "Недопустимая настройка для Advanced Edition",
+    "fix_ru": "Совет: Давай по аккуратнее"
+  },
+  {
+    "original_trigger": "At least one guide is not touching one of the profiles",
+    "title_ru": "Ошибка Loft Guide",
+    "desc_ru": "По крайней мере одна направляющая (Guide) не касается профилей.",
+    "fix_ru": "Совет: Направляющие рельсы должны физически касаться всех профилей лофта. Проверь привязки, дырок быть не должно."
+  },
+  {
+    "original_trigger": "At least one of 'curves' does not imprint on the face.",
+    "title_ru": "Ошибка Imprint",
+    "desc_ru": "По крайней мере одна из кривых не ложится на грань.",
+    "fix_ru": "Совет: Кривая висит в воздухе или выходит за пределы грани. Проверь проекцию."
+  },
+  {
+    "original_trigger": "Bad angle",
+    "title_ru": "Плохой угол",
+    "desc_ru": "Недопустимый угол.",
+    "fix_ru": "Совет: Угол слишком острый или тупой для этой операции."
+  },
+  {
+    "original_trigger": "Bending must be positive",
+    "title_ru": "Ошибка изгиба",
+    "desc_ru": "Значение изгиба должно быть положительным.",
+    "fix_ru": "Совет: Ты пытаешься выгнуть реальность наизнанку. Используй положительные значения."
+  },
+  {
+    "original_trigger": "Blend cannot be processed.",
+    "title_ru": "Ошибка скругления",
+    "desc_ru": "Скругление (Blend) не может быть обработано.",
+    "fix_ru": "Совет: Геометрия не позволяет создать фаску с заданными параметрами. Попробуйте уменьшить радиус или изменить тип стыковки."
+  },
+  {
+    "original_trigger": "Blend completely overlaps edge loop",
+    "title_ru": "Фаска слишком большая",
+    "desc_ru": "Скругление полностью перекрывает контур ребра.",
+    "fix_ru": "Совет: Фаска съела всё ребро целиком и наехала сама на себя. Уменьшай радиус."
+  },
+  {
+    "original_trigger": "Blend operation failed",
+    "title_ru": "Сбой скругления/фаски",
+    "desc_ru": "Операция Blend завершилась неудачей.",
+    "fix_ru": "Совет: Геометрия не позволяет сделать скругление. Возможно, нет места для заданного радиуса. Уменьшай значения."
+  },
+  {
+    "original_trigger": "Blending cant be done",
+    "title_ru": "Скругление не удалось",
+    "desc_ru": "Невозможно выполнить скругление (Blending cant be done).",
+    "fix_ru": "Совет: Либо радиус слишком велик, либо геометрия в этом месте слишком сложная. Попробуй делать частями или уменьши значение."
+  },
+  {
+    "original_trigger": "Body    A supplied supporting body does not meet the boundary smoothly where required.",
+    "title_ru": "Разрыв плавности",
+    "desc_ru": "Опорное тело не стыкуется плавно с границей там, где это требуется.",
+    "fix_ru": "Совет: Нарушена касательность (G1) или кривизна (G2) на стыке. Выровняй поверхности."
+  },
+  {
+    "original_trigger": "Body    can't match any edges with a body",
+    "title_ru": "Не найдено ребро на теле",
+    "desc_ru": "Не удается сопоставить ни одного выбранного ребра с указанным телом.",
+    "fix_ru": "Совет: Проверь выделение. Ребра, которые ты выбрал, не принадлежат целевому объекту."
+  },
+  {
+    "original_trigger": "Body is disjoint, and 'allow_disjoint' set to PK_LOGICAL_false",
+    "title_ru": "Тело развалилось",
+    "desc_ru": "Тело стало несвязным, а настройки это запрещают.",
+    "fix_ru": "Совет: Операция разбила объект на куски. Разреши создание нескольких тел или измени форму."
+  },
+  {
+    "original_trigger": "Body is not solid body or any face specified via a field of the options which does not\n belong to the body",
+    "title_ru": "Ошибка твердого тела",
+    "desc_ru": "Тело не является твердым (Solid), либо указанная грань ему не принадлежит.",
+    "fix_ru": "Совет: Проверь, что ты работаешь именно с закрытым объемом (Solid), а не с поверхностью (Sheet). И убедись, что выделил нужные грани."
+  },
+  {
+    "original_trigger": "Both 'left_sense' and 'right_sense' are incorrect.",
+    "title_ru": "Ошибка направления (Sense)",
+    "desc_ru": "Неверно заданы оба направления нормали (левое и правое).",
+    "fix_ru": "Совет: Ядро запуталось в направлениях нормалей поверхностей. Попробуй изменить ориентацию (Reverse) или упростить стык."
+  },
+  {
+    "original_trigger": "Boundary edges are not laminar",
+    "title_ru": "Ребра не ламинарные",
+    "desc_ru": "Границы не являются ламинарными (открытыми краями).",
+    "fix_ru": "Совет: Для этой операции нужны именно открытые края поверхности, а ты выделил ребро где-то внутри или на стыке."
+  },
+  {
+    "original_trigger": "Can't determine spun geometry",
+    "title_ru": "Ошибка вращения",
+    "desc_ru": "Невозможно определить геометрию вращения.",
+    "fix_ru": "Совет: Непонятно, что и вокруг чего крутить. Проверь ось и профиль."
+  },
+  {
+    "original_trigger": "Can't determine swept geometry",
+    "title_ru": "Ошибка Sweep",
+    "desc_ru": "Не получается определить геометрию для протягивания (Sweep).",
+    "fix_ru": "Совет: Вероятно, профиль пересекает путь или сам путь слишком сложный/самопересекающийся. Попробуй упростить."
+  },
+  {
+    "original_trigger": "Can't fix blends in body",
+    "title_ru": "Еще одна ошибка фаски",
+    "desc_ru": "Невозможно исправить смешения в теле",
+    "fix_ru": "Вероятно ядро не может понять как скруглять/скашивать рёбра."
+  },
+  {
+    "original_trigger": "Can't heal wound",
+    "title_ru": "Растворить поверхность не удалось",
+    "desc_ru": "Не могу залечить рану",
+    "fix_ru": "Совет: Значит ядро не понимает как ему перестроить модель. Попробуйте чуть подвигать поверхность или срезать чуть-чуть в подходящей проекции."
+  },
+  {
+    "original_trigger": "Can't make solid from given 'faces'",
+    "title_ru": "Создание твердых тел из лиц не удалось",
+    "desc_ru": "Невозможно создать твердотел из заданных поверхностей",
+    "fix_ru": "И такое бывает."
+  },
+  {
+    "original_trigger": "Cannot add instance 4354 to group 4 because it would create a cycle",
+    "title_ru": "Цикл в группах",
+    "desc_ru": "Нельзя добавить экземпляр в группу, это создаст цикл.",
+    "fix_ru": "Совет: Ты пытаешься положить матрешку саму в себя. Бесконечные циклы запрещены."
+  },
+  {
+    "original_trigger": "Cannot extend interior vertex",
+    "title_ru": "Ошибка Extend Curve",
+    "desc_ru": "Нельзя продлить внутреннюю вершину.",
+    "fix_ru": "Совет: Тянуть можно только за концы (endpoints). Если нужно тянуть отсюда — разрежь кривую в этой точке."
+  },
+  {
+    "original_trigger": "Cannot form a valid outer boundary loop",
+    "title_ru": "Так нельзя",
+    "desc_ru": "Невозможно сформировать правильный контур внешней границы",
+    "fix_ru": "Ты вероятно хочешь 'залофтить' два замкнутых контура? XNURBS так не умеет. Лучше используй обычный Loft или 'попили' 'попалам' контура.\nИногда ошибка говорит о том что ты пытаешься снять тангенс с угла двух поверхностей. Удали поверхность от которой функция"
+  },
+  {
+    "original_trigger": "Cannot loft fewer than 2 profiles",
+    "title_ru": "Ошибка Loft",
+    "desc_ru": "Нельзя построить лофт менее чем по двум профилям.",
+    "fix_ru": "Совет: Лофт — это натягивание поверхности МЕЖДУ кривыми. Одной кривой мало."
+  },
+  {
+    "original_trigger": "Cannot optimize for quad-sided surface",
+    "title_ru": "Ошибка Quad-Side",
+    "desc_ru": "Невозможно оптимизировать для четырехугольной поверхности",
+    "fix_ru": "Совет: Xnurbs не считает что ты выделил четыре тангенциальных ребра. Посчитай, все ли сходится."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'FindFirstEdge')",
+    "title_ru": "Ошибка скрипта (FindFirstEdge)",
+    "desc_ru": "Не удалось найти первое ребро (ошибка Pipe или похожего инструмента).",
+    "fix_ru": "Совет: Вероятно, ты пытаешься применить инструмент к чему-то, что не является нормальной кривой. Проверь выделение."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'GetAnyPointOn')",
+    "title_ru": "Сбой скрипта (GetAnyPointOn)",
+    "desc_ru": "Ошибка при попытке получить точку на геометрии (Refillet Face).",
+    "fix_ru": "Совет: Выбранная грань или ребро имеют некорректную топологию. Попробуйте снять выделение и выбрать объект заново."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'GetFaces')",
+    "title_ru": "Ошибка скрипта (GetFaces)",
+    "desc_ru": "Скрипт не смог получить грани.",
+    "fix_ru": "Совет: Вероятно, объект, который ты пытаешься расширить или использовать, потерял свои грани или не является поверхностью."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'Unembed')",
+    "title_ru": "Ошибка Unwrap",
+    "desc_ru": "Сбой скрипта (Unembed).",
+    "fix_ru": "Совет: Скорее всего, поверхность нельзя развернуть или она повреждена."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'active')",
+    "title_ru": "Ошибка Move Control Point",
+    "desc_ru": "Скрипт потерял активную точку.",
+    "fix_ru": "Совет: Глюк UI. Сними выделение и выбери точку снова."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'children')",
+    "title_ru": "Ошибка открытия файла",
+    "desc_ru": "Программа не смогла прочитать структуру файла (reading 'children').",
+    "fix_ru": "Совет: Возможно, файл поврежден или сохранен в несовместимой версии. И такое бывает."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'info')",
+    "title_ru": "Ошибка Thicken Sheet",
+    "desc_ru": "Невозможно прочитать свойства неопределенного (чтение 'info')",
+    "fix_ru": "И такое бывает."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'model')",
+    "title_ru": "Глюк скрипта",
+    "desc_ru": "Ошибка доступа к данным (reading 'model').",
+    "fix_ru": "Совет: Что-то пошло не так внутри плагина. Перезагрузись или попробуй выделить объект заново."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'parentItem')",
+    "title_ru": "Ошибка Complete Edge",
+    "desc_ru": "Внутренняя ошибка скрипта (нет родительского элемента).",
+    "fix_ru": "Совет: Обычно возникает, когда пытаешься завершить ребро, которое уже 'потерялось' или удалено. Отмени действие и попробуй снова."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'position')",
+    "title_ru": "Ошибка экспорта в OBJ",
+    "desc_ru": "Невозможно прочитать свойство 'position' у неопределенного объекта.",
+    "fix_ru": "Совет: Ошибка при экспорте. Возможно, в сцене есть 'битая' или пустая геометрия. Попробуйте найти и удалить проблемный объект перед экспортом."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'positions')",
+    "title_ru": "Ошибка позиций",
+    "desc_ru": "Скрипт не смог прочитать позиции точек.",
+    "fix_ru": "Совет: Очередной глюк интерфейса. Сними выделение и выбери заново."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'versionId')",
+    "title_ru": "Ошибка Match Face",
+    "desc_ru": "Невозможно прочитать свойства неопределенного (чтение 'versionId')",
+    "fix_ru": "И такое бывает."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'views')",
+    "title_ru": "Fillet Shell",
+    "desc_ru": "Невозможно прочитать свойства неопределенного (чтение 'views')",
+    "fix_ru": "Совет: Не делай фаску выделив только поверхность, для фаски нужно ребро."
+  },
+  {
+    "original_trigger": "Cannot set properties of undefined (setting 'state')",
+    "title_ru": "Ошибка скрипта LoftEdge",
+    "desc_ru": "Невозможно установить свойства неопределенного объекта (setting 'state').",
+    "fix_ru": "Совет: Глюк интерфейса или скрипта. Сними выделение и попробуй заново. И такое бывает."
+  },
+  {
+    "original_trigger": "Could not create blend",
+    "title_ru": "Не удалось скруглить",
+    "desc_ru": "Не удалось создать фаску/скругление.",
+    "fix_ru": "Совет: Радиус слишком велик или геометрия слишком сложная. Попробуй уменьшить радиус."
+  },
+  {
+    "original_trigger": "Could not create blends",
+    "title_ru": "Не удалось скруглить",
+    "desc_ru": "Не удалось создать фаски.",
+    "fix_ru": "Совет: Геометрия в углу слишком сложная или радиус слишком велик. Попробуй уменьшить радиус или делать частями."
+  },
+  {
+    "original_trigger": "Deform operation failed",
+    "title_ru": "Ошибка деформации",
+    "desc_ru": "Операция деформации не удалась.",
+    "fix_ru": "Совет: Геометрия слишком сложная для этой деформации, или параметры заданы некорректно. Попробуйте упростить модель или изменить настройки инструмента."
+  },
+  {
+    "original_trigger": "Deleting face or faces would result in an invalid wire body",
+    "title_ru": "Нельзя удалить",
+    "desc_ru": "Удаление граней приведет к недопустимому проволочному телу.",
+    "fix_ru": "Совет: Если удалить это, останутся висящие в воздухе ребра, которые не образуют замкнутого контура."
+  },
+  {
+    "original_trigger": "Did not converge",
+    "title_ru": "Не сошлось",
+    "desc_ru": "Математическое решение не найдено (Did not converge).",
+    "fix_ru": "Совет: Ядро пыталось посчитать форму, но запуталось. Обычно это конфликт условий (G1/G2) или слишком сложная топология."
+  },
+  {
+    "original_trigger": "Didn't expect to get here",
+    "title_ru": "Внутренняя ошибка Isoparam",
+    "desc_ru": "'Не ожидал попасть сюда' (ошибка логики ядра).",
+    "fix_ru": "Совет: Ядро в шоке. Попробуй перезапустить команду или чуть изменить параметры."
+  },
+  {
+    "original_trigger": "Direction incorrect for laminar edge",
+    "title_ru": "Неверное направление",
+    "desc_ru": "Некорректное направление для ламинарного (крайнего) ребра.",
+    "fix_ru": "Совет: Часто бывает при Loft/Patch. Попробуй инвертировать кривую (Reverse) или проверить нормали."
+  },
+  {
+    "original_trigger": "ENOENT: no such file or directory, open 'C:\\Projects\\Arka.obj'",
+    "title_ru": "Файл не найден",
+    "desc_ru": "Не удалось открыть OBJ файл, путь не существует.",
+    "fix_ru": "Совет: Либо файла там уже нет, либо проблемы с путями (проверь русские символы в пути)."
+  },
+  {
+    "original_trigger": "Edge    adjoining edge not blended",
+    "title_ru": "Ошибка сопряжения",
+    "desc_ru": "Примыкающее ребро не скруглено.",
+    "fix_ru": "Совет: При построении сложного угла нужно, чтобы все сходящиеся ребра имели совместимые скругления."
+  },
+  {
+    "original_trigger": "Edge    end boundary intersects unblended edge",
+    "title_ru": "Ошибка бленда граней",
+    "desc_ru": "Конечная граница края пересекает несмешанный край",
+    "fix_ru": "И такое бывает."
+  },
+  {
+    "original_trigger": "Edge    unblended edge overlapped by blend",
+    "title_ru": "Перекрытие фаски",
+    "desc_ru": "Фаска наезжает на соседнее острое ребро.",
+    "fix_ru": "Совет: Скругление слишком широкое и 'съедает' соседнюю геометрию. Уменьши радиус или измени порядок операций."
+  },
+  {
+    "original_trigger": "Edge geometry unsuited to asymmetric chamfer ranges",
+    "title_ru": "Ошибка асимметрии",
+    "desc_ru": "Ребро не подходит для асимметричной фаски.",
+    "fix_ru": "Совет: Попробуй сделать фаску симметричной или уменьши значения. Геометрия сопротивляется."
+  },
+  {
+    "original_trigger": "Edge geometry unsuited to asymmetric conic ranges",
+    "title_ru": "Сложная асимметрия",
+    "desc_ru": "Геометрия ребра не подходит для асимметричных конических диапазонов.",
+    "fix_ru": "Совет: Слишком сложно для математики ядра. Попробуй симметричный вариант или измени тип скругления на G1/G2."
+  },
+  {
+    "original_trigger": "Edge is not isoparametric",
+    "title_ru": "Ошибка Align Edge",
+    "desc_ru": "Ребро не является изопараметрическим.",
+    "fix_ru": "Совет: Инструмент требует, чтобы ребро шло вдоль U или V линий поверхности. Тут только перестраивать поверхность."
+  },
+  {
+    "original_trigger": "Edge is not laminar or wire or redundant",
+    "title_ru": "Ошибка удаления (Dissolve)",
+    "desc_ru": "Невозможно растворить это ребро. Геометрия слишком сложная или удаление создаст 'невозможную' фигуру.",
+    "fix_ru": "Совет: Попробуйте использовать обычный Delete (X) вместо Dissolve. Или удалите сначала смежные грани."
+  },
+  {
+    "original_trigger": "Edge is not planar",
+    "title_ru": "Ребро не плоское",
+    "desc_ru": "Ребро изогнуто в 3D.",
+    "fix_ru": "Совет: Инструмент требует плоское (2D) ребро."
+  },
+  {
+    "original_trigger": "Edges are not co-planar",
+    "title_ru": "Не в одной плоскости",
+    "desc_ru": "Ребра не лежат в одной плоскости (not co-planar).",
+    "fix_ru": "Совет: Для этой операции (например, Tangent Circle) ребра должны быть на одной плоскости."
+  },
+  {
+    "original_trigger": "Edges incorrectly ordered at vertex",
+    "title_ru": "Ошибка порядка ребер",
+    "desc_ru": "Неверный порядок ребер в вершине.",
+    "fix_ru": "Совет: Топология нарушена. Попробуй удалить вершину или перестроить этот угол."
+  },
+  {
+    "original_trigger": "Either the edge is too short or the tolerance is too small",
+    "title_ru": "Микро-ребро",
+    "desc_ru": "Ребро слишком короткое или допуск слишком мал.",
+    "fix_ru": "Совет: Ты пытаешься растворить или изменить микроскопический сегмент. Ядро не справляется с такой точностью."
+  },
+  {
+    "original_trigger": "Expected a Sheet",
+    "title_ru": "Ожидается поверхность (Sheet)",
+    "desc_ru": "Операция требует выбора листового тела, но выбрано что-то другое.",
+    "fix_ru": "Совет: Проверь выделение. Инструмент работает только с поверхностями (Sheet), а не с солидами (Solid) или кривыми."
+  },
+  {
+    "original_trigger": "Expected edge to be boundary edge",
+    "title_ru": "Ошибка Extend Sheet",
+    "desc_ru": "Ожидалось граничное ребро.",
+    "fix_ru": "Совет: Ты пытаешься тянуть ребро, которое находится внутри поверхности, а не с краю. Сначала разрежь или выбери край."
+  },
+  {
+    "original_trigger": "Expected shell or wire",
+    "title_ru": "Ошибка типа данных",
+    "desc_ru": "Ожидалась оболочка (Shell) или проволока (Wire).",
+    "fix_ru": "Совет: Ты пытаешься применить операцию к чему-то, что не является ни телом, ни кривой. Проверь, что именно выделено."
+  },
+  {
+    "original_trigger": "Extruded body would protrude outside the size box",
+    "title_ru": "Выход за пределы мира",
+    "desc_ru": "Выдавленное тело выйдет за пределы рабочего пространства (size box).",
+    "fix_ru": "Совет: Вы пытаетесь создать слишком большой объект, который выходит за пределы допустимой рабочей зоны (+-500м). Уменьшите размеры."
+  },
+  {
+    "original_trigger": "Extrusion would produce a self intersecting surface",
+    "title_ru": "Самопересечение при экструде",
+    "desc_ru": "Экструзия создаст самопересекающуюся поверхность.",
+    "fix_ru": "Совет: Кривая, которую ты тянешь, скорее всего имеет петли или острые углы, которые при выдавливании 'врезаются' сами в себя. Проверь кривую."
+  },
+  {
+    "original_trigger": "Face    A large rho value has resulted in the blend cross section curvature being too flat compared to the underlying surface(s)",
+    "title_ru": "Плоская фаска (Rho)",
+    "desc_ru": "Большое значение Rho сделало фаску слишком плоской.",
+    "fix_ru": "Совет: Фаска выродилась в плоскость и не может состыковаться. Уменьши параметр Rho(Tension)."
+  },
+  {
+    "original_trigger": "Face    range of blend on face too large",
+    "title_ru": "Ошибка фаски",
+    "desc_ru": "Диапазон смешивания на лице слишком велик",
+    "fix_ru": "Совет: Сделай поменьше."
+  },
+  {
+    "original_trigger": "Face    the blend has produced a self-intersecting surface",
+    "title_ru": "Самопересечение фаски",
+    "desc_ru": "Скругление создало самопересекающуюся поверхность.",
+    "fix_ru": "Совет: Радиус слишком большой, фаска \"наезжает\" сама на себя на изгибах. Уменьшай."
+  },
+  {
+    "original_trigger": "Face check has failed",
+    "title_ru": "Ошибка удаления",
+    "desc_ru": "Проверка оставшейся поверхности провалилась.",
+    "fix_ru": "Совет: Удаление этой грани ломает топологию тела. Попробуй удалить смежные грани или используй Patch."
+  },
+  {
+    "original_trigger": "Face check fails",
+    "title_ru": "Ошибка проверки поверхности",
+    "desc_ru": "Проверка поверхности не удалась",
+    "fix_ru": "Совет: Включи точки поверхности и попробуй только их отскейлить в ноль.\nИли если делаешь Match Face ошибка значит что поверхность не подходит, попробуй целевой фейс упростить/ребилдить.\nА если DraftFace делаешь, то значит поверхность нельзя повернуть относительно выбраной поверхности, пробуй другой путь.\n Иногда когда точки поверхности редактируешь вылетает ошибка, значит для ядра поверхность слишком сложная или много с чем пересекается."
+  },
+  {
+    "original_trigger": "Face is self intersecting",
+    "title_ru": "Самопересечение грани",
+    "desc_ru": "Грань пересекает саму себя.",
+    "fix_ru": "Совет: Это 'бабочка' или складка на поверхности. Такое надо удалять и перестраивать (Patch/Loft)."
+  },
+  {
+    "original_trigger": "Face redundant with respect to tolerances",
+    "title_ru": "Лишняя грань",
+    "desc_ru": "Грань избыточна с учетом допусков.",
+    "fix_ru": "Совет: Грань настолько мелкая или плоская, что ядро считает её мусором. Удали или объедини с соседней."
+  },
+  {
+    "original_trigger": "Face/face check fails",
+    "title_ru": "Ошибка проверки граней",
+    "desc_ru": "Проверка пересечения грань-грань провалилась.",
+    "fix_ru": "Совет: Где-то геометрия 'сломалась' или вывернулась. Попробуй удалить проблемную грань и закрыть дыру заново."
+  },
+  {
+    "original_trigger": "Faces   succeeded, but a face-face inconsistency has been produced",
+    "title_ru": "Глюк топологии",
+    "desc_ru": "Грани созданы, но возникла несогласованность между ними.",
+    "fix_ru": "Совет: Операция прошла, но результат 'кривой'. Проверь нормали и стыки, возможно, где-то есть щель или наложение."
+  },
+  {
+    "original_trigger": "Failed to created lofted surface",
+    "title_ru": "Ошибка Loft от поверхностей",
+    "desc_ru": "Не удалось создать лофт",
+    "fix_ru": "Совет: Видидимо очень сложные поверхности, пробуй по одной лофтить поверхности."
+  },
+  {
+    "original_trigger": "Failed to create swept surface",
+    "title_ru": "Ошибка Sweep",
+    "desc_ru": "Не удалось создать поверхность протягивания.",
+    "fix_ru": "Совет: Профиль слишком сложный или радиус поворота слишком мал, из-за чего поверхность пересекает сама себя. Упрости путь."
+  },
+  {
+    "original_trigger": "Failed to cut body into sections",
+    "title_ru": "Ошибка CUT",
+    "desc_ru": "Не удалось разрезать тело на части",
+    "fix_ru": "Совет: Попробуй иначе порезать обьект, замкнутым контуром или цельным булевым объектом. Иногда сам обьект очень сложный и подходи может быть комплексным."
+  },
+  {
+    "original_trigger": "Failed to complete imprint because the completion is\n not unique.",
+    "title_ru": "Ошибка Imprint",
+    "desc_ru": "Не удалось завершить отпечаток, результат неоднозначен.",
+    "fix_ru": "Совет: Проекция попадает в 'непонятное' место (например, точно на шов или край). Сдвинь немного."
+  },
+  {
+    "original_trigger": "Failed to converge to a single face solution; this status may be returned when using either the PK_fill_hole_opt_perf_c or PK_fill_hole_opt_quality_c",
+    "title_ru": "Ошибка заполнения отверстия",
+    "desc_ru": "Не удалось найти решение в виде одной грани.",
+    "fix_ru": "Совет: Ядро не смогло закрыть отверстие одной цельной поверхностью. Попробуйте использовать другой метод (например, Loft) или разбить отверстие на более простые части."
+  },
+  {
+    "original_trigger": "Failed to extend BCurve",
+    "title_ru": "Ошибка Extend",
+    "desc_ru": "Не удалось продлить B-кривую.",
+    "fix_ru": "Совет: Математика этой кривой не позволяет её корректно продлить. Попробуй дорисовать вручную."
+  },
+  {
+    "original_trigger": "Failed to extend the body",
+    "title_ru": "Ошибка Extend",
+    "desc_ru": "Не удалось продлить тело.",
+    "fix_ru": "Совет: Сложная кривизна на краю не дает построить продолжение. Попробуй вручную (Loft/Extrude)."
+  },
+  {
+    "original_trigger": "Failed to find low point on the curve",
+    "title_ru": "Ошибка минимума",
+    "desc_ru": "Не удалось найти нижнюю точку на кривой.",
+    "fix_ru": "Совет: Математический сбой. Попробуй чуть повернуть или изменить кривую."
+  },
+  {
+    "original_trigger": "Failed to fit a surface to the faces.",
+    "title_ru": "Ошибка Join Faces",
+    "desc_ru": "Не удалось подогнать поверхность к граням.",
+    "fix_ru": "Совет: Геометрия слишком 'кривая' или разрывы слишком большие. Попробуй Loft или Patch."
+  },
+  {
+    "original_trigger": "Failed to handle non-G1 path",
+    "title_ru": "Путь не является G1",
+    "desc_ru": "Не удалось обработать путь без непрерывности G1 (касательности).",
+    "fix_ru": "Совет: Путь для операции (например, Sweep) должен быть гладким, без острых углов. Используйте Fillet или Rebuild, чтобы сгладить углы пути."
+  },
+  {
+    "original_trigger": "Failed to locate geometry for edge",
+    "title_ru": "Ошибка ребра",
+    "desc_ru": "Не удалось найти геометрию для ребра",
+    "fix_ru": "И такое бывает."
+  },
+  {
+    "original_trigger": "Failed to locate geometry for face",
+    "title_ru": "Потеря геометрии",
+    "desc_ru": "Не удалось найти геометрию для грани.",
+    "fix_ru": "Совет: Грань существует в топологии, но физически потеряна. Попробуй Rebuild или удали и закрой дыру заново."
+  },
+  {
+    "original_trigger": "Failed to locate geometry for vertex",
+    "title_ru": "Ошибка геометрии",
+    "desc_ru": "Не удалось найти геометрию для вершины",
+    "fix_ru": "Совет: Поищи получше."
+  },
+  {
+    "original_trigger": "Failed to patch hole",
+    "title_ru": "Ошибка Patch",
+    "desc_ru": "Не удалось залатать дыру.",
+    "fix_ru": "Совет: Контур дыры слишком кривой или незамкнут. Проверь края."
+  },
+  {
+    "original_trigger": "Failed to project curve.",
+    "title_ru": "Проекция не удалась",
+    "desc_ru": "Не удалось спроецировать кривую.",
+    "fix_ru": "Совет: Кривая летит мимо цели или поверхность слишком сложная. Проверь ракурс и направление проекции."
+  },
+  {
+    "original_trigger": "Fault detected in a guide wire. This typically means the faulty guide wire is not touching each profile, or that the guide wire has a corner (g1 discontinuity).",
+    "title_ru": "Ошибка направляющей",
+    "desc_ru": "Проблема с направляющей (Guide). Либо она не касается профилей, либо имеет острый угол (разрыв G1).",
+    "fix_ru": "Совет: Направляющая должна быть гладкой и касаться всех профилей. Проверь стыки."
+  },
+  {
+    "original_trigger": "Fault detected in generated body",
+    "title_ru": "Тело с ошибкой",
+    "desc_ru": "В сгенерированном теле обнаружен дефект.",
+    "fix_ru": "Совет: Операция выполнилась, но результат содержит ошибки топологии. Попробуй изменить параметры."
+  },
+  {
+    "original_trigger": "Fewer than 2 positions for blend parameters have been supplied.",
+    "title_ru": "Ошибка параметров фаски",
+    "desc_ru": "Указано менее 2 позиций для параметров смешивания.",
+    "fix_ru": "Совет: Для переменной фаски нужно как минимум две точки (начало и конец). Добавь еще одну."
+  },
+  {
+    "original_trigger": "Filed to offset the face or the face. Likely causes are self intersection or regions of tight curvature on offset surfaces. provide the geometry for the supplied edges.",
+    "title_ru": "Ошибка смещения грани",
+    "desc_ru": "Не удалось сместить грань. Вероятные причины: самопересечение или участки с высокой кривизной.",
+    "fix_ru": "Совет: Уменьшите расстояние смещения. Если на поверхности есть очень крутые изгибы, ядро не может построить корректный офсет."
+  },
+  {
+    "original_trigger": "Gap in supplied boundary edges",
+    "title_ru": "Дырка в контуре",
+    "desc_ru": "Разрыв в граничных ребрах.",
+    "fix_ru": "Совет: Контур не замкнут. Найди разрыв и соедини (Join) или дотяни кривые."
+  },
+  {
+    "original_trigger": "General patterning failure.",
+    "title_ru": "Сбой массива",
+    "desc_ru": "Общая ошибка создания паттерна.",
+    "fix_ru": "Совет: Массив не построился. Возможно, геометрия слишком сложная или копии пересекаются недопустимым образом."
+  },
+  {
+    "original_trigger": "Geometry could not be extended",
+    "title_ru": "Ошибка Cut/Extend",
+    "desc_ru": "Геометрию не удалось продлить до цели.",
+    "fix_ru": "Совет: Твой 'нож' не достает до объекта или форма слишком хитрая. Продли режущий объект вручную перед операцией."
+  },
+  {
+    "original_trigger": "Geometry is invalid",
+    "title_ru": "Битая геометрия",
+    "desc_ru": "Геометрия помечена как невалидная.",
+    "fix_ru": "Совет: Объект сломан на уровне ядра. Rebuild может помочь, но не всегда. Иногда проще переделать."
+  },
+  {
+    "original_trigger": "Given combination of reference entities currently not supported",
+    "title_ru": "Неподдерживаемая комбинация",
+    "desc_ru": "Данная комбинация ссылочных объектов пока не поддерживается.",
+    "fix_ru": "Совет: Ты пытаешься скрестить ужа с ежом. Попробуй использовать другие привязки или объекты."
+  },
+  {
+    "original_trigger": "Group # has no child set",
+    "title_ru": "Dissolve: пустая группа",
+    "desc_ru": "Группа не имеет дочерних элементов.",
+    "fix_ru": "Совет: Вероятно, вы пытаетесь растворить группу (папку), которая уже пуста или содержит некорректные данные. Проверьте содержимое группы в дереве объектов."
+  },
+  {
+    "original_trigger": "Guide wire vertices do not intersect with profile vertices correctly",
+    "title_ru": "Нестыковка вершин",
+    "desc_ru": "Вершины направляющей не пересекаются с вершинами профиля корректно.",
+    "fix_ru": "Совет: Точки стыковки не совпадают. Убедись, что направляющая выходит ровно из угла профиля, если это требуется."
+  },
+  {
+    "original_trigger": "Illegal combination of blend properties and/or parameters.",
+    "title_ru": "Ошибка параметров Blend",
+    "desc_ru": "Недопустимая комбинация свойств.",
+    "fix_ru": "Совет: Ты накрутил что-то несовместимое в настройках фаски. Сбрось или упрости."
+  },
+  {
+    "original_trigger": "Implied negative distance from the axis.",
+    "title_ru": "Отрицательное расстояние от оси",
+    "desc_ru": "Подразумевается отрицательное расстояние от оси.",
+    "fix_ru": "Совет: При операции вращения (Revolve) профиль пересекает ось вращения, что недопустимо. Отодвиньте профиль от оси."
+  },
+  {
+    "original_trigger": "Incompatible options specified as follows: - a face appears in 'offset_faces' and in\n 'pierce_faces'\n - a face appears in 'local_faces' and in\n `pierce faces'\n - a face appears in 'offset_faces' and in\n 'local_faces' when using exclude option\n - PK_hollow_local_none_c and\n 'n_local_faces' > 0\n - PK_hollow_local_add_c and\n 'n_local_faces' = 0\n - PK_hollow_local_exclude_c and\n 'n_local_faces' = 0",
+    "title_ru": "Конфликт Hollow",
+    "desc_ru": "Несовместимые опции: грань указана одновременно в разных списках (offset/pierce/local).",
+    "fix_ru": "Совет: Ты пытаешься одну и ту же грань и удалить, и оставить. Проверь выбор граней."
+  },
+  {
+    "original_trigger": "Inconsistent arguments, or internal error",
+    "title_ru": "Несогласованные аргументы",
+    "desc_ru": "Внутренняя ошибка ядра или кривые параметры.",
+    "fix_ru": "Совет: Ядро в шоке от твоих настроек. Попробуй изменить параметры инструмента или выделить объекты заново."
+  },
+  {
+    "original_trigger": "Inconsistent directions of loops of curves",
+    "title_ru": "Ошибка направления кривых",
+    "desc_ru": "Направления контуров кривых не совпадают.",
+    "fix_ru": "Совет: Ты пытаешься соединить или лофтить кривые, которые смотрят в разные стороны. Выдели кривую и сделай ей Reverse."
+  },
+  {
+    "original_trigger": "Internal algorithm failure",
+    "title_ru": "Сбой алгоритма",
+    "desc_ru": "Внутренняя ошибка алгоритма ядра.",
+    "fix_ru": "Совет: Ядро споткнулось. Попробуй чуть изменить параметры, подвинуть модель или перезапустить команду."
+  },
+  {
+    "original_trigger": "Internal evaluator failure",
+    "title_ru": "Сбой вычислителя",
+    "desc_ru": "Внутренний сбой вычислителя математики ядра.",
+    "fix_ru": "Совет: Геометрия сломала мозги программе. Попробуй перестроить проблемный участок или сделать Rebuild."
+  },
+  {
+    "original_trigger": "Invalid argument 'SourceFace'",
+    "title_ru": "Неверный аргумент 'SourceFace'",
+    "desc_ru": "Передан неверный аргумент 'SourceFace' (Исходная грань).",
+    "fix_ru": "Совет: Внутренняя ошибка. Инструмент не смог определить исходную грань для операции. Попробуйте выделить объекты заново."
+  },
+  {
+    "original_trigger": "Invalid face profile: produces multiple sheets",
+    "title_ru": "Неверный профиль (LoftSurface)",
+    "desc_ru": "Операция создает несколько раздельных поверхностей вместо одной.",
+    "fix_ru": "Совет: Профиль для операции самопересекается или имеет разрывы. Сделай контур профиля единым и замкнутым."
+  },
+  {
+    "original_trigger": "Invalid loft profile",
+    "title_ru": "Ошибка профиля Loft",
+    "desc_ru": "Недопустимый профиль для лофта.",
+    "fix_ru": "Совет: Профиль должен быть корректным (без самопересечений). Если это Solid-лофт, профили должны быть замкнуты."
+  },
+  {
+    "original_trigger": "Invalid number of faces: #",
+    "title_ru": "Недопустимое число граней",
+    "desc_ru": "Операция не поддерживает такое количество граней.",
+    "fix_ru": "Совет: Выдели точное количество граней, требуемое инструментом. Если граней много, обработай их по частям."
+  },
+  {
+    "original_trigger": "Invalid offset value",
+    "title_ru": "Ошибка Offset",
+    "desc_ru": "Недопустимое значение офсета.",
+    "fix_ru": "Совет: Скорее всего офсет такой величины выворачивает кривую или поверхность саму в себя. Уменьшай значение."
+  },
+  {
+    "original_trigger": "Invalid or unsuitable sweep path",
+    "title_ru": "Плохой путь",
+    "desc_ru": "Недопустимый или неподходящий путь для Sweep.",
+    "fix_ru": "Совет: Путь слишком ломаный или имеет самопересечения."
+  },
+  {
+    "original_trigger": "Invalid precondition",
+    "title_ru": "Ошибка условий",
+    "desc_ru": "Недопустимое предварительное условие.",
+    "fix_ru": "Совет: Что-то не так с исходными данными. Проверь, что именно выделено и подходит ли оно для операции."
+  },
+  {
+    "original_trigger": "Invalid selection",
+    "title_ru": "Ошибка выделения",
+    "desc_ru": "Неверный выбор.",
+    "fix_ru": "Совет: Для этой команды нужно выбрать что-то другое. Читай подсказки внизу экрана."
+  },
+  {
+    "original_trigger": "Invalid slot: expected # wires, got #",
+    "title_ru": "Неверное количество контуров",
+    "desc_ru": "Инструмент получил не то количество кривых (wires), которое ожидает.",
+    "fix_ru": "Совет: Проверь выделение. Инструмент обычно рассчитан строго на пару кривых; сними выделение с лишних."
+  },
+  {
+    "original_trigger": "Invalid state transition",
+    "title_ru": "Сбой операции Move Face",
+    "desc_ru": "Недопустимый переход состояния.",
+    "fix_ru": "Совет: Программа запуталась в твоих действиях. Отмени и попробуй еще раз."
+  },
+  {
+    "original_trigger": "Invalid state transition: [2, aborting-commit] -> [1, committed]",
+    "title_ru": "Ошибка состояния (Scale)",
+    "desc_ru": "Недопустимый переход состояния.",
+    "fix_ru": "Совет: Внутренняя ошибка при выполнении операции. Похоже на сбой в середине процесса. Попробуйте отменить действие и повторить его."
+  },
+  {
+    "original_trigger": "Invalid status: 24893",
+    "title_ru": "Неизвестный статус ядра (24893)",
+    "desc_ru": "Внутренняя ошибка. Ядро вернуло недопустимый статус (24893).",
+    "fix_ru": "Совет: Специфический сбой математики. Попробуй немного изменить параметры или перестроить геометрию."
+  },
+  {
+    "original_trigger": "Knot set is not monotonic increasing",
+    "title_ru": "Ошибка узлов (Knots)",
+    "desc_ru": "Набор узлов не возрастает монотонно.",
+    "fix_ru": "Совет: Математика кривой сломана. Сделай Rebuild."
+  },
+  {
+    "original_trigger": "Knife target is undefined",
+    "title_ru": "Ошибка ножа",
+    "desc_ru": "Непонятно, что резать (Knife target is undefined).",
+    "fix_ru": "Совет: Сначала выбери тело, которое хочешь разрезать, а потом уже применяй инструмент."
+  },
+  {
+    "original_trigger": "Line and edge are not co-planar",
+    "title_ru": "Не в одной плоскости",
+    "desc_ru": "Линия и ребро не лежат в одной плоскости.",
+    "fix_ru": "Совет: Для этой операции выбранные линия и ребро должны находиться в одной плоскости. Проверьте их положение в пространстве."
+  },
+  {
+    "original_trigger": "Lofted body has an invalid contact between two of its faces, edges, or vertices",
+    "title_ru": "Некорректный контакт в Loft",
+    "desc_ru": "Построенное тело (Loft) имеет недопустимое пересечение между гранями или вершинами.",
+    "fix_ru": "Совет: Профили лофта слишком отличаются или направляющие закручивают форму саму в себя. Упрости задачу."
+  },
+  {
+    "original_trigger": "Lofted body has self intersection in at least one of its geometries",
+    "title_ru": "Лофт пересекается",
+    "desc_ru": "Loft имеет самопересечение по крайней мере в одной из своих геометрий",
+    "fix_ru": "Совет: Аккуратнее!"
+  },
+  {
+    "original_trigger": "Loop is outside face",
+    "title_ru": "Мимо кассы",
+    "desc_ru": "Контур находится за пределами грани.",
+    "fix_ru": "Совет: Ты пытаешься спроецировать или вырезать что-то, что вообще не попадает на поверхность."
+  },
+  {
+    "original_trigger": "Low must be less than High",
+    "title_ru": "Неверный диапазон",
+    "desc_ru": "Нижнее значение ('Low') должно быть меньше верхнего ('High').",
+    "fix_ru": "Совет: Вы ввели некорректный диапазон значений. Убедитесь, что первое число меньше второго."
+  },
+  {
+    "original_trigger": "Mixture of sheet and solid tool bodies",
+    "title_ru": "Смесь листов и солидов",
+    "desc_ru": "В инструментах выбраны и листовые (Sheet), и твердые (Solid) тела одновременно.",
+    "fix_ru": "Совет: Для булевых операций не смешивай типы. Выбирай либо только поверхности, либо только твердые тела."
+  },
+  {
+    "original_trigger": "More than one loop of edge geometry",
+    "title_ru": "Больше одного контура",
+    "desc_ru": "Геометрия ребра состоит из нескольких контуров.",
+    "fix_ru": "Совет: Для этой операции требуется один замкнутый контур ребер. Вы выделили несколько несвязанных контуров."
+  },
+  {
+    "original_trigger": "Must select a face",
+    "title_ru": "Выбери грань",
+    "desc_ru": "Нужно выбрать поверхность.",
+    "fix_ru": "Совет: Для этой операции нужно указать, к какой грани мы применяем действие."
+  },
+  {
+    "original_trigger": "No coincident edges could be found.",
+    "title_ru": "Ошибка Join Sheets",
+    "desc_ru": "Не найдено совпадающих ребер.",
+    "fix_ru": "Совет: Поверхности, которые ты пытаешься сшить, не касаются друг друга. Используй Match Face или подвинь их ближе."
+  },
+  {
+    "original_trigger": "No node selected",
+    "title_ru": "Ошибка материала",
+    "desc_ru": "Узел не выбран.",
+    "fix_ru": "Совет: Сначала выбери объект, а потом уже накидывай на него материал."
+  },
+  {
+    "original_trigger": "No suitable fill method exists",
+    "title_ru": "Нечем заполнить",
+    "desc_ru": "Не найден подходящий метод заполнения.",
+    "fix_ru": "Совет: Дырка слишком хитрая. Попробуй разбить её на несколько простых частей или используй Loft вместо Patch."
+  },
+  {
+    "original_trigger": "No valid transformations found.",
+    "title_ru": "Нет трансформаций",
+    "desc_ru": "Не найдено допустимых трансформаций.",
+    "fix_ru": "Совет: Похоже, нечего двигать или менять."
+  },
+  {
+    "original_trigger": "Not a valid ID",
+    "title_ru": "Ошибка ID",
+    "desc_ru": "Неверный идентификатор.",
+    "fix_ru": "И такое бывает. Глюк системы, попробуй отменить и повторить."
+  },
+  {
+    "original_trigger": "Not permitted to evaluate outside of range",
+    "title_ru": "Вне диапазона",
+    "desc_ru": "Попытка вычисления за пределами допустимого диапазона.",
+    "fix_ru": "Совет: Ты пытаешься получить данные там, где геометрии уже нет. Не выходи за границы кривой/поверхности."
+  },
+  {
+    "original_trigger": "Number of edges must be even",
+    "title_ru": "Нечетное количество",
+    "desc_ru": "Количество ребер должно быть четным.",
+    "fix_ru": "Совет: Align Edge выравнивает ребра парами. Выдели четное количество."
+  },
+  {
+    "original_trigger": "Offset lies entirely outside body",
+    "title_ru": "Офсет улетел",
+    "desc_ru": "Смещение находится полностью за пределами тела.",
+    "fix_ru": "Совет: Задано такое значение офсета, что результат вообще не пересекается с оригиналом или вывернулся наизнанку."
+  },
+  {
+    "original_trigger": "Offset operation failed",
+    "title_ru": "Офсет не удался",
+    "desc_ru": "Операция смещения завершилась ошибкой.",
+    "fix_ru": "Совет: Стандартная проблема офсета. Либо слишком большое расстояние, либо сложная геометрия, которая выворачивается наизнанку."
+  },
+  {
+    "original_trigger": "Offsetting failure",
+    "title_ru": "Ошибка офсета",
+    "desc_ru": "Сбой смещения.",
+    "fix_ru": "Совет: Офсет не удался. Либо сложная форма, либо слишком большое расстояние, которое выворачивает геометрию."
+  },
+  {
+    "original_trigger": "Only curves can be flattened",
+    "title_ru": "Scale Item",
+    "desc_ru": "Сплющивать можно только кривые",
+    "fix_ru": "Совет: Включи точки поверхности и попробуй только их отскейлить в ноль.."
+  },
+  {
+    "original_trigger": "Operation failed",
+    "title_ru": "Операция провалена",
+    "desc_ru": "Operation failed",
+    "fix_ru": "SNAKE? SNAKE!? SNAAAAKE!"
+  },
+  {
+    "original_trigger": "Operation has no effect",
+    "title_ru": "Нет эффекта",
+    "desc_ru": "Операция не изменила геометрию.",
+    "fix_ru": "Совет: Возможно, кривые уже соединены или действие дублирует текущее состояние."
+  },
+  {
+    "original_trigger": "Operation has resulted in face/face inconsistency",
+    "title_ru": "Ошибка Dissolve (растворения)",
+    "desc_ru": "Операция привела к несоответствию между гранями.",
+    "fix_ru": "Совет: Растворение ребра привело к тому, что соседние грани 'сломались' или наложились друг на друга. Попробуйте удалить грань целиком (Delete) вместо растворения ребра."
+  },
+  {
+    "original_trigger": "Overlapping blends",
+    "title_ru": "Конфликт фасок",
+    "desc_ru": "Скругления наезжают друг на друга (Overlapping blends).",
+    "fix_ru": "Совет: У тебя там каша из радиусов, они пересекаются. Уменьшай размер или разноси операции по времени."
+  },
+  {
+    "original_trigger": "PK_BODY_make_swept_body_2 suffered an internal algorithmic failure.",
+    "title_ru": "Внутренний сбой Sweep",
+    "desc_ru": "Ядро потерпело алгоритмический крах при создании Sweep.",
+    "fix_ru": "Совет: Траектория или профиль слишком жесткие для ядра. Упрощай кривые."
+  },
+  {
+    "original_trigger": "PK_EDGE_delete",
+    "title_ru": "Ошибка ядра",
+    "desc_ru": "Операция не поддерживается ядром (PK_ERROR_not_implemented).",
+    "fix_ru": "Совет: Геометрия слишком сложна для этой операции. Попробуйте упростить форму или выполнить действие по частям."
+  },
+  {
+    "original_trigger": "Patterned body is invalid.",
+    "title_ru": "Ошибка массива (Pattern)",
+    "desc_ru": "Созданное массивом тело некорректно.",
+    "fix_ru": "Совет: Экземпляры массива пересекаются так, что ядро не может их правильно обработать. Измени дистанцию или количество."
+  },
+  {
+    "original_trigger": "Periodic surface is not smooth at the seam",
+    "title_ru": "Шов не гладкий",
+    "desc_ru": "Периодическая (замкнутая) поверхность не является гладкой на шве.",
+    "fix_ru": "Совет: У замкнутой поверхности (например, цилиндра) есть разрыв касательности на шве. Это может мешать некоторым операциям. Попробуйте сделать Rebuild поверхности."
+  },
+  {
+    "original_trigger": "Positions for blend parameters not given at the start and/or end of an open chain,\n or more than one parameter located at the\n start/end of an open chain.",
+    "title_ru": "Ошибка параметров фаски",
+    "desc_ru": "Не заданы параметры в начале или конце открытой цепочки ребер.",
+    "fix_ru": "Совет: При переменном радиусе нужно явно указать значения на концах цепочки."
+  },
+  {
+    "original_trigger": "Replace face operation failed",
+    "title_ru": "Ошибка замены грани",
+    "desc_ru": "Операция по замене грани не удалась.",
+    "fix_ru": "Совет: Новая грань не смогла корректно 'встать' на место старой. Убедитесь, что новая поверхность полностью перекрывает старую и имеет корректные границы."
+  },
+  {
+    "original_trigger": "Result tolerance of edge exceeds its original and operational tolerances.",
+    "title_ru": "Ошибка перемещения поверхности",
+    "desc_ru": "Допуск ребра в результате превышает исходный и эксплуатационный допуски.",
+    "fix_ru": "Совет: Такое бывает когда поверхность не понимает каким ребром определяется."
+  },
+  {
+    "original_trigger": "Result tolerance of vertex exceeds its original and operational tolerances.",
+    "title_ru": "Ошибка допуска",
+    "desc_ru": "Допуск на результат вершины превышает исходный и рабочий допуски.",
+    "fix_ru": "И такое бывает."
+  },
+  {
+    "original_trigger": "Resulting body would become general.",
+    "title_ru": "Тело станет General",
+    "desc_ru": "Результат операции превратит тело в тип General (не Solid/Sheet).",
+    "fix_ru": "Совет: Операция нарушает топологию Manifold. Ядро отказывается это делать, чтобы не сломать модель."
+  },
+  {
+    "original_trigger": "SP curve basis surface differs from 'face's surface.",
+    "title_ru": "Несовпадение базовых поверхностей",
+    "desc_ru": "Базовая поверхность кривой на поверхности (SP curve) отличается от поверхности грани.",
+    "fix_ru": "Совет: Внутренняя ошибка. Кривая, которая должна лежать на грани, математически определена на другой поверхности. Попробуйте пересоздать кривую."
+  },
+  {
+    "original_trigger": "Select a vertex on a single edge",
+    "title_ru": "Выбор вершины (AlignVertex)",
+    "desc_ru": "Выберите вершину на одиночном ребре.",
+    "fix_ru": "Совет: Ты выделил что-то не то. Нужна ровно одна точка на одном ребре."
+  },
+  {
+    "original_trigger": "Select endpoints of two open curves",
+    "title_ru": "Выбор концов кривых (AlignVertex)",
+    "desc_ru": "Выберите конечные точки двух открытых кривых.",
+    "fix_ru": "Совет: Инструмент ждет концы незамкнутых линий. Проверь, не замкнуты ли твои сплайны."
+  },
+  {
+    "original_trigger": "Select two edges",
+    "title_ru": "Bridge Edge",
+    "desc_ru": "Выберите два ребра.",
+    "fix_ru": "Совет: Для мостика нужно ровно два ребра. Не больше, не меньше."
+  },
+  {
+    "original_trigger": "Sheet does not have one face",
+    "title_ru": "Ошибка Align Edge",
+    "desc_ru": "Щит состоит не из одной поверхности.",
+    "fix_ru": "Совет: Align Edge работает с одиночными поверхностями. Если у тебя составной объект (Polysurface), сначала разбей его (Unjoin) или выдели конкретную грань."
+  },
+  {
+    "original_trigger": "Source edge does not have two vertices",
+    "title_ru": "Ошибка AlignEdge (вершины)",
+    "desc_ru": "Исходное ребро не имеет двух вершин.",
+    "fix_ru": "Совет: Для этой операции нужно ребро, явно ограниченное двумя вершинами (например, замкнутое кольцо без разбиения не подойдет)."
+  },
+  {
+    "original_trigger": "Spin would produce a self intersecting surface",
+    "title_ru": "Самопересечение при вращении (Spin)",
+    "desc_ru": "Вращение создаст самопересекающуюся поверхность.",
+    "fix_ru": "Совет: Профиль при вращении пересекает сам себя или ось. Проверь форму профиля или отодвинь его дальше от оси."
+  },
+  {
+    "original_trigger": "Supplied 'edges' don't satisfy chain topological requirements (disjoint or\n >= 3 edges in the chain share a vertex)",
+    "title_ru": "Ошибка цепочки ребер",
+    "desc_ru": "Выбранные ребра не образуют правильную цепочку (разрыв или ветвление > 2 ребер в точке).",
+    "fix_ru": "Совет: Цепочка должна быть непрерывной и без развилок. Проверь, не выбрал ли лишнего."
+  },
+  {
+    "original_trigger": "Supplied edges are not smoothly connected",
+    "title_ru": "Разрыв касательности",
+    "desc_ru": "Предоставленные ребра не соединены плавно.",
+    "fix_ru": "Совет: Для этой операции нужна непрерывная цепочка (G1/G2). Проверь стыки, сделай Join или Bridge Curve."
+  },
+  {
+    "original_trigger": "Surface fails to pass checks",
+    "title_ru": "Поверхность не прошла проверку",
+    "desc_ru": "Поверхность не прошла внутренние проверки на корректность.",
+    "fix_ru": "Совет: Геометрия поверхности 'битая'. Попробуйте использовать Rebuild или перестроить её заново."
+  },
+  {
+    "original_trigger": "Surface not suitable",
+    "title_ru": "Неподходящая поверхность",
+    "desc_ru": "Выбранная поверхность не подходит для этой операции.",
+    "fix_ru": "Совет: Поверхность слишком сложная, 'битая' или не того типа, который ожидает инструмент. Попробуй перестроить её (Rebuild)."
+  },
+  {
+    "original_trigger": "Sweep along closed path with torsion does not close: end profile rotates such that it is not within tolerance of the start profile.  Returned body consists of profiles at start and end of sweep, instead of failed swept body.",
+    "title_ru": "Разрыв замкнутого Sweep",
+    "desc_ru": "Протягивание по замкнутому пути не сходится: из-за скручивания конечный профиль не совпадает с начальным. Созданы только профили.",
+    "fix_ru": "Совет: Путь слишком извилист и профиль 'перекручивается', не попадая в начало. Попробуй изменить параметры выравнивания (Alignment) или разбить путь."
+  },
+  {
+    "original_trigger": "Swept body has an invalid contact between two of its faces, edges, or vertices.",
+    "title_ru": "Некорректный контакт в Sweep",
+    "desc_ru": "Тело, полученное операцией Sweep, имеет недопустимый контакт между своими элементами (гранями, ребрами, вершинами).",
+    "fix_ru": "Совет: Геометрия Sweep'а 'врезается' сама в себя. Это часто происходит на крутых поворотах пути. Попробуйте уменьшить размер профиля или сгладить путь."
+  },
+  {
+    "original_trigger": "Swept body has self intersection in at least one of its geometries.",
+    "title_ru": "Самопересечение Sweep",
+    "desc_ru": "Тело Sweep пересекает само себя.",
+    "fix_ru": "Совет: Профиль слишком большой для такого изгиба пути. Уменьши профиль или сгладь путь."
+  },
+  {
+    "original_trigger": "Target entity cannot bound the regions modified by operations such as extension",
+    "title_ru": "Цель не может ограничить регион",
+    "desc_ru": "Целевой объект не может ограничить области, измененные операциями (например, Cut/Extend).",
+    "fix_ru": "Совет: Твой 'нож' не пересекает объект полностью. Убедись, что режущая геометрия выходит за пределы цели."
+  },
+  {
+    "original_trigger": "The application has supplied an invalid parameter spine. An associated value may be returned in is unsuitable.",
+    "title_ru": "Неверный 'хребет' параметра",
+    "desc_ru": "Приложение предоставило неверный 'хребет' (spine) параметра.",
+    "fix_ru": "Совет: Внутренняя ошибка. Данные, переданные ядру для построения, некорректны. Попробуйте перезапустить операцию с другими параметрами."
+  },
+  {
+    "original_trigger": "The application has supplied an invalid range definition.",
+    "title_ru": "Ошибка диапазона",
+    "desc_ru": "Приложение передало неверное определение диапазона.",
+    "fix_ru": "Совет: Внутренняя ошибка параметров. Попробуй сбросить настройки инструмента или перезапустить операцию."
+  },
+  {
+    "original_trigger": "The application has supplied asymmetric ranges which are inconsistent with the underlying geometry.",
+    "title_ru": "Ошибка асимметрии",
+    "desc_ru": "Асимметричные диапазоны несовместимы с базовой геометрией.",
+    "fix_ru": "Совет: Геометрия не позволяет сделать такой асимметричный сдвиг или фаску. Уменьши значения или делай симметрично."
+  },
+  {
+    "original_trigger": "The application has supplied inconsistent data.",
+    "title_ru": "Противоречивые данные",
+    "desc_ru": "Приложение предоставило ядру несовместимые данные.",
+    "fix_ru": "Совет: Конфликт в параметрах операции. Сбрось настройки инструмента или выдели объекты заново."
+  },
+  {
+    "original_trigger": "The application has supplied insufficient data to define a blend.",
+    "title_ru": "Не хватает данных",
+    "desc_ru": "Приложению недостаточно данных для построения скругления.",
+    "fix_ru": "Совет: Возможно, выбранные грани не пересекаются или радиус слишком велик."
+  },
+  {
+    "original_trigger": "The blend could not be created for an unspecified reason.",
+    "title_ru": "Ошибка фаски",
+    "desc_ru": "Не удалось создать скругление по неизвестной причине.",
+    "fix_ru": "Совет: Просто не шмогла. Попробуй другой радиус, порядок операций или тип стыковки.\nВероятно пробуешь сделать FullRound, однако для этого скруглению не хватает места или лини слишком отклонены чтобы создать цилиндр/конус/бублик"
+  },
+  {
+    "original_trigger": "The blend could not be created.",
+    "title_ru": "Ошибка фаски/скругления",
+    "desc_ru": "Не удалось создать переход (Blend).",
+    "fix_ru": "Совет: Геометрия слишком сложная или радиус слишком велик для этого места. Попробуй меньше или делай частями."
+  },
+  {
+    "original_trigger": "The blend has not succeeded. It was possible to create the blend surface, but not attach them to the walls.",
+    "title_ru": "Ошибка моста поверхности",
+    "desc_ru": "Бленд не удался. Вероятно Бридж не понял куда ведет ребро.",
+    "fix_ru": "Совет: Можно создать бридж поверхности, но отключить Trim walls, или повысить Propagate до 1"
+  },
+  {
+    "original_trigger": "The blend has partially succeeded. Blend sheet bodies have been created. The walls have not been modified. The associated data is a vector in 'points' and topological entities in 'topols'. These indicate the region where the blend failed.",
+    "title_ru": "Частичный успех фаски",
+    "desc_ru": "Фаска построена, но не пришита (частичный успех).",
+    "fix_ru": "Совет: Ядро создало поверхность скругления, но не смогло корректно врезать её в тело. Попробуй уменьшить радиус или сделать Trim/Join вручную."
+  },
+  {
+    "original_trigger": "The blend sheet(s) intersect one another and hence could not be attached. The associated data is a vector in 'points' and topological entities in 'topols'. These indicate which sheet(s) clashed and a point at which they clashed.",
+    "title_ru": "Пересечение поверхностей скругления",
+    "desc_ru": "Поверхности скругления пересекают друг друга и не могут быть присоединены.",
+    "fix_ru": "Совет: Скругления слишком большие и наезжают друг на друга. Уменьши радиусы или измени порядок их создания."
+  },
+  {
+    "original_trigger": "The blend sheet(s) intersect one another and hence could not be attached. The associated data is a vector in 'points' and topological tags in 'topols' These indicate which sheet(s) clashed and the point at which they clashed.",
+    "title_ru": "Пересечение поверхностей скругления",
+    "desc_ru": "Поверхности скругления пересекают друг друга и поэтому не могут быть присоединены.",
+    "fix_ru": "Совет: Скругления слишком большие и наезжают друг на друга. Уменьшите радиусы или измените порядок их создания, чтобы избежать конфликта."
+  },
+  {
+    "original_trigger": "The boolean failed.",
+    "title_ru": "Булеан сломался",
+    "desc_ru": "Операция вычитания/сложения не удалась.",
+    "fix_ru": "Совет: Классика. Проверь совпадающие грани (coplanar), вывернутые нормали или просто чуть сдвинь объект в сторону. \nТакже проверь чтобы объекты при сложении были солидами."
+  },
+  {
+    "original_trigger": "The boolean succeeded, however there was no interaction between any of the target and tool entities. This means that, taking the material side settings into account, none of the target and tool entities clashed with one another. Also, none of the resulting entities contain solid regions with bounding shells that come from more than one of any of the target or tool entities.",
+    "title_ru": "Булеан вхолостую",
+    "desc_ru": "Операция прошла, но объекты даже не коснулись друг друга.",
+    "fix_ru": "Совет: Ты пытаешься вычесть или сложить объекты, которые не пересекаются в пространстве. Подвинь их поближе."
+  },
+  {
+    "original_trigger": "The edges do not all belong to a single body",
+    "title_ru": "Ребра из разных тел",
+    "desc_ru": "Выбранные ребра не принадлежат одному телу.",
+    "fix_ru": "Совет: Для этой операции все выбранные ребра должны принадлежать одному объекту. Проверьте свое выделение."
+  },
+  {
+    "original_trigger": "The entity may not own an attribute with the given definition",
+    "title_ru": "Ошибка атрибута",
+    "desc_ru": "Объект не может владеть атрибутом с данным определением.",
+    "fix_ru": "Совет: Внутренняя ошибка ядра. Похоже на конфликт данных, привязанных к геометрии. Попробуйте пересоздать проблемный объект."
+  },
+  {
+    "original_trigger": "The face normal direction is incompatible with the given constraints.",
+    "title_ru": "Ошибка острого ребра/нулевого тангенса",
+    "desc_ru": "Направление нормали лица несовместимо с заданными ограничениями.",
+    "fix_ru": "Совет: Обычно это жалоба на то что у тебя ребро невозможно сделать выше G0."
+  },
+  {
+    "original_trigger": "The function did not attempt to fit the input faces, due to\n problems with the input faces. One\n or more Reports will be generated,\n describing the problems. Reports\n may be of the following types:\n PK_REPORT_3_sharp_eds_c\n PK_REPORT_3_tight_curvature_c",
+    "title_ru": "Проблема с гранями (Join Faces)",
+    "desc_ru": "Не удалось подогнать входные грани (острые края или слишком сильная кривизна).",
+    "fix_ru": "Совет: Входные грани слишком сложны или образуют острые углы. Попробуй упростить геометрию или использовать другой метод."
+  },
+  {
+    "original_trigger": "The input faces are not from same body. If you are trying to join two sheet bodies, select both bodies and join them.",
+    "title_ru": "Ошибка Join Faces",
+    "desc_ru": "Входные грани принадлежат разным телам.",
+    "fix_ru": "Совет: Если ты пытаешься сшить два листовых тела, выдели оба тела целиком и нажми Join (J). Нельзя сшивать отдельные грани разных объектов, не объединив их."
+  },
+  {
+    "original_trigger": "The input faces do not form a single connected set.",
+    "title_ru": "Грани не вместе",
+    "desc_ru": "Входные грани не образуют единый связанный набор.",
+    "fix_ru": "Совет: Выделенные грани должны касаться друг друга. Где-то есть разрыв."
+  },
+  {
+    "original_trigger": "The magnitude of an input vector is zero",
+    "title_ru": "Нулевой вектор",
+    "desc_ru": "Длина вектора равна нулю.",
+    "fix_ru": "Совет: Ты пытаешься выдавить или переместить на 0 мм? Ядро такое не любит. Задай хоть какое-то значение."
+  },
+  {
+    "original_trigger": "The specified interval extends beyond the curve's parameter range.",
+    "title_ru": "Выход за пределы кривой",
+    "desc_ru": "Указанный интервал выходит за диапазон параметров кривой.",
+    "fix_ru": "Совет: Ты пытаешься обрезать или продлить кривую дальше, чем она существует математически."
+  },
+  {
+    "original_trigger": "The supplied or edge tolerance is too large compared to the blend radius",
+    "title_ru": "Радиус меньше допуска",
+    "desc_ru": "Допуск ребра слишком велик по сравнению с радиусом скругления.",
+    "fix_ru": "Совет: Твой радиус фаски меньше, чем погрешность самой модели. Увеличь радиус или сделай Rebuild."
+  },
+  {
+    "original_trigger": "The supplied or edge tolerance is too large compared to the given ranges",
+    "title_ru": "Проблема с допусками",
+    "desc_ru": "Допуск ребра слишком велик по сравнению с заданными диапазонами.",
+    "fix_ru": "Совет: Модель 'грязная'. Попробуй сделать Rebuild для кривых или поверхностей перед операцией."
+  },
+  {
+    "original_trigger": "The twist value is invalid. If the path is closed, the twist value must be a multiple of\n 360 degrees.",
+    "title_ru": "Неверное значение скручивания",
+    "desc_ru": "Недопустимое значение скручивания. Если путь замкнут, значение должно быть кратно 360 градусам.",
+    "fix_ru": "Совет: При скручивании вдоль замкнутого пути (например, Sweep), итоговый поворот должен быть полным, чтобы геометрия сошлась сама с собой. Используйте значения 360, 720 и т.д."
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g0 and a g1 constraint. Probably the input geometry and boundary constraints are incompatible.",
+    "title_ru": "Проблема G0 и G1",
+    "desc_ru": "Не удается ни соединить, ни выровнять по касательной.",
+    "fix_ru": "Совет: Геометрия сопротивляется. Попробуй упростить задачу или использовать Loft с меньшим количеством ограничений."
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g0 and a g2 constraint. Probably the input geometry and boundary constraints are incompatible.",
+    "title_ru": "Проблема G0 и G2",
+    "desc_ru": "Не удалось выполнить условия позиции (G0) и кривизны (G2).",
+    "fix_ru": "Совет: Ты хочешь и дырку закрыть, и гладкость идеальную (G2) получить, но геометрия сопротивляется. Снижай требования до G1."
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g0 constraint. Probably the input geometry and boundary constraints are incompatible.",
+    "title_ru": "Проблема G0 (Позиция)",
+    "desc_ru": "Не удается соединить края (щель).",
+    "fix_ru": "Совет: Края слишком далеко друг от друга. Сдвинь их ближе вручную перед сшивкой."
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g0, a g1, and a g2 constraint. Probably the input geometry and boundary constraints are incompatible.",
+    "title_ru": "Полный провал (G0-G2)",
+    "desc_ru": "Не удалось выполнить ни одно из условий (позиция, касательность, кривизна).",
+    "fix_ru": "Совет: Геометрия и граничные условия несовместимы. Упрощай форму."
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g1 and a g2 constraint. Probably the input geometry and boundary constraints are incompatible.",
+    "title_ru": "Еще предупреждение G1 с G2",
+    "desc_ru": "Возникла проблема с удовлетворением ограничений g1 и g2. Вероятно, входная геометрия и граничные ограничения несовместимы.",
+    "fix_ru": "Совет: На углах могут быть проблемы, но в целом, как временная поверхность, сойдет"
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g1 constraint",
+    "title_ru": "Предупреждение G1",
+    "desc_ru": "Проблема с выполнением ограничения G1. Вероятно, входная геометрия и граничные условия несовместимы.",
+    "fix_ru": "Совет: Попробуйте уменьшить силу натяжения (tension) или изменить топологию соседних поверхностей.\n\nСовет 2: У тебя там одно ребро G2, а второе G1 вот он и возмущается"
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g1 constraint. Probably the input geometry and boundary constraints are incompatible.",
+    "title_ru": "Проблема G1 (несовместимость)",
+    "desc_ru": "Возникла проблема с выполнением ограничения касательности (G1). Вероятно, входная геометрия и граничные условия несовместимы.",
+    "fix_ru": "Совет: Попробуйте уменьшить натяжение (tension) или изменить топологию соседних поверхностей."
+  },
+  {
+    "original_trigger": "There was a problem satisfying a g2 constraint. Probably the input geometry and boundary constraints are incompatible.",
+    "title_ru": "Проблема G2 (Кривизна)",
+    "desc_ru": "Не удается выполнить требование G2 (Curvature).",
+    "fix_ru": "Совет: Слишком жесткие условия. Попробуй понизить до G1 (Tangent) или G0 (Position), либо измени форму соседних поверхностей."
+  },
+  {
+    "original_trigger": "Tool body is also target body",
+    "title_ru": "Сам себя режу",
+    "desc_ru": "Инструмент и цель — это одно и то же тело.",
+    "fix_ru": "Совет: Нельзя вычесть объект из самого себя. Сделай копию."
+  },
+  {
+    "original_trigger": "Too few 'positions' have been supplied",
+    "title_ru": "Слишком мало позиций",
+    "desc_ru": "Предоставлено слишком мало позиций.",
+    "fix_ru": "Совет: Для этой операции нужно указать больше точек. Например, для кривой по точкам нужна как минимум одна точка."
+  },
+  {
+    "original_trigger": "Too few 'positions' have been supplied to support a least square plane.",
+    "title_ru": "Мало точек",
+    "desc_ru": "Слишком мало точек для построения плоскости (Least Square Plane).",
+    "fix_ru": "Совет: Для плоскости нужно минимум 3 точки."
+  },
+  {
+    "original_trigger": "Too few items",
+    "title_ru": "Мало объектов",
+    "desc_ru": "Слишком мало элементов для операции.",
+    "fix_ru": "Совет: Выдели больше объектов. Для этой команды нужно как минимум два (или больше, в зависимости от контекста)."
+  },
+  {
+    "original_trigger": "Too many derivatives requested",
+    "title_ru": "Ошибка G3",
+    "desc_ru": "Слишком много запрошенных производных",
+    "fix_ru": "Совет: На гранях редко когда удается посчитать G3 непрерывность. Сделай копию ребра, потом ребилд или RaiseDegree/Sub-d, и птом от этой кривой делай G3."
+  },
+  {
+    "original_trigger": "Too many vertices to loft in one go. Try lofting in smaller chunks.",
+    "title_ru": "Ошибка Loft",
+    "desc_ru": "Слишком много вершин для того, чтобы сделать лофт за один раз. Попробуйте делать лофтинг небольшими кусками.",
+    "fix_ru": "Самая кретинская ошибка, которую я когда либо встречал..."
+  },
+  {
+    "original_trigger": "Total thickness is zero",
+    "title_ru": "Нулевая толщина",
+    "desc_ru": "Общая толщина равна нулю.",
+    "fix_ru": "Совет: Ты пытаешься сделать Thicken или Shell с нулевым значением? Добавь 'мяса'."
+  },
+  {
+    "original_trigger": "Transform operation failed",
+    "title_ru": "Ошибка трансформации",
+    "desc_ru": "Не удалось переместить/повернуть/отмасштабировать.",
+    "fix_ru": "Совет: Возможно, объект заблокирован зависимостями или геометрия сломана."
+  },
+  {
+    "original_trigger": "Transform would result in body lying outside the size box. All bodies must be within a -500m,+500m cube.",
+    "title_ru": "Выход за пределы мира",
+    "desc_ru": "Трансформация приведет к тому, что тело окажется за пределами рабочего пространства. Все тела должны находиться в кубе -500м, +500м.",
+    "fix_ru": "Совет: Вы пытаетесь переместить или отмасштабировать объект так, что он выходит за пределы допустимой рабочей зоны. Проверьте координаты и масштаб."
+  },
+  {
+    "original_trigger": "Transforming edges is only possible when adjacent faces are planar, cylindrical, or conical, and the moving edge is a line or a circle",
+    "title_ru": "Ограничение перемещения ребра",
+    "desc_ru": "Двигать ребра можно только если соседние грани плоские, цилиндрические или конические.",
+    "fix_ru": "Совет: Ты тянешь ребро сложной NURBS-поверхности. Используй контрольные точки (CV) вместо прямого перемещения ребра."
+  },
+  {
+    "original_trigger": "Two or more edges would cross, or more than two edges would meet at a vertex when not\n allowing a general result",
+    "title_ru": "Duplicate Curve And Project",
+    "desc_ru": "Два или более ребёр пересеклись, или более двух ребёр сошлись в одной вершине, поэтому нет результата",
+    "fix_ru": "Значит это то, что вы хотите спроецировать пересекающиеся кривые или ребра которые находятся точно друг под другом\n\nСовет: Можно сделать копию силуэта чтобы ничего не пересекалось или найти другой угол проекции, где визуально кривые/ребра визуально не пересекаются."
+  },
+  {
+    "original_trigger": "Unable to complete operation",
+    "title_ru": "Ошибка",
+    "desc_ru": "Невозможно завершить операцию",
+    "fix_ru": "Жаль."
+  },
+  {
+    "original_trigger": "Unable to find the point associated with a vertex.",
+    "title_ru": "Потерянная вершина",
+    "desc_ru": "Не удалось найти точку, связанную с вершиной.",
+    "fix_ru": "Совет: Геометрия 'посыпалась'. Вершина есть в списке, но в пространстве её нет. Rebuild или удаление проблемного участка."
+  },
+  {
+    "original_trigger": "Unable to get new vertex point to fill a gap.",
+    "title_ru": "Дырка не заделывается",
+    "desc_ru": "Не удалось получить новую точку вершины для заполнения зазора.",
+    "fix_ru": "Совет: Края щели слишком кривые или сломаны. Попробуй стянуть их вручную или используй другой метод."
+  },
+  {
+    "original_trigger": "Unable to produce valid edges for offset body.",
+    "title_ru": "Края офсета сломались",
+    "desc_ru": "Невозможно создать корректные ребра для смещенного тела.",
+    "fix_ru": "Совет: При утолщении края превратились в кашу. Упрости форму или уменьши толщину."
+  },
+  {
+    "original_trigger": "Unexpected token 'P', \"PS\u0000\u0000\u00003: TR\"... is not valid JSON",
+    "title_ru": "Ошибка буфера обмена",
+    "desc_ru": "Не удалось прочитать данные из буфера (not valid JSON).",
+    "fix_ru": "Совет: Ты пытаешься вставить (Paste) какой-то мусор вместо геометрии. Скопируй объект заново."
+  },
+  {
+    "original_trigger": "Unexpected token '\u0000', \"\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\"... is not valid JSON",
+    "title_ru": "Ошибка буфера обмена (Import)",
+    "desc_ru": "Не удалось прочитать данные (некорректный JSON).",
+    "fix_ru": "Совет: Похоже, ты пытаешься вставить поврежденные или пустые данные. Скопируй нужный объект еще раз."
+  },
+  {
+    "original_trigger": "Unspecified numerical problem with blend",
+    "title_ru": "Проблема смешивания",
+    "desc_ru": "Неопределенная численная проблема со скосом",
+    "fix_ru": "Совет: У тебя походу слишком большой чамфер, я бы с этим не тянул и сходил к врачу."
+  },
+  {
+    "original_trigger": "Unsuitable continuity conditions specified on the profiles or the guides. Typically this means that specified continuity of the profiles does not match the continuity of the guides (for example, a G2 profile constraint with a G1 guide, or a G1 profile constraint with a G0 guide).",
+    "title_ru": "Конфликт непрерывности",
+    "desc_ru": "Условия непрерывности профилей не совпадают с направляющими (например, профиль G2, а рельс G1).",
+    "fix_ru": "Совет: Понизь требования (G2 -> G1) или выровняй стыковку направляющих."
+  },
+  {
+    "original_trigger": "Unsupported curve type. Can only extend curves like splines and circles. Try rebuilding the curve, then try again.",
+    "title_ru": "Сложная кривая",
+    "desc_ru": "Неподдерживаемый тип кривой для продления.",
+    "fix_ru": "Совет: Продлевать можно только простые линии и дуги. Сделай Rebuild или конвертируй в сплайн."
+  },
+  {
+    "original_trigger": "Unsupported curve type. Can only set endpoints of simple curves like splines, circles, and lines.",
+    "title_ru": "Неподдерживаемый тип кривой",
+    "desc_ru": "Можно менять конечные точки только у простых кривых (сплайны, круги, линии).",
+    "fix_ru": "Совет: Ты пытаешься редактировать сложную составную кривую или проекцию. Сделай Rebuild или Convert to Spline."
+  },
+  {
+    "original_trigger": "Uvbox is invalid on this surface",
+    "title_ru": "Ошибка UV",
+    "desc_ru": "Некорректный UV-бокс на поверхности.",
+    "fix_ru": "Совет: Проблема с координатами или параметризацией. Unwrap может не сработать."
+  },
+  {
+    "original_trigger": "Vertex  blend has illegal end boundary",
+    "title_ru": "Ошибка границы фаски",
+    "desc_ru": "Скругление в вершине имеет недопустимую конечную границу.",
+    "fix_ru": "Совет: Геометрия вокруг вершины слишком сложная, фаске некуда корректно завершиться. Попробуй упростить угол."
+  },
+  {
+    "original_trigger": "Vertex  boundary of hole is not smooth",
+    "title_ru": "Острый угол в дыре",
+    "desc_ru": "Граница отверстия не является гладкой (в вершине).",
+    "fix_ru": "Совет: Для этой заплатки (Patch/Fill) нужны гладкие края (G1). Скругли углы дыры перед закрытием."
+  },
+  {
+    "original_trigger": "Vertex  configuration of edges at vertex is too complicated",
+    "title_ru": "Сложная вершина",
+    "desc_ru": "Конфигурация ребер в вершине слишком сложна.",
+    "fix_ru": "Совет: В одну точку сходится слишком много линий. Упрости топологию, разведи углы."
+  },
+  {
+    "original_trigger": "Vertex  illegal overlap on end boundary",
+    "title_ru": "Наезд вершин",
+    "desc_ru": "Недопустимое перекрытие вершин на границе.",
+    "fix_ru": "Совет: Вершины на краю наезжают друг на друга. Попробуй упростить угол или чуть сдвинуть геометрию."
+  },
+  {
+    "original_trigger": "Vertex  more than two edges meet at vertex geometry",
+    "title_ru": "Куча мала в вершине",
+    "desc_ru": "В одной вершине сходится более двух ребер.",
+    "fix_ru": "Совет: Топология в этой точке слишком сложная для операции. Разведи углы и упрости геометрию."
+  },
+  {
+    "original_trigger": "With the given constraints, there is no solution. That means the constraints are bad or unrealistic. In other words, if applying these constraints to a physical model, there is no solution to the physical model.",
+    "title_ru": "Нет решения",
+    "desc_ru": "С заданными ограничениями решение невозможно. Физически нереализуемая форма.",
+    "fix_ru": "Совет: Ты просишь невозможного. Ослабь требования (G2 -> G1) или измени исходную форму."
+  },
+  {
+    "original_trigger": "XNurbs cannot satisfy the tolerance requirement.",
+    "title_ru": "Ошибка XNurbs",
+    "desc_ru": "Не удается достичь требуемой точности.",
+    "fix_ru": "Совет: Поверхность получается слишком сложной. Попробуй разбить на несколько частей или уменьшить требования к точности."
+  },
+  {
+    "original_trigger": "`spcurve_sf->curve' would not make a valid spcurve when embedded in\n `spcurve_sf->surf'",
+    "title_ru": "Кривая на поверхности сломалась",
+    "desc_ru": "Кривая не может быть корректно встроена в эту поверхность.",
+    "fix_ru": "Совет: Слишком сложная математика. Попробуй спроецировать кривую заново или сделать Rebuild поверхности."
+  },
+  {
+    "original_trigger": "current edge missing from merge inputs: #",
+    "title_ru": "Потерянное ребро",
+    "desc_ru": "Текущее ребро отсутствует во входных данных для слияния: ядро потеряло геометрию во время операции.",
+    "fix_ru": "Совет: Отмени и попробуй иначе: двигай за точки, а не ребро целиком, измени позицию разреза или сделай Rebuild граней."
+  },
+  {
+    "original_trigger": "find vectors failed",
+    "title_ru": "Ошибка поиска векторов",
+    "desc_ru": "Не удалось найти векторы.",
+    "fix_ru": "Совет: Внутренняя ошибка. Инструмент не смог определить направление для операции. Попробуйте изменить ракурс или выделить другие объекты."
+  },
+  {
+    "original_trigger": "invalid precondition",
+    "title_ru": "Ошибка Offset Curve",
+    "desc_ru": "Недопустимое предварительное условие.",
+    "fix_ru": "Совет: Часто бывает при офсете сложных кривых или когда офсет выворачивает кривую наизнанку. Попробуй уменьшить дистанцию или упростить кривую."
+  },
+  {
+    "original_trigger": "invalid state",
+    "title_ru": "Неверное состояние",
+    "desc_ru": "Инструмент зашел в тупик (invalid state).",
+    "fix_ru": "Совет: Отмени операцию и начни заново, ядро не поняло, что ты от него хочешь."
+  },
+  {
+    "original_trigger": "invalid state. If the user did not move their mouse at all, this is ok",
+    "title_ru": "Нет движения мыши",
+    "desc_ru": "Недопустимое состояние (если мышь не двигалась, это ок).",
+    "fix_ru": "Совет: Похоже, ты просто кликнул, но не потянул. Попробуй еще раз и подвигай мышкой."
+  },
+  {
+    "original_trigger": "invalid state: cancelled",
+    "title_ru": "Отмена операции",
+    "desc_ru": "Недопустимое состояние: отменено.",
+    "fix_ru": "Совет: Похоже, операция прервалась на полпути. Просто попробуй еще раз."
+  },
+  {
+    "original_trigger": "invalid state: paused",
+    "title_ru": "Пауза операции",
+    "desc_ru": "Недопустимое состояние: пауза.",
+    "fix_ru": "Совет: Инструмент завис в ожидании. Попробуй отменить (Esc) и заново."
+  },
+  {
+    "original_trigger": "no factories",
+    "title_ru": "Ошибка инструмента Slide",
+    "desc_ru": "Внутренняя ошибка: 'no factories'.",
+    "fix_ru": "Совет: Ядро не смогло создать необходимую геометрию для смещения ребра. Попробуйте сдвинуть ребро на другое расстояние или упростить соседние грани."
+  },
+  {
+    "original_trigger": "no profiles",
+    "title_ru": "Нет профилей для Loft",
+    "desc_ru": "Не выбраны профили для построения поверхности Loft.",
+    "fix_ru": "Совет: Выберите как минимум две кривые или ребра, чтобы построить между ними поверхность."
+  },
+  {
+    "original_trigger": "parent is not a sheet",
+    "title_ru": "Это не лист",
+    "desc_ru": "Родительский объект не является поверхностью (Sheet).",
+    "fix_ru": "Совет: Тянуть (Extend) можно только края поверхности. Проверь, что это не твердое тело."
+  },
+  {
+    "original_trigger": "The requested curve could not be made.",
+    "title_ru": "Не удалось создать кривую",
+    "desc_ru": "Запрошенная кривая не может быть построена с текущими параметрами.",
+    "fix_ru": "Совет: Упрости вводные данные или проверь опорные точки. Геометрия вырождается."
+  },
+  {
+    "original_trigger": "Instance empty not found",
+    "title_ru": "Пустой объект не найден",
+    "desc_ru": "Удаляемый элемент или пустышка (empty) не найден в сцене.",
+    "fix_ru": "Совет: Объект уже удален или очищен. Сбрось выбор или обнови список."
+  },
+  {
+    "original_trigger": "General fault detected in end conditions",
+    "title_ru": "Ошибка граничных условий",
+    "desc_ru": "Обнаружен сбой в конечных/граничных условиях оператора.",
+    "fix_ru": "Совет: Проверь касательность (tangency) и непрерывность на концах профиля или направляющей."
+  },
+  {
+    "original_trigger": "Surface is not a B-spline surface",
+    "title_ru": "Поверхность — не B-Spline",
+    "desc_ru": "Выбранная поверхность не является B-сплайновой (BSurf).",
+    "fix_ru": "Совет: Для этой операции требуется B-Spline поверхность. Сделай Rebuild поверхности."
+  },
+  {
+    "original_trigger": "Distance over which profile is to be extruded is zero or negative",
+    "title_ru": "Нулевая дистанция выдавливания",
+    "desc_ru": "Расстояние выдавливания профиля равно нулю или отрицательное.",
+    "fix_ru": "Совет: Введи положительное значение глубины (Extrude). Выдавливать в нулевую толщину нельзя."
+  },
+  {
+    "original_trigger": "Rational curves are not supported",
+    "title_ru": "Рациональные кривые не поддерживаются",
+    "desc_ru": "Операция не поддерживает рациональные кривые (NURBS с весами).",
+    "fix_ru": "Совет: Преобразуй кривую в обычный B-Spline или упрости её структуру (Rebuild)."
+  },
+  {
+    "original_trigger": "Cannot delete vertex on an untrimmed curve with only one segment.",
+    "title_ru": "Нельзя удалить вершину",
+    "desc_ru": "Нельзя удалить единственную вершину на кривой из одного сегмента.",
+    "fix_ru": "Совет: Кривая состоит всего из одного сегмента. Удаляй всю кривую целиком."
+  },
+  {
+    "original_trigger": "Vertex does not have exactly one edge",
+    "title_ru": "Некорректная вершина",
+    "desc_ru": "Вершина должна быть связана ровно с одним ребром (быть концом кривой).",
+    "fix_ru": "Совет: Ты выбрал промежуточную вершину. Выбери крайнюю точку (endpoint)."
+  },
+  {
+    "original_trigger": "Edge    an edge has been supplied which is not on the boundary of a hole",
+    "title_ru": "Ребро не на границе отверстия",
+    "desc_ru": "Переданное ребро не лежит на границе отверстия.",
+    "fix_ru": "Совет: Закрытие отверстия (Cap/Patch Hole) требует ребер открытого контура."
+  },
+  {
+    "original_trigger": "'t' at terminator of 'curve'",
+    "title_ru": "Ошибка параметра кривой",
+    "desc_ru": "Параметр t уперся в конец кривой.",
+    "fix_ru": "Совет: Построение вдоль кривой (Pipe/Sweep) дошло до терминатора. Уменьши радиус или длину."
+  },
+  {
+    "original_trigger": "control point frame not found",
+    "title_ru": "Фрейм точки не найден",
+    "desc_ru": "Не удалось определить систему координат управляющей точки.",
+    "fix_ru": "Совет: Переключи систему координат или пересоздай управляющую точку."
+  },
+  {
+    "original_trigger": "Cannot remove all faces from body",
+    "title_ru": "Нельзя удалить все грани",
+    "desc_ru": "Попытка удалить все грани у объекта.",
+    "fix_ru": "Совет: Объекту нужна хотя бы одна грань. Для полного удаления используй Delete."
+  },
+  {
+    "original_trigger": "Cannot project point onto face",
+    "title_ru": "Сбой проекции точки",
+    "desc_ru": "Не удалось спроецировать точку на грань.",
+    "fix_ru": "Совет: Точка находится вне границ грани или вектор проекции не пересекает её."
+  },
+  {
+    "original_trigger": "Profile has more than one distinct boundary",
+    "title_ru": "Сложный профиль",
+    "desc_ru": "Профиль имеет более одного изолированного контура.",
+    "fix_ru": "Совет: Выбери один связный контур. Инструмент не умеет работать с несколькими профилями сразу."
+  },
+  {
+    "original_trigger": "expected single body after face deletion",
+    "title_ru": "Распад тела на части",
+    "desc_ru": "Удаление грани разрывает объект на несколько тел.",
+    "fix_ru": "Совет: Удаление этой грани приводит к разделению объекта. Раздели их через Unjoin/Separate."
+  },
+  {
+    "original_trigger": "Failed to imprint at least one of 'curves'.",
+    "title_ru": "Ошибка отпечатка (Imprint)",
+    "desc_ru": "Не удалось отпечатать хотя бы одну из кривых.",
+    "fix_ru": "Совет: Убедись, что кривая проецируется на грань и не выходит за её границы."
+  },
+  {
+    "original_trigger": "unsupported curve type for vertex extension",
+    "title_ru": "Неподдерживаемый тип кривой",
+    "desc_ru": "Тип кривой не поддерживается для удлинения от вершины.",
+    "fix_ru": "Совет: Сделай Rebuild кривой в B-Spline."
+  },
+  {
+    "original_trigger": "Other failure of the imprint completion algorithm.",
+    "title_ru": "Сбой алгоритма Imprint",
+    "desc_ru": "Внутренняя ошибка алгоритма отпечатка кривой.",
+    "fix_ru": "Совет: Алгоритм запутался на пересечениях. Отпечатывай кривые по одной."
+  },
+  {
+    "original_trigger": "Supplied/existing curve cannot be used for edge",
+    "title_ru": "Непригодная кривая",
+    "desc_ru": "Кривая не может быть использована в качестве ребра.",
+    "fix_ru": "Совет: Геометрия кривой вырождена или не совпадает с границами поверхности."
+  },
+  {
+    "original_trigger": "The general wire supporting body supplied in `supporting bodies' does not meet the\n hole boundary at a vertex",
+    "title_ru": "Контур не касается границы",
+    "desc_ru": "Опорный каркас не стыкуется с вершиной границы отверстия.",
+    "fix_ru": "Совет: Проверь привязки (Snap). Контур должен точно совпадать с вершинами дыры."
+  },
+  {
+    "original_trigger": "Cannot convert endpoint vertex",
+    "title_ru": "Нельзя конвертировать точку",
+    "desc_ru": "Не удалось преобразовать конечную вершину кривой.",
+    "fix_ru": "Совет: Конечные вершины имеют жесткие ограничения. Изменяй внутренние точки."
+  },
+  {
+    "original_trigger": "Intersection cannot be done",
+    "title_ru": "Пересечение невозможно",
+    "desc_ru": "Не удалось вычислить пересечение объектов.",
+    "fix_ru": "Совет: Объекты не пересекаются или их поверхности касаются по слишком сложному участку."
+  },
+  {
+    "original_trigger": "Surface is not a BSurf",
+    "title_ru": "Поверхность не B-Surf",
+    "desc_ru": "Поверхность не является B-сплайновой (BSurf).",
+    "fix_ru": "Совет: Для этой операции (Slide/Align) требуется B-Spline. Сделай Rebuild поверхности."
+  },
+  {
+    "original_trigger": "beginScratch(): already active",
+    "title_ru": "Конфликт оператора",
+    "desc_ru": "Сессия временной геометрии уже активна.",
+    "fix_ru": "Совет: Наложение операций. Сбрось или заверши текущий инструмент (Esc)."
+  },
+  {
+    "original_trigger": "Face(s) succeeded, but invalid face(s) have been produced",
+    "title_ru": "Невалидные грани",
+    "desc_ru": "Образовались самопересекающиеся или сломанные грани.",
+    "fix_ru": "Совет: Ядро сгенерировало ошибочную геометрию. Измени параметры оператора."
+  },
+  {
+    "original_trigger": "face must have four edges",
+    "title_ru": "Грань должна иметь 4 ребра",
+    "desc_ru": "Операция требует грань строго с четырьмя границами (Quad/Untrimmed).",
+    "fix_ru": "Совет: Грань обрезана или имеет отверстия. Используй четырехугольную базовую грань."
+  },
+  {
+    "original_trigger": "Could not find intersection with target",
+    "title_ru": "Пересечение не найдено",
+    "desc_ru": "Не удалось найти пересечение с целевым объектом.",
+    "fix_ru": "Совет: Продли кривую или поверхность, чтобы они точно пересекались."
+  },
+  {
+    "original_trigger": "vertices must be wire endpoints",
+    "title_ru": "Нужны концы кривой",
+    "desc_ru": "Выбранные вершины должны быть конечными точками каркаса (wire).",
+    "fix_ru": "Совет: Выбери крайние точки открытого контура. Промежуточные узлы не подходят."
+  },
+  {
+    "original_trigger": "could not intersect B-curve target",
+    "title_ru": "Сбой пересечения B-кривой",
+    "desc_ru": "Не удалось пересечь целевую B-кривую.",
+    "fix_ru": "Совет: Проверь, находятся ли объекты в одной плоскости, или увеличь допуск."
+  },
+  {
+    "original_trigger": "Unsupported WireVertex endpoint curve type",
+    "title_ru": "Неподдерживаемый конец кривой",
+    "desc_ru": "Тип кривой в конечной вершине не поддерживается.",
+    "fix_ru": "Совет: Сделай Rebuild кривой для приведения к B-Spline."
+  },
+  {
+    "original_trigger": "Unable to align curves",
+    "title_ru": "Сбой выравнивания кривых",
+    "desc_ru": "Не удалось выровнять кривые (Align Curves).",
+    "fix_ru": "Совет: Кривые имеют разную структуру, степень или длину. Упрости их."
+  },
+  {
+    "original_trigger": "Edge does not have one face",
+    "title_ru": "Ребро принадлежит нескольким граням",
+    "desc_ru": "Ребро должно принадлежать ровно одной грани.",
+    "fix_ru": "Совет: Для выравнивания границы (Align Edge) нужно ребро открытого края поверхности."
+  },
+  {
+    "original_trigger": "face edges must be isoparams",
+    "title_ru": "Ребра не являются изолиниями",
+    "desc_ru": "Ребра грани должны совпадать с изолиниями (isoparams).",
+    "fix_ru": "Совет: Грань обрезана (Trimmed). Операция требует естественных UV-границ."
+  },
+  {
+    "original_trigger": "surface boundary isoparam remained an SP-curve",
+    "title_ru": "Ошибка изопараметра границы",
+    "desc_ru": "Изолиния границы поверхности осталась в виде SP-кривой.",
+    "fix_ru": "Совет: Сложная параметризация поверхности. Выполни Rebuild."
+  },
+  {
+    "original_trigger": "Invalid edge selection for chamfer",
+    "title_ru": "Неверные ребра для фаски",
+    "desc_ru": "Выбранные ребра непригодны для фаски (Chamfer).",
+    "fix_ru": "Совет: Сними выделение с проблемных или слишком коротких ребер."
+  },
+  {
+    "original_trigger": "Invalid edge selection for constant blend",
+    "title_ru": "Неверные ребра для скругления",
+    "desc_ru": "Выбранные ребра непригодны для скругления (Blend).",
+    "fix_ru": "Совет: Выбери непрерывную цепочку ребер без острых переломов."
+  },
+  {
+    "original_trigger": "Curve type is not supported",
+    "title_ru": "Тип кривой не поддерживается",
+    "desc_ru": "Текущий тип кривой не поддерживается инструментом.",
+    "fix_ru": "Совет: Сделай Rebuild или переведи кривую в B-Spline."
+  },
+  {
+    "original_trigger": "Source and target edges must have the same length",
+    "title_ru": "Разная длина ребер",
+    "desc_ru": "Исходное и целевое ребра должны иметь одинаковую длину.",
+    "fix_ru": "Совет: Выравнивание требует совпадения длин. Подгони размеры ребер."
+  },
+  {
+    "original_trigger": "Wire does not have one edge",
+    "title_ru": "Каркас содержит много ребер",
+    "desc_ru": "Контур должен состоять ровно из одного ребра.",
+    "fix_ru": "Совет: Объедини (Join) ребра или выдели одиночный сегмент."
+  },
+  {
+    "original_trigger": "Unable to project curve onto plane",
+    "title_ru": "Сбой проекции кривой",
+    "desc_ru": "Не удалось спроецировать кривую на плоскость.",
+    "fix_ru": "Совет: Направление проекции параллельно плоскости или кривая вырождена."
+  },
+  {
+    "original_trigger": "The requested tolerance could not be met.",
+    "title_ru": "Точность не достигнута",
+    "desc_ru": "Запрошенная точность не может быть обеспечена геометрическим ядром.",
+    "fix_ru": "Совет: Геометрия слишком микроскопическая. Увеличь масштаб объекта в 10 или 100 раз."
+  },
+  {
+    "original_trigger": "Invalid loop combination for surface type",
+    "title_ru": "Неверная комбинация контуров",
+    "desc_ru": "Недопустимая комбинация замкнутых контуров для этой поверхности.",
+    "fix_ru": "Совет: Границы поверхности пересекаются или вложены некорректно."
+  },
+  {
+    "original_trigger": "Thickening failure",
+    "title_ru": "Сбой придания толщины",
+    "desc_ru": "Не удалось придать толщину поверхности (Thicken).",
+    "fix_ru": "Совет: Радиус кривизны меньше толщины. Уменьши толщину или сгладь поверхность."
+  },
+  {
+    "original_trigger": "Surface alignment requires a dependent boundary edge",
+    "title_ru": "Требуется зависимое ребро",
+    "desc_ru": "Выравнивание требует зависимого граничного ребра.",
+    "fix_ru": "Совет: Убедись, что выбираешь край выравниваемой поверхности."
+  },
+  {
+    "original_trigger": "Surface constraints require untrimmed faces",
+    "title_ru": "Требуется необрезанная грань",
+    "desc_ru": "Ограничения требуют необрезанных граней (Untrimmed).",
+    "fix_ru": "Совет: Выравнивание работает только с чистыми 4-сторонними базовыми поверхностями."
+  },
+  {
+    "original_trigger": "Dependent edge does not have two vertices",
+    "title_ru": "Зависимое ребро без вершин",
+    "desc_ru": "Зависимое ребро не имеет двух конечных вершин.",
+    "fix_ru": "Совет: Кольцевое ребро не имеет вершин. Разбей его или выбери ребро с 2 вершинами."
+  },
+  {
+    "original_trigger": "Surface constraints require single-surface sheet bodies",
+    "title_ru": "Требуется одиночная поверхность",
+    "desc_ru": "Ограничения требуют тела из одной поверхности.",
+    "fix_ru": "Совет: Объект состоит из нескольких сшитых граней. Разбей его (Unjoin) на листы."
+  },
+  {
+    "original_trigger": "PolySpline face missing",
+    "title_ru": "Отсутствует грань PolySpline",
+    "desc_ru": "Не найдена грань PolySpline для операции.",
+    "fix_ru": "Совет: Потеряна привязка к сетке. Проверь целостность исходного объекта."
+  },
+  {
+    "original_trigger": "Some collinear alignment constraints could not be satisfied. Probably the input geometry and boundary constraints are incompatible.",
+    "title_ru": "Конфликт коллинеарности",
+    "desc_ru": "Не удалось удовлетворить коллинеарные ограничения.",
+    "fix_ru": "Совет: Входная геометрия и границы несовместимы. Ослабь привязки."
+  },
+  {
+    "original_trigger": "Could not ascertain that 'curve' lies entirely within 'surf' over the given\n parameter 'bounds'.",
+    "title_ru": "Кривая выходит за поверхность",
+    "desc_ru": "Не удалось подтвердить, что кривая полностью лежит на поверхности.",
+    "fix_ru": "Совет: Проверь, не вылезают ли концы кривой за границы поверхности."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'faces')",
+    "title_ru": "Ошибка структуры (faces)",
+    "desc_ru": "Внутренняя JS-ошибка: обращение к 'faces' у undefined.",
+    "fix_ru": "Совет: Инструмент потерял объект. Перевыдели объект и попробуй снова."
+  },
+  {
+    "original_trigger": "Constraint status not found: 3",
+    "title_ru": "Статус ограничения не найден",
+    "desc_ru": "Неизвестный статус ограничений геометрии (status 3).",
+    "fix_ru": "Совет: Солвер зашел в нерасчетное состояние. Перезапусти выравнивание."
+  },
+  {
+    "original_trigger": "Constraint system requires a joint solve",
+    "title_ru": "Требуется совместное решение",
+    "desc_ru": "Система ограничений требует совместного расчета связей.",
+    "fix_ru": "Совет: Выравнивай поверхности по очереди, а не все разом."
+  },
+  {
+    "original_trigger": "invalid update state: paused",
+    "title_ru": "Пауза обновления",
+    "desc_ru": "Недопустимое состояние: на паузе.",
+    "fix_ru": "Совет: Инструмент завис. Нажми Esc или вызови инструмент заново."
+  },
+  {
+    "original_trigger": "Collinear alignment requires a single-surface sheet",
+    "title_ru": "Нужна одиночная поверхность",
+    "desc_ru": "Коллинеарное выравнивание требует одиночной поверхности.",
+    "fix_ru": "Совет: Раздели сшитую поверхность на отдельные листы (Unjoin)."
+  },
+  {
+    "original_trigger": "Some constraints could not be satisfied. Probably the input geometry and boundary constraints are incompatible.",
+    "title_ru": "Невыполнимые ограничения",
+    "desc_ru": "Часть ограничений не может быть удовлетворена из-за конфликта геометрии.",
+    "fix_ru": "Совет: Проверь граничные условия — они противоречат друг другу."
+  },
+  {
+    "original_trigger": "Supplied edges intersect or overlap.",
+    "title_ru": "Пересечение ребер",
+    "desc_ru": "Переданные ребра пересекаются или накладываются.",
+    "fix_ru": "Совет: Объединение (Join) невозможно: ребра перекрываются. Почисти наложения."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'addOnce')",
+    "title_ru": "Внутренняя ошибка (addOnce)",
+    "desc_ru": "Системный сбой интерфейса: чтение 'addOnce' у undefined.",
+    "fix_ru": "Совет: Перезапусти инструмент или сбрось выбор."
+  },
+  {
+    "original_trigger": "Select two vertices",
+    "title_ru": "Bridge Vertex",
+    "desc_ru": "Выдели две вершины.",
+    "fix_ru": "Совет: Перед запуском команды выдели ровно две вершины."
+  },
+  {
+    "original_trigger": "Surface constraints require B-spline surfaces",
+    "title_ru": "Ошибка ограничения поверхности",
+    "desc_ru": "Ограничения по поверхности работают только с B-spline поверхностями.",
+    "fix_ru": "Совет: Перестрой грань в B-spline (Rebuild) или убери ограничение по поверхности."
+  },
+  {
+    "original_trigger": "Boundary cannot be projected onto the support surface",
+    "title_ru": "Ошибка проекции",
+    "desc_ru": "Границу не удается спроецировать на опорную поверхность.",
+    "fix_ru": "Совет: Проверь, что кривая находится над поверхностью и целиком в ее пределах."
+  },
+  {
+    "original_trigger": "Expected one projected curve",
+    "title_ru": "Ошибка проекции",
+    "desc_ru": "Проекция дала больше одной кривой (или ни одной).",
+    "fix_ru": "Совет: Используй одну непрерывную кривую и проверь, что она проецируется на одну грань без разрывов."
+  },
+  {
+    "original_trigger": "Failed to offset the face or the face. Likely causes are self intersection or regions of tight curvature on offset surfaces. provide the geometry for the supplied edges.",
+    "title_ru": "Ошибка Offset Face",
+    "desc_ru": "Не удалось сместить грань. Вероятная причина: самопересечение или слишком крутая кривизна.",
+    "fix_ru": "Совет: Уменьши значение офсета. Если поверхность сложная, ядро просто не может построить математически корректную копию на таком расстоянии."
+  },
+  {
+    "original_trigger": "Given 'position' is not on or lies outside of the parameteric limits of\n the surface.",
+    "title_ru": "Точка вне поверхности",
+    "desc_ru": "Заданная точка лежит за параметрическими границами поверхности.",
+    "fix_ru": "Совет: Указывай точку прямо на грани, а не на ее продолжении или за краем."
+  },
+  {
+    "original_trigger": "An unavailable functionality is called.",
+    "title_ru": "Недоступная функция",
+    "desc_ru": "Ядро получило запрос на функцию, недоступную в этом случае.",
+    "fix_ru": "Совет: Попробуй другой режим или опцию команды, либо упрости исходную геометрию."
+  },
+  {
+    "original_trigger": "'faces' come from general body",
+    "title_ru": "Unjoin Shells",
+    "desc_ru": "Выбранные грани принадлежат общему (немногообразному) телу.",
+    "fix_ru": "Совет: Сначала сделай тело многообразным или выбери грани обычного солида или листа."
+  },
+  {
+    "original_trigger": "Precision is too small or too large",
+    "title_ru": "Dissolve",
+    "desc_ru": "Значение точности вне допустимого диапазона.",
+    "fix_ru": "Совет: Проверь допуск и верни его в разумный диапазон."
+  },
+  {
+    "original_trigger": "Too many items",
+    "title_ru": "Слишком много элементов",
+    "desc_ru": "Слишком много элементов для этой операции.",
+    "fix_ru": "Совет: Уменьши выделение или раздели операцию на несколько шагов."
+  },
+  {
+    "original_trigger": "Maximum call stack size exceeded",
+    "title_ru": "Внутренняя ошибка (переполнение стека)",
+    "desc_ru": "Внутренняя ошибка рекурсии в приложении или моде.",
+    "fix_ru": "Совет: Сохрани работу, отмени последнее действие и повтори. Если повторяется, отключай моды по одному, чтобы найти причину."
+  },
+  {
+    "original_trigger": "The input faces form a closed connected set, i.e., with no\n boundary edges.",
+    "title_ru": "JoinFaces",
+    "desc_ru": "Выбранные грани образуют замкнутый набор без граничных ребер.",
+    "fix_ru": "Совет: Оставь в выделении хотя бы одно открытое ребро или используй операцию для солидов."
+  },
+  {
+    "original_trigger": "Draft requires a planar wire profile",
+    "title_ru": "Draft",
+    "desc_ru": "Для уклона нужен плоский профиль.",
+    "fix_ru": "Совет: Проверь, что профиль лежит в одной плоскости."
+  },
+  {
+    "original_trigger": "Must select either pairs of edges or edges with a common face",
+    "title_ru": "Measure Continuity",
+    "desc_ru": "Выбери пары ребер или ребра с общей гранью.",
+    "fix_ru": "Совет: Выдели два смежных ребра соседних граней."
+  },
+  {
+    "original_trigger": "face UV schema mismatch",
+    "title_ru": "Несовпадение UV",
+    "desc_ru": "UV-параметризация граней не совпадает.",
+    "fix_ru": "Совет: Перестрой одну из граней или выровняй направление их параметризации."
+  },
+  {
+    "original_trigger": "Failed to offset the face or the faces. Likely causes are self intersection or regions of tight curvature on offset surfaces. provide the geometry for the supplied edges.",
+    "title_ru": "Ошибка Offset Face",
+    "desc_ru": "Не удалось сместить грани. Вероятная причина: самопересечение или слишком крутая кривизна.",
+    "fix_ru": "Совет: Уменьши значение офсета. Если поверхность сложная, ядро просто не может построить математически корректную копию на таком расстоянии."
+  },
+  {
+    "original_trigger": "object null is not iterable (cannot read property Symbol(Symbol.iterator))",
+    "title_ru": "Внутренняя ошибка",
+    "desc_ru": "Внутренняя ошибка: вместо списка получен пустой объект (часто из-за потерянного выделения).",
+    "fix_ru": "Совет: Перевыдели объекты и повтори. Если повторяется, проверь недавно включенные моды."
+  },
+  {
+    "original_trigger": "Topology creation fault",
+    "title_ru": "Ошибка топологии",
+    "desc_ru": "Не удалось создать топологию тела.",
+    "fix_ru": "Совет: Проверь исходные кривые или меш на разрывы, дубли и самопересечения."
+  },
+  {
+    "original_trigger": "Body has faults after creation: Self intersecting geometry",
+    "title_ru": "Самопересечение",
+    "desc_ru": "Созданное тело пересекает само себя.",
+    "fix_ru": "Совет: Уменьши параметры операции или исправь исходную геометрию в месте самопересечения."
+  },
+  {
+    "original_trigger": "Body has faults after creation: Face face inconsistency, where there is an intersection between two faces that is not along a shared edge or vertex.",
+    "title_ru": "Пересечение граней",
+    "desc_ru": "В созданном теле грани пересекаются не по общим ребрам или вершинам.",
+    "fix_ru": "Совет: Уменьши значение или упрости геометрию в месте столкновения граней."
+  },
+  {
+    "original_trigger": "The uv position of a point constraint or the uv curve of a curve constraint is invalid.",
+    "title_ru": "Ошибка ограничения",
+    "desc_ru": "UV-позиция точечного ограничения или UV-кривая кривого ограничения недопустима.",
+    "fix_ru": "Совет: Пересоздай ограничение, привязываясь к самой поверхности."
+  },
+  {
+    "original_trigger": "invalid height",
+    "title_ru": "Неверная высота",
+    "desc_ru": "Недопустимое значение высоты.",
+    "fix_ru": "Совет: Введи ненулевую высоту."
+  },
+  {
+    "original_trigger": "Curve deformation requires single-edge reference wires",
+    "title_ru": "Curve Deform",
+    "desc_ru": "Для деформации по кривой нужны опорные кривые из одного ребра.",
+    "fix_ru": "Совет: Объедини или перестрой опорную кривую в один сегмент."
+  },
+  {
+    "original_trigger": "Cannot read properties of undefined (reading 'tag')",
+    "title_ru": "Внутренняя ошибка",
+    "desc_ru": "Внутренняя ошибка: объект потерялся во время операции.",
+    "fix_ru": "Совет: Перевыдели объекты и повтори. Если повторяется, проверь недавно включенные моды."
+  },
+  {
+    "original_trigger": "Edge    range inconsistent with adjacent blended edge",
+    "title_ru": "Ошибка фаски",
+    "desc_ru": "Диапазон ребра не согласуется с соседним скругленным ребром.",
+    "fix_ru": "Совет: Скругляй соседние ребра вместе одной операцией или измени радиус."
+  },
+  {
+    "original_trigger": "Invalid or unsuitable sweep profile",
+    "title_ru": "Ошибка Sweep",
+    "desc_ru": "Профиль для протягивания недопустим или не подходит.",
+    "fix_ru": "Совет: Используй одну плоскую кривую без самопересечений."
+  },
+  {
+    "original_trigger": "failed to find the edges of a trim span",
+    "title_ru": "Trim",
+    "desc_ru": "Не удалось найти ребра, ограничивающие область обрезки.",
+    "fix_ru": "Совет: Проверь, что режущие кривые полностью пересекают область."
+  },
+  {
+    "original_trigger": "Unsuitable profile mappings in 'matches', or incorrect length of 'profile_matches' in",
+    "title_ru": "Ошибка Loft",
+    "desc_ru": "Неверное сопоставление профилей: у профилей разная структура.",
+    "fix_ru": "Совет: Используй профили с одинаковым числом сегментов или поправь точки сопоставления."
+  },
+  {
+    "original_trigger": "invalid commit state: cancelled",
+    "title_ru": "Join Sheets",
+    "desc_ru": "Операция была отменена до применения.",
+    "fix_ru": "Совет: Повтори команду и подтверди ее, не прерывая."
+  },
+  {
+    "original_trigger": "An offset body failed local checking.",
+    "title_ru": "Ошибка офсета",
+    "desc_ru": "Результат офсета не прошел проверку геометрии.",
+    "fix_ru": "Совет: Уменьши расстояние офсета или убери мелкие детали и тугие скругления."
+  },
+  {
+    "original_trigger": "Can't extrude body with non-manifold boundary",
+    "title_ru": "Ошибка Extrude",
+    "desc_ru": "Нельзя выдавить тело с немногообразной границей.",
+    "fix_ru": "Совет: Исправь ребра, где сходятся больше двух граней, или выдавливай отдельные грани."
+  },
+  {
+    "original_trigger": "Cannot trim the whole curve",
+    "title_ru": "Trim",
+    "desc_ru": "Нельзя обрезать кривую целиком.",
+    "fix_ru": "Совет: Кликай только по удаляемому сегменту; хотя бы часть кривой должна остаться."
+  },
+  {
+    "original_trigger": "Фабрика не поддерживает настройку поворота. Подробности в журнале.",
+    "title_ru": "Move Item",
+    "desc_ru": "Операция не поддерживает настройку поворота. Подробности в журнале.",
+    "fix_ru": "Совет: Перемещай без поворота или выполни поворот отдельным шагом."
+  },
+  {
+    "original_trigger": "The profile of curve 9 is ambiguous: other curves in the same plane cross it or lie inside it. Move or delete them, or build the shape with boolean.",
+    "title_ru": "Extrude",
+    "desc_ru": "Профиль кривой неоднозначен: другие кривые в той же плоскости пересекают его или лежат внутри.",
+    "fix_ru": "Совет: Сдвинь или удали лишние кривые либо построй форму через булеву операцию."
+  },
+  {
+    "original_trigger": "A tool positioning vertex on the path is required but not supplied or the axis\n location does not lie in the plane normal\n to the path at the tool positioning vertex.",
+    "title_ru": "Ошибка Sweep",
+    "desc_ru": "Для протягивания нужна вершина позиционирования на пути, либо ось не лежит в плоскости, нормальной к пути.",
+    "fix_ru": "Совет: Поставь профиль перпендикулярно пути в его начальной точке."
+  },
+  {
+    "original_trigger": "Expected one fin",
+    "title_ru": "Extend Sheet",
+    "desc_ru": "Ожидалось одно ребро (fin).",
+    "fix_ru": "Совет: Выдели одно граничное ребро листа."
+  },
+  {
+    "original_trigger": "profiles must have length # or N",
+    "title_ru": "Некорректное число профилей",
+    "desc_ru": "Количество выбранных профилей должно быть равно 1 или N для этой операции.",
+    "fix_ru": "Совет: Выбери один профиль или полный набор согласованных профилей."
+  },
+  {
+    "original_trigger": "PolySpline vertex mismatch",
+    "title_ru": "Несовпадение вершин PolySpline",
+    "desc_ru": "Вершины рёбер или граней PolySpline не согласованы по топологии.",
+    "fix_ru": "Совет: Проверь, что выбраны смежные элементы одного PolySpline-тела с совпадающими углами."
+  },
+  {
+    "original_trigger": "Select all CVs of a polyspline face",
+    "title_ru": "InsetPolyspline: выберите все CV грани",
+    "desc_ru": "Для операции нужно выделить все контрольные точки (CV) одной грани PolySpline.",
+    "fix_ru": "Совет: Переключись в режим выделения граней или выдели все угловые CV нужной грани PolySpline."
+  },
+  {
+    "original_trigger": "Select the two CVs of one polyspline edge",
+    "title_ru": "Loop Cut: выберите две CV одного ребра",
+    "desc_ru": "Для разреза петлёй нужно указать ровно две контрольные точки одного ребра PolySpline.",
+    "fix_ru": "Совет: Выдели обе соседние CV, образующие одно ребро PolySpline, и повтори команду."
+  },
+  {
+    "original_trigger": "Select a polyspline edge shared by two faces",
+    "title_ru": "BevelPolyspline: выберите общее ребро",
+    "desc_ru": "Выбранное ребро PolySpline должно быть общим для двух граней (не граничным).",
+    "fix_ru": "Совет: Выдели внутреннее ребро между двумя гранями PolySpline, а не открытый край."
+  },
+  {
+    "original_trigger": "The offset exceeds the available distance",
+    "title_ru": "Превышено допустимое смещение",
+    "desc_ru": "Дистанция офсета больше доступного запаса геометрии — контур вырождается.",
+    "fix_ru": "Совет: Уменьши величину смещения или проверь узкие углы."
+  },
+  {
+    "original_trigger": "Face has faults after update: Self intersecting geometry",
+    "title_ru": "Самопересечение грани после операции",
+    "desc_ru": "После изменения формы грань стала самопересекающейся.",
+    "fix_ru": "Совет: Уменьши радиус/смещение, поправь форму направляющих или избегай перехлёста рёбер."
+  },
+  {
+    "original_trigger": "dissolve would pinch a face",
+    "title_ru": "Dissolve: защемление грани",
+    "desc_ru": "Удаление выбранного ребра или вершины приведёт к вырождению грани.",
+    "fix_ru": "Совет: Сними выделение с критических рёбер или удали элементы по отдельности."
+  },
+  {
+    "original_trigger": "The sewing algorithm produced an internal error that forced early termination of the operation.",
+    "title_ru": "Ошибка сшивания поверхностей (Join)",
+    "desc_ru": "Внутренняя ошибка алгоритма сшивания: операция принудительно остановлена.",
+    "fix_ru": "Совет: Проверь зазоры, наложения и самопересечения граней; сшивай частями или увеличь допуск."
+  },
+  {
+    "original_trigger": "Faces do not belong to a general body",
+    "title_ru": "Грани не принадлежат общему телу",
+    "desc_ru": "Выбранные грани не входят в состав одного general/sheet тела.",
+    "fix_ru": "Совет: Выдели грани одного тела или сначала объедини поверхности через Join."
+  },
+  {
+    "original_trigger": "Select faces on one polyspline body",
+    "title_ru": "InsetPolyspline: грани из разных тел",
+    "desc_ru": "Для операции нужно выбрать грани, принадлежащие одному телу PolySpline.",
+    "fix_ru": "Совет: Выдели грани только одного PolySpline-тела и повтори операцию."
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "id": "macros-mod",
+  "name": "Macros",
+  "version": "2.6.1",
+  "kind": "mod",
+  "category": "workflow",
+  "author": "PCMC",
+  "icon": "terminal",
+  "media": {
+    "cover": "media/macros-mod/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Macros",
+  "description": {
+    "ru": "Визуальный редактор и интерпретатор сценариев автоматизации с поддержкой клавиш, команд, параметров, переменных, циклов, условий и собственных горячих клавиш.",
+    "en": "Visual automation scenario editor and runner supporting keystrokes, commands, parameters, variables, loops, conditionals, and custom hotkeys."
+  },
+  "longDescription": {
+    "ru": "<p>Инструмент для создания, отладки и запуска пошаговых сценариев автоматизации в Plasticity с хранением в <code>macros.json</code>.</p><h4>Основные возможности</h4><ul><li><strong>Визуальный редактор</strong> — группировка шагов по категориям (<code>INPUT</code>, <code>DATA</code>, <code>LOGIC</code>), перетаскивание шагов, история Undo/Redo (50 шагов), поиск, дублирование и импорт/экспорт в JSON.</li><li><strong>Богатый набор действий</strong> — имитация клавиш, ожидание клика (<code>LMB</code>/<code>MMB</code>/<code>RMB</code>/<code>Any</code>) с HUD-подсказкой модификаторов, безопасная вставка выражений (<code>+ - * / % ^</code>), запуск команд и пресетов <code>CommandHub</code>, чтение и запись параметров <code>Persistent_settings</code>, захват размеров, <code>Select Similar</code> и выравнивание объектов (<code>Align to Object</code>).</li><li><strong>Выравнивание объектов (v2.6.1)</strong> — выделите объект (тело или сплайн), запустите макрос и укажите цель по подсказке; при необходимости макрос спросит грани/рёбра для поворота (<code>XYZ</code> или вокруг <code>X</code>/<code>Y</code>/<code>Z</code>) и масштаб (диалог ввода или по bbox).</li><li><strong>Логика и переменные</strong> — именованные переменные, циклы (до 10 000 итераций), ветвления <code>If / Else / End If</code> по значениям, типу выделения или зажатым модификаторам, задержки и ожидание диалогов.</li><li><strong>Горячие клавиши и мгновенный старт (v2.4.0)</strong> — назначение индивидуального хоткея на любой макрос; клавиши автоматически направляются во вьюпорт (<code>aimKeysAtViewport</code>) без ожидания движения курсора, а <code>Escape</code> или кнопка Stop мгновенно прерывают выполнение.</li><li><strong>Интеграция</strong> — регистрирует макросы как команды <code>command:macro:*</code> в <code>PCMC_Commands</code> и предоставляет API <code>window.PCMC_Macros</code> с событиями <code>pcmc:macro-started</code> и <code>pcmc:macro-finished</code>.</li></ul>",
+    "en": "<p>Visual builder and interpreter for step-by-step automation workflows in Plasticity, persisted in <code>macros.json</code>.</p><h4>Key Features</h4><ul><li><strong>Visual Editor</strong> — actions grouped into <code>INPUT</code>, <code>DATA</code>, and <code>LOGIC</code>, drag-and-drop reordering, 50-step Undo/Redo, search, duplication, and JSON import/export.</li><li><strong>Action Blocks</strong> — key presses, mouse-click waits (<code>LMB</code>/<code>MMB</code>/<code>RMB</code>/<code>Any</code>) with live modifier HUD, safe arithmetic expression pasting (<code>+ - * / % ^</code>), <code>CommandHub</code> commands and presets, <code>Persistent_settings</code> parameter get/set, measure capture, <code>Select Similar</code>, and object alignment (<code>Align to Object</code>).</li><li><strong>Align to Object (v2.6.1)</strong> — select a body or spline, run the macro, and pick the target when prompted; optionally prompts for face/edge rotation (<code>XYZ</code> or around <code>X</code>/<code>Y</code>/<code>Z</code>) and scale (interactive prompt or bbox fit).</li><li><strong>Logic and Variables</strong> — variables, loops (up to 10,000 iterations), <code>If / Else / End If</code> branching by value, selection type, or held modifiers, delays, and dialog waits.</li><li><strong>Hotkeys and Instant Start (v2.4.0)</strong> — bind a custom hotkey to any saved macro; key events are aimed directly at the viewport (<code>aimKeysAtViewport</code>) without waiting for cursor movement, and <code>Escape</code> or Stop aborts playback at any moment.</li><li><strong>Mod Integration</strong> — registers macros as <code>command:macro:*</code> commands in <code>PCMC_Commands</code> and exposes <code>window.PCMC_Macros</code> along with <code>pcmc:macro-started</code> and <code>pcmc:macro-finished</code> events.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core",
+      "pcmc-editor"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "macros.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 272419,
+  "bundle": {
+    "repoPath": "packages/macros-mod/bundle.zip",
+    "size": 65531,
+    "sha256": "e5fda542b9ac6910546dfc0563d0d5c0dde8fcbd2e38b8b7fd3203725394fad5"
+  },
+  "files": [
+    {
+      "path": "@active/Macros/Macros.js",
+      "bundlePath": "_active/Macros/Macros.js",
+      "repoPath": "packages/macros-mod/files/_active/Macros/Macros.js",
+      "size": 250684,
+      "sha256": "786fea10953efcea5198e288d45a799c6b13ac68962fa160390a0f29428b4936"
+    },
+    {
+      "path": "@active/Macros/Macros_info.json",
+      "bundlePath": "_active/Macros/Macros_info.json",
+      "repoPath": "packages/macros-mod/files/_active/Macros/Macros_info.json",
+      "size": 5474,
+      "sha256": "1ad4e07ecd382159df810b053d8da9aca8d2d5562232adddc2ba0333fe767d8f"
+    },
+    {
+      "path": "@localization/Macros_lang_ru.json",
+      "bundlePath": "_localization/Macros_lang_ru.json",
+      "repoPath": "packages/macros-mod/files/_localization/Macros_lang_ru.json",
+      "size": 16261,
+      "sha256": "d32be24dfc223d85f5abb8d97f6c90c59f0a0ed920775c5f8fe273cecdc5ed0c"
+    }
+  ]
+}

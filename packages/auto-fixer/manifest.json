@@ -1,0 +1,65 @@
+{
+  "id": "auto-fixer",
+  "name": "AutoFixer",
+  "version": "2.8.0",
+  "kind": "mod",
+  "category": "workflow",
+  "author": "PCMC Team",
+  "icon": "wrench",
+  "media": {
+    "cover": "media/auto-fixer/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/AutoFixer",
+  "description": {
+    "ru": "Записывает и автоматически применяет исправления параметров команд при появлении ошибок в диалоге или уведомлениях Plasticity.",
+    "en": "Records and automatically replays parameter fixes when errors appear in Plasticity command dialogs or error toasts."
+  },
+  "longDescription": {
+    "ru": "<p>Инструмент автоматического восстановления настроек команд: запоминает ваши корректировки при возникновении ошибки и применяет их при повторном появлении сбоя.</p><h4>Основные возможности</h4><ul><li><strong>Перехват ошибок:</strong> Отслеживает сообщения с ошибками (<code>fail</code>, <code>error</code>, <code>ошибка</code>) в <code>command-log</code> и уведомлениях, предлагая кнопку записи исправления или применяя готовое правило.</li><li><strong>Запись последовательностей:</strong> Фиксирует клики по кнопкам, чекбоксам (<code>input[type='checkbox']</code>, <code>[role='checkbox']</code>) и переключателям (<code>[role='switch']</code>), точно восстанавливая записанное состояние <code>checked</code>.</li><li><strong>Точное сопоставление:</strong> Индексирует элементы активного диалога внутри <code>command-log</code> (<code>scope: 'dialog'</code>), различает дублирующиеся подписи по индексу и игнорирует бейджи ErrorCatcher.</li><li><strong>Управление правилами:</strong> Позволяет удалять сработавшие правила прямо из уведомления об ошибке, изолирует сбои отдельных шагов и поддерживает отладку через <code>window.AutoFixer.setDebug(true)</code>.</li></ul>",
+    "en": "<p>Automated command-recovery helper that records corrective UI clicks when an error occurs and replays them automatically on future failures.</p><h4>Key Features</h4><ul><li><strong>Error Detection:</strong> Monitors error messages (<code>fail</code>, <code>error</code>) inside <code>command-log</code> and toast notifications, displaying a Record Fix button or replaying matching rules.</li><li><strong>Action Recording:</strong> Captures sequences across buttons, checkboxes (<code>input[type='checkbox']</code>, <code>[role='checkbox']</code>), and switches (<code>[role='switch']</code>), restoring the exact recorded <code>checked</code> state.</li><li><strong>Scoped Targeting:</strong> Indexes active command dialog controls inside <code>command-log</code> (<code>scope: 'dialog'</code>), tracks duplicate label indices, and ignores ErrorCatcher counter badges.</li><li><strong>Rule Management:</strong> Delete rules directly from error toasts, isolate per-action failures with <code>CSS.escape</code> selectors, and toggle debug logging via <code>window.AutoFixer.setDebug(true)</code>.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "pcmc_autofixer_rules.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 38382,
+  "files": [
+    {
+      "path": "@active/AutoFixer/AutoFixer.js",
+      "bundlePath": "_active/AutoFixer/AutoFixer.js",
+      "repoPath": "packages/auto-fixer/files/_active/AutoFixer/AutoFixer.js",
+      "size": 34224,
+      "sha256": "0e73cb44f31ccf11bbd475b3d4dd406b865fddeba00aed39e90e66078e20aa34"
+    },
+    {
+      "path": "@active/AutoFixer/AutoFixer_info.json",
+      "bundlePath": "_active/AutoFixer/AutoFixer_info.json",
+      "repoPath": "packages/auto-fixer/files/_active/AutoFixer/AutoFixer_info.json",
+      "size": 3486,
+      "sha256": "cd3d3c03b1695d7b133b882190f2a64fcdf1ad39e28e57801ab08c2a582be610"
+    },
+    {
+      "path": "@localization/AutoFixer_lang_ru.json",
+      "bundlePath": "_localization/AutoFixer_lang_ru.json",
+      "repoPath": "packages/auto-fixer/files/_localization/AutoFixer_lang_ru.json",
+      "size": 672,
+      "sha256": "3a9a1264c7bd6ce77becfe830fec42adf0a85d8fbdd61a6648c9462a6f781987"
+    }
+  ]
+}

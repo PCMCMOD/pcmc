@@ -1,0 +1,155 @@
+{
+  "id": "custom-toolbars",
+  "name": "Custom_Toolbars",
+  "version": "2.2.0",
+  "kind": "mod",
+  "category": "workflow",
+  "author": "PCMC Team",
+  "icon": "Custom_toolbars.svg",
+  "media": {
+    "cover": "media/custom-toolbars/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Custom_Toolbars",
+  "description": {
+    "ru": "Конструктор плавающих панелей инструментов с командами, макросами, пресетами CommandHub, выпадающими группами, привязкой к интерфейсу и скрытыми мини-играми.",
+    "en": "Builder for custom floating toolbars supporting commands, macros, CommandHub presets, dropdown groups, sidebar attachment, and hidden mini-games."
+  },
+  "longDescription": {
+    "ru": "<p>Конструктор пользовательских плавающих панелей на базе движка тулбаров <code>_PCMC_Core</code>, управляемый через нижнюю кнопку или команду <code>command:pcmc-mod:custom-toolbars</code>.</p><h4>Основные возможности</h4><ul><li><strong>Конструктор панелей:</strong> Добавление команд Plasticity, макросов и пресетов из <code>CommandHub</code>, выпадающих групп, текстовых меток, разделителей и пустых ячеек через плавающую панель редактирования.</li><li><strong>Гибкое оформление:</strong> Выбор пресетов стиля (<code>native-glass</code>, <code>solid-dark</code> и др.), размеров кнопок, отступов, числа колонок, дублирование панелей и настройка кнопок по двойному клику.</li><li><strong>Привязка без скачков:</strong> Якорение панелей к краям экрана, левой/правой боковым панелям Plasticity или другим панелям через <code>ToolbarInteract.attachPanel</code> с защитой от циклов и откатом при отмене.</li><li><strong>Скрытые мини-игры:</strong> Семь отложенно загружаемых игр в <code>#games/</code> (<code>snake</code>, <code>arkanoid</code>, <code>tetris</code>, <code>flappy</code>, <code>2048</code>, <code>mario</code>, <code>pvz</code>), активируемых секретной сеткой 10x10 из 99 пустых ячеек и команды.</li></ul>",
+    "en": "<p>User-defined floating toolbar builder powered by <code>_PCMC_Core</code>'s Toolbar Engine, accessible via the manager button or <code>command:pcmc-mod:custom-toolbars</code>.</p><h4>Key Features</h4><ul><li><strong>Toolbar Builder:</strong> Add Plasticity commands, macros, CommandHub presets, dropdown groups, text labels, separators, and spacers via the floating edit bar.</li><li><strong>Visual Customization:</strong> Configure style presets (<code>native-glass</code>, <code>solid-dark</code>, etc.), button size, gaps, column count, duplicate panels, and double-click items to edit their settings.</li><li><strong>Jump-Free Attachment:</strong> Anchor panels to screen edges, Plasticity sidebars, or parent panels via <code>ToolbarInteract.attachPanel</code> with cycle prevention and cancel rollback.</li><li><strong>Easter Egg Mini-Games:</strong> Seven lazy-loaded mini-games in <code>#games/</code> (<code>snake</code>, <code>arkanoid</code>, <code>tetris</code>, <code>flappy</code>, <code>2048</code>, <code>mario</code>, <code>pvz</code>) triggered by a secret 10x10 spacer-and-command grid.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "pcmc_custom_toolbars.json",
+      "pcmc_custom_toolbars_presets.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 279329,
+  "bundle": {
+    "repoPath": "packages/custom-toolbars/bundle.zip",
+    "size": 70621,
+    "sha256": "5a29ecd1d03516140109d8845a05e50ab37d3b262119075457361074fedb614f"
+  },
+  "files": [
+    {
+      "path": "@active/Custom_Toolbars/#games/2048.js",
+      "bundlePath": "_active/Custom_Toolbars/#games/2048.js",
+      "repoPath": "packages/custom-toolbars/files/_active/Custom_Toolbars/#games/2048.js",
+      "size": 17763,
+      "sha256": "73599a6e36eb8299f5e5af131deb026d1192a854fbcd8928a8ebd7ad2284f454"
+    },
+    {
+      "path": "@active/Custom_Toolbars/#games/arkanoid.js",
+      "bundlePath": "_active/Custom_Toolbars/#games/arkanoid.js",
+      "repoPath": "packages/custom-toolbars/files/_active/Custom_Toolbars/#games/arkanoid.js",
+      "size": 14411,
+      "sha256": "61ce681abcb67d352e487e4994f050e40fddd5f452af06fd96c784e1803d3c86"
+    },
+    {
+      "path": "@active/Custom_Toolbars/#games/flappy.js",
+      "bundlePath": "_active/Custom_Toolbars/#games/flappy.js",
+      "repoPath": "packages/custom-toolbars/files/_active/Custom_Toolbars/#games/flappy.js",
+      "size": 12223,
+      "sha256": "19838a28ec5199e45ff7f23f83f22bcdb4764571cc9203486409a60054068945"
+    },
+    {
+      "path": "@active/Custom_Toolbars/#games/mario.js",
+      "bundlePath": "_active/Custom_Toolbars/#games/mario.js",
+      "repoPath": "packages/custom-toolbars/files/_active/Custom_Toolbars/#games/mario.js",
+      "size": 24597,
+      "sha256": "1426b22960645eac8058f9988a806b0d601dcccaa328f80fd3874985dd744cfe"
+    },
+    {
+      "path": "@active/Custom_Toolbars/#games/pvz.js",
+      "bundlePath": "_active/Custom_Toolbars/#games/pvz.js",
+      "repoPath": "packages/custom-toolbars/files/_active/Custom_Toolbars/#games/pvz.js",
+      "size": 40622,
+      "sha256": "e749b85ae12460bfb2687f1553b5b6c1549931167a2374d0746a6e95beed04e9"
+    },
+    {
+      "path": "@active/Custom_Toolbars/#games/snake.js",
+      "bundlePath": "_active/Custom_Toolbars/#games/snake.js",
+      "repoPath": "packages/custom-toolbars/files/_active/Custom_Toolbars/#games/snake.js",
+      "size": 12153,
+      "sha256": "bda417c082d6929940636fe3d610dec1c5761a3f47c60aef5a7823e45ce851b4"
+    },
+    {
+      "path": "@active/Custom_Toolbars/#games/tetris.js",
+      "bundlePath": "_active/Custom_Toolbars/#games/tetris.js",
+      "repoPath": "packages/custom-toolbars/files/_active/Custom_Toolbars/#games/tetris.js",
+      "size": 16280,
+      "sha256": "118a1dfcc8866a1c10cc69731842e076110d4c489d9679fc6932750eab43f783"
+    },
+    {
+      "path": "@active/Custom_Toolbars/#lib/ct_dialogs.js",
+      "bundlePath": "_active/Custom_Toolbars/#lib/ct_dialogs.js",
+      "repoPath": "packages/custom-toolbars/files/_active/Custom_Toolbars/#lib/ct_dialogs.js",
+      "size": 44449,
+      "sha256": "4b9eeae53320703cce6e41268535ad9bea1af73fca28f18b11d4c56e932aea4e"
+    },
+    {
+      "path": "@active/Custom_Toolbars/#lib/ct_manager.js",
+      "bundlePath": "_active/Custom_Toolbars/#lib/ct_manager.js",
+      "repoPath": "packages/custom-toolbars/files/_active/Custom_Toolbars/#lib/ct_manager.js",
+      "size": 39773,
+      "sha256": "4bd22dbbf7d9ccffc34d4cf7b742e79a41636a14ed2fdad71007d50f62daf2b0"
+    },
+    {
+      "path": "@active/Custom_Toolbars/#lib/ct_presets.js",
+      "bundlePath": "_active/Custom_Toolbars/#lib/ct_presets.js",
+      "repoPath": "packages/custom-toolbars/files/_active/Custom_Toolbars/#lib/ct_presets.js",
+      "size": 9187,
+      "sha256": "feb80654f0765f33de5e7a98f98b4719e6adf7fbca9800cadec0ac9e7f57fc97"
+    },
+    {
+      "path": "@active/Custom_Toolbars/#lib/ct_ui.js",
+      "bundlePath": "_active/Custom_Toolbars/#lib/ct_ui.js",
+      "repoPath": "packages/custom-toolbars/files/_active/Custom_Toolbars/#lib/ct_ui.js",
+      "size": 6141,
+      "sha256": "0c1827d34735371376e44382076e1f6b9b696ec4dbfbc7c62939a124546fb952"
+    },
+    {
+      "path": "@active/Custom_Toolbars/custom_toolbars.css",
+      "bundlePath": "_active/Custom_Toolbars/custom_toolbars.css",
+      "repoPath": "packages/custom-toolbars/files/_active/Custom_Toolbars/custom_toolbars.css",
+      "size": 6696,
+      "sha256": "84286fb3a32c0f4fd69c33e6a8965f07ac41028507793cb6324b96b8399f273b"
+    },
+    {
+      "path": "@active/Custom_Toolbars/Custom_Toolbars.js",
+      "bundlePath": "_active/Custom_Toolbars/Custom_Toolbars.js",
+      "repoPath": "packages/custom-toolbars/files/_active/Custom_Toolbars/Custom_Toolbars.js",
+      "size": 22517,
+      "sha256": "8c0c86ce51880c6ed7a9d9118ce481c9fbb508986e2bfab00038b4aa2f49d5d9"
+    },
+    {
+      "path": "@active/Custom_Toolbars/Custom_Toolbars_info.json",
+      "bundlePath": "_active/Custom_Toolbars/Custom_Toolbars_info.json",
+      "repoPath": "packages/custom-toolbars/files/_active/Custom_Toolbars/Custom_Toolbars_info.json",
+      "size": 3600,
+      "sha256": "d3bb153d9c7465d3013a9a1db1f62ccfbed2b786363279874a06ae3c8b5d96fc"
+    },
+    {
+      "path": "@localization/CustomToolbars_lang_ru.json",
+      "bundlePath": "_localization/CustomToolbars_lang_ru.json",
+      "repoPath": "packages/custom-toolbars/files/_localization/CustomToolbars_lang_ru.json",
+      "size": 8917,
+      "sha256": "a36f4be48e3531c0583bca27baa2c1b756131dcf7f7a0ee67047b6a7b16daba0"
+    }
+  ]
+}

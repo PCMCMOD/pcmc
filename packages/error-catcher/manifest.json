@@ -1,0 +1,82 @@
+{
+  "id": "error-catcher",
+  "name": "ErrorCatcher",
+  "version": "3.14.1",
+  "kind": "mod",
+  "category": "workflow",
+  "author": "PCMC",
+  "icon": "bug",
+  "media": {
+    "cover": "media/error-catcher/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/ErrorCatcher",
+  "description": {
+    "ru": "Перехватывает системные ошибки и предупреждения Plasticity, заменяя их на наглядные переведенные уведомления с таймером, счетчиком повторов и локальной базой решений.",
+    "en": "Intercepts Plasticity native errors and warnings, replacing them with persistent translated toast notifications featuring a hover-pausable timer, repeat counter, and local solution database."
+  },
+  "longDescription": {
+    "ru": "<p>Мод перехватывает быстро исчезающие ошибки и предупреждения из <code>command-log</code> Plasticity и выводит их в виде стабильных карточек-уведомлений с переводом и подсказками по исправлению.</p><h4>Основные возможности</h4><ul><li><strong>Локальная база ошибок</strong> — использует файлы <code>errors_ru.json</code> и <code>errors_en.json</code> (349 записей) с приоритетным сопоставлением самого длинного триггера и заменой числовых ID на шаблон <code>#</code>.</li><li><strong>Автозахват новых ошибок</strong> — неизвестные ошибки автоматически добавляются в активную базу как шаблоны для перевода с отложенной атомарной записью на диск.</li><li><strong>Умное позиционирование</strong> — выравнивает колонку уведомлений ровно над видимым окном <code>command-log .w-command-dialog</code> (совместимо с <code>Floating_Outliner</code>), сохраняя позицию до конца сессии.</li><li><strong>Управление и диагностика</strong> — 4-секундный таймер с паузой при наведении курсора, группировка дублей со счетчиком <code>x2</code>/<code>x3</code>, кнопки копирования исходного текста, открытия базы в редакторе и закрытия.</li><li><strong>Интеграция и безопасность</strong> — безопасный вывод через <code>textContent</code>, поддержка горячей перезагрузки и генерация события <code>pcmc:error-caught</code> для <code>AutoFixer</code>.</li></ul>",
+    "en": "<p>Intercepts transient error and warning messages from Plasticity's <code>command-log</code> and displays them as persistent, translated toast cards with troubleshooting hints.</p><h4>Key Features</h4><ul><li><strong>Local Error Database</strong> — loads <code>errors_ru.json</code> and <code>errors_en.json</code> (349 entries) with longest-trigger matching and numeric ID normalization using <code>#</code> wildcards.</li><li><strong>Unknown Error Auto-Capture</strong> — automatically appends unrecognized errors to the active database as translation templates using debounced atomic disk writes.</li><li><strong>Smart Toast Positioning</strong> — aligns the toast column directly above the visible <code>command-log .w-command-dialog</code> (compatible with <code>Floating_Outliner</code>) and keeps the column stable across the session.</li><li><strong>Controls and Grouping</strong> — 4-second auto-dismiss countdown that pauses on hover, duplicate deduplication with an <code>x2</code>/<code>x3</code> counter badge, copy original text button, open database button, and close button.</li><li><strong>Integration and Safety</strong> — XSS-safe <code>textContent</code> rendering, hot-reload disposal support, and dispatches <code>pcmc:error-caught</code> window events for <code>AutoFixer</code>.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 309944,
+  "bundle": {
+    "repoPath": "packages/error-catcher/bundle.zip",
+    "size": 73338,
+    "sha256": "1772d5ed823272d8fd46b0876a604420026185e22c091f00ab1007e962e7655d"
+  },
+  "files": [
+    {
+      "path": "@active/ErrorCatcher/ErrorCatcher.js",
+      "bundlePath": "_active/ErrorCatcher/ErrorCatcher.js",
+      "repoPath": "packages/error-catcher/files/_active/ErrorCatcher/ErrorCatcher.js",
+      "size": 31794,
+      "sha256": "73734ae25e3b865e61d856448e39408fa1a7420c25d915e1588f7068c271a9c2"
+    },
+    {
+      "path": "@active/ErrorCatcher/ErrorCatcher_info.json",
+      "bundlePath": "_active/ErrorCatcher/ErrorCatcher_info.json",
+      "repoPath": "packages/error-catcher/files/_active/ErrorCatcher/ErrorCatcher_info.json",
+      "size": 4129,
+      "sha256": "96110bc547a769699cf7e19050ec08f41d1da40f5466f8076baedec8028d4da8"
+    },
+    {
+      "path": "@active/ErrorCatcher/errors_en.json",
+      "bundlePath": "_active/ErrorCatcher/errors_en.json",
+      "repoPath": "packages/error-catcher/files/_active/ErrorCatcher/errors_en.json",
+      "size": 113060,
+      "sha256": "c95f92ca3e2dbfb91f2fdf3caa0478f28a2a6d5a26d2694930d2d10f665fa234"
+    },
+    {
+      "path": "@active/ErrorCatcher/errors_ru.json",
+      "bundlePath": "_active/ErrorCatcher/errors_ru.json",
+      "repoPath": "packages/error-catcher/files/_active/ErrorCatcher/errors_ru.json",
+      "size": 160331,
+      "sha256": "da61c4958de4ff24af9460f7ab29b1515fa8071e380529c71b3f10987b2f5b12"
+    },
+    {
+      "path": "@localization/ErrorCatcher_lang_ru.json",
+      "bundlePath": "_localization/ErrorCatcher_lang_ru.json",
+      "repoPath": "packages/error-catcher/files/_localization/ErrorCatcher_lang_ru.json",
+      "size": 630,
+      "sha256": "291f0ad5f3bc0ca0bd0c8a82f7cf2e8cc4353ba8817af046aeb6fd99a6e06a88"
+    }
+  ]
+}

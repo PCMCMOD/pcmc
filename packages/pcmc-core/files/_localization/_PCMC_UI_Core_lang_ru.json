@@ -1,0 +1,17 @@
+{
+    "lbl_search": "Поиск...",
+    "lbl_color": "Цвет",
+    "lbl_custom_glass": "Кастомное стекло",
+    "lbl_opacity": "Непрозрачность",
+    "lbl_blur": "Размытие (px)",
+    "lbl_gradient": "Градиент",
+    "lbl_cancel": "Отмена",
+    "lbl_ok": "ОК",
+    "lbl_close": "Закрыть",
+    "lbl_text": "Текст",
+    "lbl_remove_btn": "Удалить",
+    "lbl_add_command_to_group": "Добавить команду в группу",
+    "lbl_group": "Группа",
+    "lbl_double_click_expand_tip": "Дважды кликните, чтобы развернуть панель",
+    "lbl_double_click_collapse_tip": "Дважды кликните, чтобы свернуть панель"
+}

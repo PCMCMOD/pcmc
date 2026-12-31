@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Редактор хранилища (LocalStorage Viewer)",
+    "en": "Registry & Storage Viewer"
+  },
+  "author": "PCMC",
+  "version": "1.0.0",
+  "summary": {
+    "ru": "Удобный просмотрщик и редактор ключей localStorage приложения, а также JSON-файлов в папках Storage и Cache модов.",
+    "en": "Built-in viewer and inline editor for application localStorage keys as well as mod Storage and Cache files."
+  },
+  "description": {
+    "ru": "<p>Добавляет перетаскиваемое окно редактора реестра настроек для диагностики, правки и очистки данных Plasticity и модификаций PCMC.</p><h4>Основные возможности</h4><ul><li><strong>Три вкладки данных</strong> — просмотр и управление записями <code>App Storage</code> (<code>localStorage</code>), файлами из <code>Mods Storage</code> (<code>api.env.storage</code>) и <code>Mods Cache</code> (<code>api.env.cache</code>).</li><li><strong>Встроенное редактирование</strong> — построчное редактирование значений (с блокировкой всплытия клавиш, чтобы не срабатывали шорткаты сцены) и удаление ключей с подтверждением.</li><li><strong>Работа с файлами</strong> — раскрывающиеся спойлеры для JSON-файлов по каждому ключу, поддержка редактирования обычного текста и кнопка открытия файла во внешнем редакторе ОС (<code>shell.openPath</code>).</li></ul>",
+    "en": "<p>Provides a draggable Registry Editor window for inspecting, editing, and cleaning up Plasticity and PCMC mod data.</p><h4>Key Features</h4><ul><li><strong>Three Storage Scopes</strong> — browse and manage <code>App Storage</code> (<code>localStorage</code>), <code>Mods Storage</code> (<code>api.env.storage</code>), and <code>Mods Cache</code> (<code>api.env.cache</code>).</li><li><strong>Inline Editing and Deletion</strong> — edit values directly in a multiline field (blocking key propagation so viewport shortcuts do not trigger) or delete entries with confirmation dialogs.</li><li><strong>File Inspection</strong> — expands JSON files as collapsible key-value spoilers, supports raw non-JSON text editing, and includes an Open in External Editor button (<code>shell.openPath</code>).</li></ul>"
+  }
+}

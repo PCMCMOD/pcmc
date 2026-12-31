@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Расширенный шейдер (AdvancedShader)",
+    "en": "AdvancedShader"
+  },
+  "author": "PCMC Team",
+  "version": "1.3.1",
+  "summary": {
+    "ru": "Настройка цветов лицевых и обратных граней в режиме faceDirection и смешивание в реальном времени с любым шейдером или маткапом галереи.",
+    "en": "Customizes front and back face colors in faceDirection mode and blends any gallery shader or matcap in real time."
+  },
+  "description": {
+    "ru": "<p>Расширяет раздел параметров материала (Material Options) в режиме шейдера <code>faceDirection</code>, позволяя точно настраивать визуализацию нормалей и комбинировать материалы.</p><h4>Основные возможности</h4><ul><li><strong>Цвета лицевых и обратных граней:</strong> Палитры <code>PCMC_UI.createColorPicker</code> для <code>frontColor</code> и <code>backColor</code> с поддержкой 3- и 6-значного hex и двусторонней окраской через <code>gl_FrontFacing</code>.</li><li><strong>Смешивание шейдеров и маткапов:</strong> Выбор любого процедурного шейдера или маткапа из галереи Plasticity и наложение с 14 режимами смешивания (<code>Normal</code>, <code>Multiply</code>, <code>Screen</code>, <code>Overlay</code>, <code>Add</code>, <code>Subtract</code>, <code>Difference</code>, <code>Darken</code>, <code>Lighten</code>, <code>Color Dodge</code>, <code>Color Burn</code>, <code>Hard Light</code>, <code>Soft Light</code>, <code>Exclusion</code>) и силой 0–100%.</li><li><strong>Безопасный рендер-пайплайн:</strong> Подменяет материал только на время нативного прохода рендера через <code>PCMC_Editor.nativeThree</code>, восстанавливает исходный материал и отключает сбойные шейдеры без ошибок в каждом кадре.</li><li><strong>Сохранение настроек:</strong> Сбрасывает смешивание кнопкой <code>RESET</code> и сохраняет параметры с задержкой 300 мс в <code>Mods_data/Storage/advanced_shader_settings.json</code>.</li></ul>",
+    "en": "<p>Extends the Material Options section while Plasticity's <code>faceDirection</code> shader mode is active, enabling custom orientation colors and shader compositing.</p><h4>Key Features</h4><ul><li><strong>Front and Back Face Colors:</strong> <code>PCMC_UI.createColorPicker</code> controls for <code>frontColor</code> and <code>backColor</code> (3- and 6-digit hex) with double-sided rasterization via <code>gl_FrontFacing</code>.</li><li><strong>Shader and Matcap Blending:</strong> Combines face-direction colors with any gallery procedural shader or matcap using 14 GLSL blend modes (<code>Normal</code>, <code>Multiply</code>, <code>Screen</code>, <code>Overlay</code>, <code>Add</code>, <code>Subtract</code>, <code>Difference</code>, <code>Darken</code>, <code>Lighten</code>, <code>Color Dodge</code>, <code>Color Burn</code>, <code>Hard Light</code>, <code>Soft Light</code>, <code>Exclusion</code>) and a 0–100% strength slider.</li><li><strong>Non-Intrusive Render Pass:</strong> Applies the composite strictly inside Plasticity's native render pass via <code>PCMC_Editor.nativeThree</code> and safely disables materials that fail to compile.</li><li><strong>Persistence:</strong> Includes a <code>RESET</code> button and debounced (300 ms) persistence to <code>Mods_data/Storage/advanced_shader_settings.json</code>.</li></ul>"
+  }
+}

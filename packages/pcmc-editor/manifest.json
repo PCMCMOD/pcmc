@@ -1,0 +1,169 @@
+{
+  "id": "pcmc-editor",
+  "name": "_PCMC_Editor",
+  "version": "2.2.4",
+  "kind": "core",
+  "category": "core",
+  "author": "Community",
+  "icon": "Inspector_ui_logo.svg",
+  "media": {
+    "cover": "media/pcmc-editor/cover.svg"
+  },
+  "core": true,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/_PCMC_Editor",
+  "disabledFiles": [
+    "@active/_PCMC_Editor/inspector_ui.js"
+  ],
+  "description": {
+    "en": "Native Plasticity scene, Three.js viewport, database, geometry, and modifier stack bridge.",
+    "ru": "Мост к сцене Plasticity, Three.js вьюпорту, базе геометрии и стеку модификаторов."
+  },
+  "longDescription": {
+    "ru": "<p>Низкоуровневый модульный мост (<code>window.PCMC_Editor</code>), обеспечивающий безопасный доступ модов к внутренним подсистемам Plasticity, ядру Parasolid (PK) и сцене вьюпорта.</p><h4>Основные возможности</h4><ul><li><strong>Модульная архитектура:</strong> Оркестратор <code>_PCMC_Editor_Bridge.js</code> с подключением модулей через <code>mount()</code>/<code>postInit</code> и сигнализацией готовности <code>Bridge.ready</code> и <code>pcmc:editor-ready</code>.</li><li><strong>Нативный Three.js рендеринг:</strong> Модуль <code>pcmc_editor_native_threejs.js</code> с pre-render и post-render каналами (<code>phase: 'post'</code>), аппаратным Z-буфером, захватом маткапов и подавлением временных граней.</li><li><strong>2D-оверлей движок:</strong> Zero-allocation рендеринг поверх 3D-вьюпорта (<code>canvasStatic</code> и <code>canvasDynamic</code>) с управлением жизненным циклом.</li><li><strong>База, геометрия и выделение:</strong> Доступ к телам, мешам, пустышкам и подгеометрии (<code>lookupItemById</code>, <code>getAllMeshes</code>, <code>getSelectedMeshes</code>), структуре аутлайнера и параметрам камеры/теней.</li><li><strong>Выполнение команд и модификаторы:</strong> Программный запуск команд (<code>execWithArgs</code>), точное построение геометрии без UI-пикера и единое хранилище модификаторов в <code>Mods_data/Storage/pcmc_modifiers.json</code>.</li></ul>",
+    "en": "<p>Low-level modular bridge (<code>window.PCMC_Editor</code>) providing mods with unified access to Plasticity's internal subsystems, Parasolid (PK) kernel data, and viewport scene.</p><h4>Key Features</h4><ul><li><strong>Modular Architecture:</strong> Orchestrator in <code>_PCMC_Editor_Bridge.js</code> supporting <code>mount()</code>/<code>postInit</code> lifecycle hooks and readiness signaling via <code>Bridge.ready</code> and <code>pcmc:editor-ready</code>.</li><li><strong>Native Three.js Pipeline:</strong> <code>pcmc_editor_native_threejs.js</code> provides pre-render and post-render (<code>phase: 'post'</code>) channels with hardware Z-buffer integration, matcap lookup, and temporary face suppression.</li><li><strong>2D Overlay Engine:</strong> Zero-allocation 2D canvas rendering over the 3D viewport (<code>canvasStatic</code> and <code>canvasDynamic</code>) with clean listener disposal.</li><li><strong>Database, Geometry and Selection:</strong> Lookup for bodies, meshes, empties, and sub-geometry (<code>lookupItemById</code>, <code>getAllMeshes</code>, <code>getSelectedMeshes</code>), outliner hierarchy, and camera/shadow controls.</li><li><strong>Command Execution and Modifiers:</strong> Programmatic command execution (<code>execWithArgs</code>), precise coordinate geometry helpers, and unified modifier storage in <code>Mods_data/Storage/pcmc_modifiers.json</code>.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core"
+    ]
+  },
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "pcmc_modifiers.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 351103,
+  "bundle": {
+    "repoPath": "packages/pcmc-editor/bundle.zip",
+    "size": 74474,
+    "sha256": "f3e13456649efc879a34b8cce848be791fdb691aed37d5be6e05c63e7c0b2a87"
+  },
+  "files": [
+    {
+      "path": "@active/_PCMC_Editor/inspector_ui.js",
+      "bundlePath": "_active/_PCMC_Editor/inspector_ui.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/inspector_ui.js",
+      "size": 84082,
+      "sha256": "f58776e170c1774b859b9ac49e47bb12c0bbbb2500c854ccd6dfd400666d8ce5"
+    },
+    {
+      "path": "@active/_PCMC_Editor/pcmc_editor_commands.js",
+      "bundlePath": "_active/_PCMC_Editor/pcmc_editor_commands.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/pcmc_editor_commands.js",
+      "size": 4417,
+      "sha256": "0de1b2d099e59cc743900e22565aced306dc87f959c1edab6312f25eb833cce9"
+    },
+    {
+      "path": "@active/_PCMC_Editor/pcmc_editor_compatibility.js",
+      "bundlePath": "_active/_PCMC_Editor/pcmc_editor_compatibility.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/pcmc_editor_compatibility.js",
+      "size": 2985,
+      "sha256": "9a13bc41df11356c9cb6849bac3ba38920b633598672b6339785607069b661e3"
+    },
+    {
+      "path": "@active/_PCMC_Editor/pcmc_editor_database.js",
+      "bundlePath": "_active/_PCMC_Editor/pcmc_editor_database.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/pcmc_editor_database.js",
+      "size": 12682,
+      "sha256": "88e69b487f992247161f2db1eaf77a2d455d125524ccd3efd8c06058c5db90ae"
+    },
+    {
+      "path": "@active/_PCMC_Editor/pcmc_editor_exec.js",
+      "bundlePath": "_active/_PCMC_Editor/pcmc_editor_exec.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/pcmc_editor_exec.js",
+      "size": 17809,
+      "sha256": "e360f9d0332d5f3741b5698dd397cdda3719ee3f88a9b42a8f908b6016626e19"
+    },
+    {
+      "path": "@active/_PCMC_Editor/pcmc_editor_geometry.js",
+      "bundlePath": "_active/_PCMC_Editor/pcmc_editor_geometry.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/pcmc_editor_geometry.js",
+      "size": 55910,
+      "sha256": "fb4b854719cd2d9962098e26c8fa60ccc13834c3cb52ed565fff399ec3b9e905"
+    },
+    {
+      "path": "@active/_PCMC_Editor/pcmc_editor_modifiers.js",
+      "bundlePath": "_active/_PCMC_Editor/pcmc_editor_modifiers.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/pcmc_editor_modifiers.js",
+      "size": 31052,
+      "sha256": "9915b4ee28417a6d70779501c56a7fa1ed420055257bdbda76f8c6f116dde435"
+    },
+    {
+      "path": "@active/_PCMC_Editor/pcmc_editor_native_threejs.js",
+      "bundlePath": "_active/_PCMC_Editor/pcmc_editor_native_threejs.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/pcmc_editor_native_threejs.js",
+      "size": 37398,
+      "sha256": "1f98e0aafbf2db8cfd954b29c45f254590b89899cb30b2afd1730478967c8639"
+    },
+    {
+      "path": "@active/_PCMC_Editor/pcmc_editor_outliner.js",
+      "bundlePath": "_active/_PCMC_Editor/pcmc_editor_outliner.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/pcmc_editor_outliner.js",
+      "size": 3881,
+      "sha256": "0ff020e04e0860e6d7e04835f5f1ba7193c1be85f60ff62bc816242bfb4e70e2"
+    },
+    {
+      "path": "@active/_PCMC_Editor/pcmc_editor_overlay.js",
+      "bundlePath": "_active/_PCMC_Editor/pcmc_editor_overlay.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/pcmc_editor_overlay.js",
+      "size": 39618,
+      "sha256": "5e6c5a0dfc6cf63fbf9b170b9015130f6bc7b4679c213d5c8889e85e616534a7"
+    },
+    {
+      "path": "@active/_PCMC_Editor/pcmc_editor_precise.js",
+      "bundlePath": "_active/_PCMC_Editor/pcmc_editor_precise.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/pcmc_editor_precise.js",
+      "size": 5544,
+      "sha256": "fcb0e82928ff0594723540d03f23d8c13ef524276caf85987b91c485de0962bd"
+    },
+    {
+      "path": "@active/_PCMC_Editor/pcmc_editor_scene.js",
+      "bundlePath": "_active/_PCMC_Editor/pcmc_editor_scene.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/pcmc_editor_scene.js",
+      "size": 1905,
+      "sha256": "97e0bb62c483e2e8657d85313a8b582bfad08faee0baf0efd9cdf61d29d38243"
+    },
+    {
+      "path": "@active/_PCMC_Editor/pcmc_editor_selection.js",
+      "bundlePath": "_active/_PCMC_Editor/pcmc_editor_selection.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/pcmc_editor_selection.js",
+      "size": 22177,
+      "sha256": "948cb261c4b5899f2aaeccf045cb8a3d1c5bdfc87aca557ce27ac153e7d62ed1"
+    },
+    {
+      "path": "@active/_PCMC_Editor/pcmc_editor_viewport.js",
+      "bundlePath": "_active/_PCMC_Editor/pcmc_editor_viewport.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/pcmc_editor_viewport.js",
+      "size": 7169,
+      "sha256": "9a8b3303d6c044c25938c804f4f83c79022d6414ed176e954a3c39c73ad937c0"
+    },
+    {
+      "path": "@active/_PCMC_Editor/_PCMC_Editor_Bridge.js",
+      "bundlePath": "_active/_PCMC_Editor/_PCMC_Editor_Bridge.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/_PCMC_Editor_Bridge.js",
+      "size": 12787,
+      "sha256": "53d608a309a2758b32e4c1f9bf960ea5a3399896b432c1a3adcb8ee0d776249d"
+    },
+    {
+      "path": "@active/_PCMC_Editor/_PCMC_Editor_info.json",
+      "bundlePath": "_active/_PCMC_Editor/_PCMC_Editor_info.json",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/_PCMC_Editor_info.json",
+      "size": 4004,
+      "sha256": "140adaa11827f6fdc2741dd13d7de040114d0fee43afc4c96b1a04a1e558da8d"
+    },
+    {
+      "path": "@active/_PCMC_Editor/_pcmc_editor_utils.js",
+      "bundlePath": "_active/_PCMC_Editor/_pcmc_editor_utils.js",
+      "repoPath": "packages/pcmc-editor/files/_active/_PCMC_Editor/_pcmc_editor_utils.js",
+      "size": 7683,
+      "sha256": "8c3006d35406809b4ebd9cea99b1b4ef181aaa3df526686e604487648916ab63"
+    }
+  ]
+}

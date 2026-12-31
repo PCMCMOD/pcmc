@@ -1,0 +1,246 @@
+/* Custom Toolbars - Editor & UI Specific Styles */
+
+/* Floating Edit Bar */
+.custom-toolbar-floating-bar {
+    position: fixed;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    background: rgb(var(--neutral-800-rgb, 30 30 30) / var(--pcmc-bg-opacity, 0.95));
+    backdrop-filter: blur(var(--pcmc-blur, 10px));
+    -webkit-backdrop-filter: blur(var(--pcmc-blur, 10px));
+    border: 1px solid rgb(var(--accent-500));
+    padding: 6px;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+    z-index: 100000;
+    white-space: nowrap;
+    align-items: center;
+}
+
+.custom-toolbar-floating-btn {
+    background: rgb(var(--neutral-700-rgb, var(--neutral-700)) / var(--pcmc-neutral-700-opacity, 1));
+    border: 1px solid rgb(var(--neutral-600));
+    color: rgb(var(--neutral-200));
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    gap: 6px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.custom-toolbar-floating-btn svg,
+.pcmc-icon-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+.custom-toolbar-floating-btn:hover {
+    background: rgb(var(--neutral-600-rgb, var(--neutral-600)) / calc(var(--pcmc-neutral-600-opacity, 1) * 0.7));
+    color: white;
+    transform: translateY(-1px) scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.custom-toolbar-floating-btn:active {
+    transform: translateY(0) scale(0.95);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.custom-toolbar-floating-btn.primary {
+    background: rgb(var(--accent-500) / 0.2);
+    border-color: rgb(var(--accent-500));
+    color: rgb(var(--accent-300));
+}
+
+.custom-toolbar-floating-btn.primary:hover {
+    background: rgb(var(--accent-500));
+    color: white;
+}
+
+/* Edit Mode Highlighting */
+.custom-toolbar-panel.is-editing .custom-toolbar-panel-bg {
+    border: 1px solid rgb(var(--accent-500)) !important;
+    box-shadow: 0 0 0 1px rgb(var(--accent-500)), 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Settings Dialog Controls */
+.pcmc-window details summary::-webkit-details-marker { display: none; }
+.pcmc-window .pcmc-slider {
+    -webkit-appearance: none;
+    background: transparent;
+    margin: 0;
+}
+.pcmc-window .pcmc-slider::-webkit-slider-runnable-track {
+    height: 4px;
+    background: rgb(var(--neutral-600));
+    border-radius: 2px;
+}
+.pcmc-window .pcmc-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    background: rgb(var(--accent-500));
+    margin-top: -4px;
+    cursor: pointer;
+}
+.pcmc-window .pcmc-slider:focus { outline: none; }
+.pcmc-window input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+.pcmc-window input[type="color"]::-webkit-color-swatch {
+    border: none;
+    border-radius: 4px;
+}
+
+/* Manager button. Position is exposed as variables so a theme or layout mod can move it. */
+#custom-toolbars-button {
+    position: absolute;
+    right: var(--pcmc-ct-button-right, 156px);
+    bottom: var(--pcmc-ct-button-bottom, 4px);
+    z-index: 9995;
+    background: rgb(var(--neutral-800) / var(--pcmc-bg-opacity, 1));
+    border: 1px solid rgb(var(--neutral-600) / var(--pcmc-neutral-600-opacity, 1));
+    border-radius: 4px;
+    min-width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: rgb(var(--neutral-400));
+    cursor: pointer;
+    transition: all 0.2s;
+}
+#custom-toolbars-button:hover {
+    background: rgb(var(--neutral-700) / var(--pcmc-neutral-700-opacity, 1));
+    color: rgb(var(--neutral-50));
+    border-color: rgb(var(--neutral-500) / var(--pcmc-neutral-500-opacity, 1));
+}
+#custom-toolbars-button .pcmc-icon-mask,
+#custom-toolbars-button svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Visibility Presets Bar & Dialog */
+.ct-preset-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    border: 1px solid rgb(var(--neutral-700-rgb, var(--neutral-700)) / var(--pcmc-neutral-700-opacity, 1));
+    background: rgb(var(--neutral-900-rgb, var(--neutral-900)) / 0.45);
+}
+.ct-preset-select {
+    flex: 1;
+    min-width: 110px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgb(var(--neutral-100));
+    font-size: 12px;
+    cursor: pointer;
+    outline: none;
+}
+.ct-preset-select option {
+    background: rgb(var(--neutral-800));
+    color: rgb(var(--neutral-100));
+}
+.ct-preset-new-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgb(var(--accent-300, 110 231 183));
+    background: rgb(var(--accent-500) / 0.14);
+    border: 1px solid rgb(var(--accent-500) / 0.35);
+    cursor: pointer;
+    white-space: nowrap;
+}
+.ct-preset-new-btn:hover {
+    color: rgb(var(--neutral-100));
+    background: rgb(var(--accent-500) / 0.28);
+    border-color: rgb(var(--accent-500) / 0.6);
+}
+.ct-preset-new-btn svg {
+    width: 12px;
+    height: 12px;
+}
+.ct-preset-btn {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 4px;
+    color: rgb(var(--neutral-400));
+}
+.ct-preset-btn:hover:not(:disabled) {
+    color: rgb(var(--neutral-100));
+    background: rgb(var(--neutral-100) / 0.08);
+}
+.ct-preset-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+.ct-preset-btn.is-dirty {
+    color: rgb(var(--accent-500));
+}
+.ct-preset-btn-danger {
+    color: rgb(var(--danger-500, 239 68 68));
+}
+.ct-preset-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 6px 0 16px;
+}
+.ct-preset-input {
+    width: 100%;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid rgb(var(--neutral-600));
+    background: rgb(var(--neutral-900) / 0.7);
+    color: rgb(var(--neutral-100));
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+}
+.ct-preset-input:focus {
+    border-color: rgb(var(--accent-500));
+}
+.ct-preset-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgb(var(--neutral-200));
+    cursor: pointer;
+}
+.ct-preset-check input {
+    accent-color: rgb(var(--accent-600));
+}
+.ct-preset-hint {
+    font-size: 11px;
+    color: rgb(var(--neutral-400));
+    line-height: 1.4;
+}
+

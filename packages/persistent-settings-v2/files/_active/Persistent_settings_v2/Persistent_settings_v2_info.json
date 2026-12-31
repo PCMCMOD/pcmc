@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Память команд v2",
+    "en": "Persistent Settings v2"
+  },
+  "author": "PCMC",
+  "version": "2.2.1",
+  "summary": {
+    "ru": "Переработанная версия памяти команд с выборочным запоминанием отдельных параметров по клику на заголовок, быстрыми модификаторами Ctrl/Shift и трассировкой поведения.",
+    "en": "Redesigned command memory with per-parameter selection by clicking headings, quick Ctrl/Shift modifiers, dual save modes, and optional behavior tracing."
+  },
+  "description": {
+    "ru": "<p>Развитие Persistent Settings с двумя режимами работы: выборочным сохранением отдельных параметров команды и классическим запоминанием всей карточки с миграцией настроек из v1.</p><h4>Основные возможности</h4><ul><li><strong>Выбор отдельных параметров (v2.0+)</strong> — клик по заголовку параметра включает или отключает его запоминание (<code>selectedControlKeys</code>) с акцентной подсветкой, галочкой и зеленой вспышкой при мгновенном автосохранении изменений.</li><li><strong>Модификаторы Ctrl и Shift</strong> — <code>Ctrl+Click</code> по заголовку сбрасывает параметр к значению на момент открытия команды, а <code>Shift+Click</code> повторно применяет запомненное значение.</li><li><strong>Два режима сохранения (v2.1.0+)</strong> — глобальный переключатель в настройках между режимами «Выбранные параметры» и «Все параметры» (с автоматическим неразрушающим импортом данных v1 в <code>allControls</code>).</li><li><strong>Пресеты и диагностика</strong> — интеграция полных снимков пресетов через публичный API Command Hub, авто-хоткеи, экспорт/импорт и отключаемое логирование поведения в <code>localStorage</code>.</li></ul>",
+    "en": "<p>Next-generation command memory supporting both selective per-parameter persistence and full-command remembering with seamless non-destructive v1 settings migration.</p><h4>Key Features</h4><ul><li><strong>Selective Parameter Tracking (v2.0+)</strong> — clicking any parameter heading toggles persistence (<code>selectedControlKeys</code>) with accent checkmark indicators and green flash feedback on immediate autosave.</li><li><strong>Ctrl and Shift Heading Modifiers</strong> — <code>Ctrl+Click</code> resets a parameter to its initial value captured when the command opened, while <code>Shift+Click</code> reapplies the remembered value.</li><li><strong>Dual Save Modes (v2.1.0+)</strong> — global selector switching between Selected Parameters mode and All Parameters mode (importing legacy v1 full-command data into <code>allControls</code>).</li><li><strong>Presets and Diagnostics</strong> — full snapshot presets integrated via the Command Hub API, custom auto-hotkeys, JSON export/import, and toggleable behavior trace logging in <code>localStorage</code>.</li></ul>"
+  }
+}

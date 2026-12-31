@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Кастомные курсоры",
+    "en": "Custom Cursors"
+  },
+  "author": "PCMC",
+  "version": "7.0",
+  "summary": {
+    "ru": "Замена 12 системных типов курсоров в Plasticity, встроенный настраиваемый векторный курсор (цвет темы, обводка, тень, масштаб) и импорт паков .cur/.png/.svg/.ani.",
+    "en": "Replaces 12 cursor states in Plasticity with a customizable built-in vector cursor (theme accent, stroke, shadow, scale) and .cur/.png/.svg/.ani pack imports."
+  },
+  "description": {
+    "ru": "<p>Менеджер курсоров с плавающей кнопкой запуска, позволяющий заменить стандартные курсоры мыши на встроенный векторный набор или пользовательские паки.</p><h4>Основные возможности</h4><ul><li><strong>Встроенный набор Plasticity Default:</strong> Настройка масштаба (<code>20%–300%</code>), цвета заливки (синхронизация с акцентом темы или свой цвет), толщины/цвета обводки (<code>0–3</code>) и прозрачности тени.</li><li><strong>Поддержка 12 состояний курсора:</strong> Отдельное сопоставление для <code>default</code>, <code>pointer</code>, <code>text</code>, <code>move</code>, <code>crosshair</code>, 4 видов ресайза, <code>not-allowed</code>, <code>help</code> и <code>progress</code>.</li><li><strong>Импорт и редактор паков:</strong> Загрузка папок с курсорами (<code>.cur</code>, <code>.png</code>, <code>.svg</code>, <code>.ani</code>) с автоподбором по именам файлов или <code>_map.json</code>/<code>.inf</code> в <code>Mods_data/Storage/Cursors/</code>, масштабированием и заменой отдельных иконок.</li></ul>",
+    "en": "<p>Cursor pack manager with a floating toggle button to customize Plasticity's mouse pointers using a configurable built-in vector set or imported packs.</p><h4>Key Features</h4><ul><li><strong>Customizable Plasticity Default Pack:</strong> Adjust scale (<code>20%–300%</code>), fill color (synced to Theme Engine accent or custom), stroke color/width (<code>0–3</code>), and drop-shadow opacity.</li><li><strong>12 Cursor Roles:</strong> Maps <code>default</code>, <code>pointer</code>, <code>text</code>, <code>move</code>, <code>crosshair</code>, 4 resize axes, <code>not-allowed</code>, <code>help</code>, and <code>progress</code> cursors.</li><li><strong>Pack Import and Editor:</strong> Import cursor folders (<code>.cur</code>, <code>.png</code>, <code>.svg</code>, <code>.ani</code>) with automatic filename/<code>_map.json</code> matching into <code>Mods_data/Storage/Cursors/</code>, scale packs, and swap individual slots.</li></ul>"
+  }
+}

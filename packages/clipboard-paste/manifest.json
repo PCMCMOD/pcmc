@@ -1,0 +1,44 @@
+{
+  "id": "clipboard-paste",
+  "name": "Clipboard-paste",
+  "version": "1.1.0",
+  "kind": "mod",
+  "category": "workflow",
+  "author": "PCMC",
+  "icon": "clipboard",
+  "media": {
+    "cover": "media/clipboard-paste/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "description": {
+    "ru": "Вставляет изображения из буфера обмена напрямую в 3D-сцену Plasticity по нажатию Ctrl+Shift+Alt+V.",
+    "en": "Pastes images from the system clipboard directly into the Plasticity 3D scene via Ctrl+Shift+Alt+V."
+  },
+  "longDescription": {
+    "ru": "<p>Позволяет мгновенно импортировать скриншот, картинку или путь к файлу из буфера обмена в рабочую сцену Plasticity без сохранения на диск вручную.</p><h4>Возможности</h4><ul><li><strong>Горячая клавиша:</strong> Работает строго по сочетанию <code>Ctrl+Shift+Alt+V</code> (<code>Cmd+Shift+Alt+V</code> на macOS), игнорируя текстовые поля ввода, списки и Shadow DOM.</li><li><strong>Источники буфера:</strong> Поддерживает нативные источники Electron (файлы проводника <code>FileNameW</code>, <code>clipboard.readImage</code>, пути к файлам и <code>data:image/*;base64</code> URI из текста и HTML) с откатом к Web Clipboard API.</li><li><strong>Совместимость с Plasticity Beta:</strong> Изолированный патч <code>electron.webUtils.getPathForFile</code> (через <code>WeakMap</code> только для своих объектов <code>File</code>), однократный <code>drop</code> на активный вьюпорт, безопасное автоподтверждение диалога импорта и очистка временных файлов из <code>os.tmpdir()</code>.</li><li><strong>Поддерживаемые форматы и локализация:</strong> PNG, JPG/JPEG, WebP, BMP, TGA и EXR; встроенные языки RU/EN и работа без <code>_PCMC_Core</code> (с уведомлениями через <code>PCMC_UI.showToast</code>, если ядро загружено).</li></ul>",
+    "en": "<p>Imports screenshots, clipboard images, or copied image file paths directly into the Plasticity viewport without manual saving.</p><h4>Features</h4><ul><li><strong>Dedicated Hotkey:</strong> Triggered strictly by <code>Ctrl+Shift+Alt+V</code> (<code>Cmd+Shift+Alt+V</code> on macOS) and safely ignored inside text inputs, selects, and Shadow DOM controls.</li><li><strong>Clipboard Sources:</strong> Checks synchronous Electron sources first (Explorer <code>FileNameW</code>, <code>clipboard.readImage</code>, local paths, and <code>data:image/*;base64</code> URIs in text or HTML) with Web Clipboard API fallback.</li><li><strong>Plasticity Beta Support:</strong> Scoped <code>electron.webUtils.getPathForFile</code> patch (via <code>WeakMap</code> for this mod's synthetic <code>File</code> objects only), single viewport <code>drop</code> dispatch, bounded import-dialog auto-confirm, and cleanup of temp files in <code>os.tmpdir()</code>.</li><li><strong>Supported Formats &amp; Localization:</strong> PNG, JPG/JPEG, WebP, BMP, TGA, and EXR; built-in EN/RU messages and standalone operation (uses <code>PCMC_UI.showToast</code> when <code>_PCMC_Core</code> is loaded).</li></ul>"
+  },
+  "requires": {},
+  "recommends": [
+    "pcmc-core"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 26783,
+  "files": [
+    {
+      "path": "@active/Clipboard-paste.js",
+      "bundlePath": "_active/Clipboard-paste.js",
+      "repoPath": "packages/clipboard-paste/files/_active/Clipboard-paste.js",
+      "size": 26783,
+      "sha256": "c8939cbdbab065bbe80ff2d53443c7b595e34eb1bdd0a9e66852699083bca4df"
+    }
+  ]
+}

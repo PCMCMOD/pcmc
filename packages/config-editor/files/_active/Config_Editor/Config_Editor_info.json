@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Редактор конфига",
+    "en": "Config Editor"
+  },
+  "author": "PCMC",
+  "version": "1.3.2",
+  "summary": {
+    "ru": "Визуальный редактор keymap.json и settings.json в формате JSON5 с мастером блокировки клавиш, проверкой конфликтов, автокомплитом команд и атомарными бэкапами.",
+    "en": "Visual JSON5 editor for Plasticity's keymap.json and settings.json featuring a Block Keys wizard, command autocomplete, directive controls, and atomic backups."
+  },
+  "description": {
+    "ru": "<p>Самостоятельный визуальный редактор конфигурационных файлов Plasticity (<code>keymap.json</code> и <code>settings.json</code>), открывающийся по кнопке в правом нижнем углу экрана.</p><h4>Основные возможности</h4><ul><li><strong>Редактор Keymap:</strong> Понятные заголовки контекстов с переключением на сырой селектор, выбор действия (команда, <code>unset!</code>, <code>abort!</code>, <code>native!</code>), автокомплит и навигация стрелками/<code>Enter</code>/<code>Esc</code>.</li><li><strong>Мастер блокировки клавиш:</strong> Отдельное боковое окно для массовой блокировки команд (<code>abort!</code>/<code>unset!</code>) с поиском по 187+ известным командам и записью сочетаний даже при возврате фокуса во вьюпорт (<code>Esc</code> завершает запись или закрывает окно).</li><li><strong>Редактор Settings:</strong> Редактирование чисел, переключателей, строк и массивов (включая <code>CommandPalette.favorites</code> с выбором команд).</li><li><strong>Безопасность данных:</strong> Встроенный JSON5-парсер без <code>eval</code>, блокировка сохранения нечитаемых файлов, предупреждение о дублях и внешних изменениях на диске, запрос подтверждения несохраненных правок и ротация бэкапов в <code>config/v2/pcmc-backups/</code>.</li></ul>",
+    "en": "<p>Standalone visual editor for Plasticity's <code>keymap.json</code> and <code>settings.json</code> files, accessible via the bottom-right launcher button.</p><h4>Key Features</h4><ul><li><strong>Keymap Editor:</strong> Human-readable context headers with raw selector toggle, per-binding action selector (command, <code>unset!</code>, <code>abort!</code>, <code>native!</code>), command autocomplete, and keyboard navigation (Arrows, <code>Enter</code>, <code>Esc</code>).</li><li><strong>Block Keys Wizard:</strong> Side tool window for bulk-disabling shortcuts (<code>abort!</code>/<code>unset!</code>) across 187+ known commands, capturing key combinations in capture phase even when Plasticity steals focus (<code>Esc</code> stops recording or closes).</li><li><strong>Settings Editor:</strong> Edits numeric, boolean, string, and array settings (including <code>CommandPalette.favorites</code> with command picker).</li><li><strong>Data Safety:</strong> Built-in <code>__proto__</code>-safe JSON5 parser/writer without <code>eval</code>, unreadable file protection, duplicate/disk-change warnings, unsaved-edits confirmation, and rotating backups in <code>config/v2/pcmc-backups/</code>.</li></ul>"
+  }
+}

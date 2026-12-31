@@ -1,0 +1,58 @@
+{
+  "id": "plasticity-autosave-manager",
+  "name": "Plasticity_AutosaveManager_allpc",
+  "version": "1.1.1",
+  "kind": "mod",
+  "category": "workflow",
+  "author": "PCMC",
+  "icon": "save",
+  "media": {
+    "cover": "media/plasticity-autosave-manager/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "description": {
+    "ru": "Поиск, фильтрация и безопасная очистка файлов автосохранений и резервных копий Plasticity по всему ПК.",
+    "en": "Scans, filters, and safely cleans up Plasticity autosave and backup files across selected folders or the whole PC."
+  },
+  "longDescription": {
+    "ru": "<p>Удобная утилита для контроля дискового пространства, занятого автосохранениями <code>.plasticity</code> (<code>command:pcmc-mod:autosave-manager</code>, кнопка в ModPanel, локализация RU/EN, поддержка Ghost Mode). Персональные пути сканирования хранятся отдельно в <code>localStorage</code> (<code>pcmc_autosave_roots</code>).</p><h4>Возможности</h4><ul><li><strong>Корни поиска:</strong> По умолчанию — быстрый режим (включая <code>Temp\\plasticity</code> и <code>plasticity-backup</code>), по кнопке — сканирование всех дисков ПК или добавление произвольных папок через нативный диалог ОС / ручной ввод.</li><li><strong>Прерываемое сканирование:</strong> Кнопка <code>Scan</code> переключается в <code>Stop</code> для мгновенной остановки обхода директорий. Симлинки пропускаются, строгий фильтр расширения <code>.plasticity</code> защищает sidecar-файлы.</li><li><strong>Фильтры и сортировка:</strong> Поиск по имени/пути/проекту, тумблер «Только папки автосохранений» (работает без повторного сканирования), отбор по возрасту (1, 7, 30, 90 дней) и сортировка по дате или размеру.</li><li><strong>Безопасные действия:</strong> Просмотр деталей файла, открытие в проводнике (<code>Show in folder</code>), удаление одного файла из карточки или массовое удаление выбранных файлов только через Корзину (<code>trashItem</code>) без молчаливого безвозвратного удаления.</li></ul>",
+    "en": "<p>Utility to audit and reclaim disk space used by <code>.plasticity</code> autosave files (<code>command:pcmc-mod:autosave-manager</code>, ModPanel toggle, EN/RU UI, Ghost Mode support). Personal scan root paths are stored privately in <code>localStorage</code> (<code>pcmc_autosave_roots</code>).</p><h4>Features</h4><ul><li><strong>Flexible Scan Roots:</strong> Defaults to Fast presets (including <code>Temp\\plasticity</code> and <code>plasticity-backup</code>), optional full-PC drive scan, and custom folder additions via native OS picker or manual prompt fallback.</li><li><strong>Cancellable Traversal:</strong> The <code>Scan</code> button toggles to <code>Stop</code> during traversal to halt directory scanning immediately. Symlinks are skipped and strict <code>.plasticity</code> matching avoids sidecar files.</li><li><strong>Filtering and Sorting:</strong> Filter by name, path, or project, toggle autosave folders only without rescanning, filter by file age (1, 7, 30, 90 days), and sort by date or file size.</li><li><strong>Safe File Actions:</strong> Inspect file details, reveal in Explorer/Finder (<code>Show in folder</code>), delete the active item directly, or batch-delete selected files strictly via the OS Recycle Bin/Trash (<code>trashItem</code>) without silent permanent deletion.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "pcmc_autosave_manager.json",
+      "unsaved_sessions.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 55683,
+  "files": [
+    {
+      "path": "@active/Plasticity_AutosaveManager_allpc.js",
+      "bundlePath": "_active/Plasticity_AutosaveManager_allpc.js",
+      "repoPath": "packages/plasticity-autosave-manager/files/_active/Plasticity_AutosaveManager_allpc.js",
+      "size": 52326,
+      "sha256": "900e5e523498d14f5ec6bf57b9d88dcc2580bd92ce6fe37643389f958d776126"
+    },
+    {
+      "path": "@localization/Plasticity_AutosaveManager_allpc_lang_ru.json",
+      "bundlePath": "_localization/Plasticity_AutosaveManager_allpc_lang_ru.json",
+      "repoPath": "packages/plasticity-autosave-manager/files/_localization/Plasticity_AutosaveManager_allpc_lang_ru.json",
+      "size": 3357,
+      "sha256": "0de016a6d6f27cc550bf15970f625737f3d1395f394ac0a4abea5005bbdfc66d"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Экран загрузки",
+    "en": "Boot Screen"
+  },
+  "author": "PCMC",
+  "version": "1.4.2",
+  "summary": {
+    "ru": "Анимированный экран запуска с 3D-сценами, облетом камеры вьюпорта, синхронизацией с темой и советами во время загрузки модов PCMC.",
+    "en": "Animated splash screen featuring 3D scenes, viewport camera sweep, theme synchronization, and tips while PCMC mods load."
+  },
+  "description": {
+    "ru": "<p>Оверлей загрузки, который отображается во время инициализации коллекции модов PCMC и плавно переходит в рабочий вьюпорт Plasticity.</p><h4>Основные возможности</h4><ul><li><strong>Три 3D-анимации:</strong> Встроенные сцены в <code>anims/*.cjs</code> (<code>assembly</code>, <code>gyro</code>, <code>lattice</code>) со случайным чередованием или фиксацией в <code>boot_screen_config.json</code>.</li><li><strong>Синхронизация с камерой и UI:</strong> Плавный облет камеры через <code>orbitControls</code> при выходе (прерывается вводом пользователя) и разлет граней по реальным панелям интерфейса Plasticity.</li><li><strong>Адаптация под тему:</strong> Автоматически подхватывает фон вьюпорта из <code>Theme_Engine</code> (включая проверенные CSS-градиенты) или переменной <code>--viewport-bg</code>, учитывает настройку <code>prefers-reduced-motion</code>.</li><li><strong>Управление и локализация:</strong> Отслеживает событие <code>pcmc:mods-loaded</code>, поддерживает пропуск по кнопке или клавише <code>Esc</code> (перехватывая ее от передачи в приложение) и выводит советы на RU/EN.</li></ul>",
+    "en": "<p>Startup splash overlay displayed while PCMC mods initialize, smoothly transitioning into the live Plasticity viewport.</p><h4>Key Features</h4><ul><li><strong>Three 3D Animations:</strong> Built-in scenes in <code>anims/*.cjs</code> (<code>assembly</code>, <code>gyro</code>, <code>lattice</code>) selected randomly without repeats or pinned in <code>boot_screen_config.json</code>.</li><li><strong>Viewport Camera and UI Sync:</strong> Smooth camera sweep through <code>orbitControls</code> on exit (cancelled on user input) and panel-aware transition targets across the Plasticity UI.</li><li><strong>Theme Integration:</strong> Matches the active viewport background from <code>Theme_Engine</code> (including validated CSS gradients) or <code>--viewport-bg</code>, and respects <code>prefers-reduced-motion</code>.</li><li><strong>Lifecycle and Controls:</strong> Waits for <code>pcmc:mods-loaded</code>, supports skipping via button or <code>Esc</code> (preventing propagation to Plasticity), and shows RU/EN startup tips.</li></ul>"
+  }
+}

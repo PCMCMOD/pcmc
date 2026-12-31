@@ -1,0 +1,63 @@
+{
+  "id": "mass-inspector",
+  "name": "Mass_Inspector",
+  "version": "1.0.0",
+  "kind": "mod",
+  "category": "modeling",
+  "author": "PCMC",
+  "icon": "scale",
+  "media": {
+    "cover": "media/mass-inspector/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Mass_Inspector",
+  "description": {
+    "ru": "Рассчитывает массу выделенного тела по объему из панели Selection и выбранному материалу с возможностью ручного ввода плотности и экспорта в JSON.",
+    "en": "Calculates the mass of a selected object using volume from the Selection panel and a built-in material density database with JSON export."
+  },
+  "longDescription": {
+    "ru": "<p>Перетаскиваемый калькулятор физических параметров выделенной геометрии для быстрой оценки веса деталей в Plasticity.</p><h4>Основные возможности</h4><ul><li><strong>Чтение панели Selection</strong> — автоматически извлекает объем и площадь поверхности выделенного объекта (поддерживаются единицы <code>mm</code>, <code>cm</code> и <code>m</code>) с конвертацией в <code>cm3</code> и <code>cm2</code>.</li><li><strong>База плотностей материалов</strong> — встроенный список из более чем 85 материалов по категориям: металлы (19), пластики (11), породы дерева (55) и прочие (FR4, стекло, алмаз, углеволокно, вода).</li><li><strong>Ручной расчет и экспорт</strong> — поле ручного ввода плотности (<code>kg/m3</code>) с мгновенным пересчетом массы (автопереключение между <code>g</code> и <code>kg</code>) и сохранением отчета в <code>.json</code>.</li></ul>",
+    "en": "<p>Draggable physical property calculator for estimating part weight directly from Plasticity's <code>Selection</code> readout.</p><h4>Key Features</h4><ul><li><strong>Selection Panel Parsing</strong> — reads volume and surface area from the native <code>Selection</code> panel (supports <code>mm</code>, <code>cm</code>, and <code>m</code>) and normalizes values to <code>cm3</code> and <code>cm2</code>.</li><li><strong>Material Density Database</strong> — built-in library of over 85 materials grouped into Metals (19), Plastics (11), Woods (55), and Other (FR4, Glass, Diamond, Carbon Fiber, Water).</li><li><strong>Custom Density and Export</strong> — editable density input (<code>kg/m3</code>) with live mass calculation (auto-switches between <code>g</code> and <code>kg</code>) and one-click JSON report export.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 23977,
+  "files": [
+    {
+      "path": "@active/Mass_Inspector/Mass_Inspector.js",
+      "bundlePath": "_active/Mass_Inspector/Mass_Inspector.js",
+      "repoPath": "packages/mass-inspector/files/_active/Mass_Inspector/Mass_Inspector.js",
+      "size": 20253,
+      "sha256": "ff38feba53a2db1d19c41f8c1012dfd60b6bdebc506781fc73f7c453b4cd1a17"
+    },
+    {
+      "path": "@active/Mass_Inspector/Mass_Inspector_info.json",
+      "bundlePath": "_active/Mass_Inspector/Mass_Inspector_info.json",
+      "repoPath": "packages/mass-inspector/files/_active/Mass_Inspector/Mass_Inspector_info.json",
+      "size": 2868,
+      "sha256": "000cbde6c0852b9ea4a88a7080fb0d7154ef1e93c6577efbf4a4a7bd17e1c1ab"
+    },
+    {
+      "path": "@localization/Mass_Inspector_lang_ru.json",
+      "bundlePath": "_localization/Mass_Inspector_lang_ru.json",
+      "repoPath": "packages/mass-inspector/files/_localization/Mass_Inspector_lang_ru.json",
+      "size": 856,
+      "sha256": "1258670ce492b8df5640be7aab60ec1b470088d6f480fbc313ac4aa005215a77"
+    }
+  ]
+}

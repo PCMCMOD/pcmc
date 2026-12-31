@@ -1,0 +1,542 @@
+/* ==========================================
+   БЛОК 1: ФИКСЫ И СКРЫТИЕ НАТИВНОГО UI PLASTICITY
+   ========================================== */
+
+.custom-scrollbar.grid.max-h-\[128px\].grid-cols-4.gap-1.overflow-y-auto.-mx-1 {
+  max-height: 512px;
+}
+
+.custom-scrollbar.mt-2.grid.max-h-41\.5.grid-cols-4.gap-1.overflow-y-auto.-mx-1 {
+  max-height: 512px;
+}
+
+.rounded-lg.gap-0\.5.bg-transparent.w-full.px-0.hidden.lg-xl\:flex {
+  display: none;
+}
+
+.rounded-lg.gap-0\.5.bg-transparent.w-full.px-0.hidden.xl\:flex {
+  display: none;
+}
+
+.group\/wrapper.border-transparent.w-full.cursor-pointer.border-y-4.block.lg-xl\:hidden {
+  display: block;
+}
+
+span.flex-row.items-center.gap-1.hidden.\32 xl\:flex {
+  display: flex;
+}
+
+.hidden.justify-center.items-center.rounded-md.bg-black-800-alpha.lg-xl\:flex {
+  display: block;
+  background-color: transparent;
+}
+
+.fixed.top-0.w-1.h-full.cursor-ew-resize.z-viewport-overlay {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.custom-scrollbar.grid.max-h-41\.5.grid-cols-4.gap-1.overflow-y-auto.-mx-1 {
+  max-height: none;
+}
+
+/* ==========================================
+   БЛОК 2: ГЛОБАЛЬНЫЕ ОВЕРЛЕИ И ОКНА (Command Dialog и др.)
+   ========================================== */
+.flex.absolute.bottom-4.left-1\/2.gap-1.items-center.-translate-x-1\/2.z-viewport-overlay.contain-style {
+  bottom: var(--spacing-standard, 4px);
+}
+
+.w-full.flex.h-\[640px\].max-w-\[740px\].flex-col.rounded-2xl.bg-black-800-alpha.backdrop-blur {
+  height: auto;
+}
+
+.px-2.pt-\[calc\(theme\(spacing\.standard\)-1px\)\] {
+  padding-top: 10px;
+}
+
+.flex.absolute.pointer-events-none.top-standard.right-standard.gap-standard.contain-style.z-viewport-overlay {
+  gap: 4px;
+}
+
+.max-h-\[calc\(100vh-72px-2\*theme\(spacing\.standard\)\)\].no-scrollbar.flex.flex-col.gap-0\.5.overflow-y-auto.rounded-lg.pointer-events-auto {
+  gap: calc(var(--spacing-standard, 4px) / 2);
+  /* [PCMC Blur Fix] Remove parent blur to prevent gaps from being blurred. */
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.pcmc-is-scrolling.max-h-\[calc\(100vh-72px-2\*theme\(spacing\.standard\)\)\].no-scrollbar.flex.flex-col.gap-0\.5.overflow-y-auto.rounded-lg.pointer-events-auto {
+  /* Временно возвращаем блюр на родителя во время скролла */
+  backdrop-filter: blur(var(--pcmc-neutral-800-blur, var(--pcmc-blur, 10px))) !important;
+  -webkit-backdrop-filter: blur(var(--pcmc-neutral-800-blur, var(--pcmc-blur, 10px))) !important;
+}
+
+.group.rounded-lg.bg-black-800-alpha.p-2.contain-style.transition-all.w-command-dialog {
+  width: 300px;
+}
+
+.group.rounded-lg.bg-black-800-alpha.p-2.contain-style {
+  border: 1px solid rgb(var(--neutral-600) / var(--pcmc-neutral-600-opacity, 1));
+  /* [PCMC Blur Fix] Apply blur to individual cards instead of the parent. */
+  backdrop-filter: blur(var(--pcmc-neutral-800-blur, var(--pcmc-blur, 10px))) !important;
+  -webkit-backdrop-filter: blur(var(--pcmc-neutral-800-blur, var(--pcmc-blur, 10px))) !important;
+}
+
+.pcmc-is-scrolling .group.rounded-lg.bg-black-800-alpha.p-2.contain-style {
+  /* Снимаем тяжелый индивидуальный блюр при скролле */
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.flex.flex-row.gap-4.pointer-events-none.absolute.bottom-2.mr-\[calc\(theme\(spacing\.standard\)\+16px\)\].z-viewport-overlay {
+  color: rgb(var(--neutral-300, 204 204 204));
+  padding: 10px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.bg-black-100-alpha.min-w-5.inline-flex.h-4.shrink-0.justify-center.items-center.gap-0\.5.rounded.p-1.text-black-400.align-baseline {
+  color: rgb(var(--accent-600, 5 150 105));
+  border: 1px solid rgb(var(--neutral-600) / var(--pcmc-neutral-600-opacity, 1));
+  background-color: rgb(var(--neutral-800-rgb, var(--neutral-800)) / var(--pcmc-neutral-800-opacity, var(--pcmc-bg-opacity, 0.95)));
+  backdrop-filter: blur(var(--pcmc-neutral-800-blur, var(--pcmc-blur, 10px)));
+  -webkit-backdrop-filter: blur(var(--pcmc-neutral-800-blur, var(--pcmc-blur, 10px)));
+  height: 22px;
+  font-weight: bold;
+}
+
+.max-h-\[70vh\].flex.flex-col.overflow-hidden {
+  overflow: inherit;
+}
+
+.h-90 {
+  height: 720px;
+}
+
+/* ==========================================
+   БЛОК 3: ИНТЕРФЕЙС STYLE_SVG (БОКОВОЙ ТУЛБАР)
+   ========================================== */
+button.flex.pt-1\.5.h-6.translate-y-3.justify-center.z-10.cursor-grab.bg-drag-button.w-7\.5.rounded-t-lg {
+  display: flex;
+  background: none;
+}
+
+#customized-toolbar .flex.rounded-lg.gap-0\.5.bg-black-800-alpha.w-8.flex-col.py-1.absolute {
+  flex-direction: row !important;
+  width: max-content !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+#customized-toolbar:not([data-screen-side="right"]) .flex.rounded-lg.gap-0\.5.bg-black-800-alpha.w-8.flex-col.py-1.absolute {
+  left: 100% !important;
+  right: auto !important;
+  margin-left: 6px;
+}
+
+#customized-toolbar[data-screen-side="right"] .flex.rounded-lg.gap-0\.5.bg-black-800-alpha.w-8.flex-col.py-1.absolute {
+  left: auto !important;
+  right: 100% !important;
+  margin-right: 6px;
+  flex-direction: row-reverse !important;
+}
+
+.group\/wrapper[data-tool-type].group-active\/wrapper {
+  background-color: color-mix(in srgb, currentColor 15%, transparent) !important;
+}
+
+button[data-tool-type].bg-accent-600 {
+  background-color: color-mix(in srgb, currentColor 20%, transparent) !important;
+  transition: background-color 0.0s !important;
+}
+
+.flex.rounded-lg.gap-0\.5.bg-black-800-alpha.w-8.flex-col.py-1.absolute[data-tool-type] {
+  border: 1px solid currentColor !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ==========================================
+   БЛОК 4: ФИКСЫ ЦВЕТОВ ИКОНОК (SVG FILLS)
+   ========================================== */
+button[data-tool-type].text-black-300-alpha,
+button[data-tool-type].text-black-400-alpha,
+button[data-tool-type].text-black-500-alpha,
+button[data-tool-type].text-gray-300,
+button[data-tool-type].text-gray-400,
+button[data-tool-type].text-gray-500 {
+  color: currentColor !important;
+}
+
+[data-tool-type] svg path:not(defs *):not(mask *):not(.text-black-500-alpha):not([fill="none"]) {
+  fill: currentColor !important;
+}
+
+button[value="bridge-curve"] svg *,
+button[value="trim"] svg *,
+button[value="measure-continuity"] svg *,
+button[value="toggle-curvature"] svg *,
+button[value="split-segment"] svg *,
+button[value="corner-box"] svg *,
+button[value="measure-distance"] svg * {
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+button[value="center-circle"] svg path:first-child,
+button[value="circle-center-point"] svg path:first-child,
+button[value="two-point-circle"] svg path:first-child,
+button[value="three-point-circle"] svg path:first-child,
+button[value="tangent-circle"] svg path:first-child,
+button[value="center-rectangle"] svg path:first-child,
+button[value="center-point-rectangle"] svg path:first-child,
+button[value="three-point-rectangle"] svg path:first-child,
+button[value="corner-rectangle"] svg path:first-child,
+button[value="polygon"] svg path:first-child,
+button[value="regular-polygon"] svg path:first-child,
+button[value="ellipse"] svg path:first-child {
+  fill: currentColor !important;
+  color: currentColor !important;
+  stroke: none !important;
+  opacity: 0.3 !important;
+}
+
+button[value="center-circle"] svg path:not(:first-child),
+button[value="circle-center-point"] svg path:not(:first-child),
+button[value="two-point-circle"] svg path:not(:first-child),
+button[value="three-point-circle"] svg path:not(:first-child),
+button[value="tangent-circle"] svg path:not(:first-child),
+button[value="center-rectangle"] svg path:not(:first-child),
+button[value="center-point-rectangle"] svg path:not(:first-child),
+button[value="three-point-rectangle"] svg path:not(:first-child),
+button[value="corner-rectangle"] svg path:not(:first-child),
+button[value="polygon"] svg path:not(:first-child),
+button[value="regular-polygon"] svg path:not(:first-child),
+button[value="ellipse"] svg path:not(:first-child) {
+  fill: currentColor !important;
+  color: currentColor !important;
+  opacity: 1 !important;
+}
+
+button[value="ellipse"] div[class*="absolute"] svg path {
+  fill: currentColor !important;
+}
+
+/* ==========================================
+   БЛОК 5: ЛЕГАСИ ПАНЕЛИ НАСТРОЕК 
+   (Сохранено для обратной совместимости старых модов)
+   ========================================== */
+#ui-settings-panel {
+  position: absolute;
+  top: 10%;
+  left: 400px;
+  width: 500px;
+  background-color: rgb(var(--neutral-800-rgb, var(--neutral-800)) / var(--pcmc-neutral-800-opacity, var(--pcmc-bg-opacity, 0.95)));
+  backdrop-filter: blur(var(--pcmc-neutral-800-blur, var(--pcmc-blur, 10px)));
+  -webkit-backdrop-filter: blur(var(--pcmc-neutral-800-blur, var(--pcmc-blur, 10px)));
+  color: rgb(var(--neutral-100));
+  border: 1px solid rgb(var(--neutral-600) / var(--pcmc-neutral-600-opacity, 1));
+  border-radius: var(--pcmc-radius, 8px);
+  z-index: var(--pcmc-z-window, 10050);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.15);
+  font-size: 16px;
+  font-family: sans-serif;
+}
+
+.mod-panel-header {
+  padding: 10px 12px;
+  background-color: rgb(var(--neutral-900) / var(--pcmc-neutral-900-opacity, 0.7));
+  border-bottom: 1px solid rgb(var(--neutral-600) / var(--pcmc-neutral-600-opacity, 1));
+  border-radius: var(--pcmc-radius, 8px) var(--pcmc-radius, 8px) 0 0;
+  color: rgb(var(--neutral-100));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+  font-family: sans-serif;
+  font-size: 16px;
+  font-weight: normal;
+}
+
+.mod-close-button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: rgb(var(--neutral-400));
+  font-size: 1.1em;
+  font-weight: normal;
+  line-height: 1;
+  padding: 0 4px;
+  transition: color 0.2s ease;
+  margin-left: auto;
+}
+
+.mod-close-button:hover {
+  color: rgb(var(--neutral-100));
+}
+
+#ui-settings-panel.hidden {
+  display: none;
+}
+
+#ui-settings-header {
+  padding: 10px 12px;
+  background-color: rgb(var(--neutral-900) / var(--pcmc-neutral-900-opacity, 0.7));
+  border-bottom: 1px solid rgb(var(--neutral-600) / var(--pcmc-neutral-600-opacity, 1));
+  border-radius: var(--pcmc-radius, 8px) var(--pcmc-radius, 8px) 0 0;
+  color: rgb(var(--neutral-100));
+  /* --- CRITICAL: Активируем Flexbox для крестика --- */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.settings-content {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+}
+
+.settings-content .section-content {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+.settings-content .section-content.is-hidden {
+  display: none !important;
+}
+
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.setting-row label {
+  margin-right: 10px;
+  white-space: nowrap;
+}
+
+.setting-row input[type="number"] {
+  width: 60px;
+  padding: 4px;
+  background-color: rgb(var(--neutral-900) / var(--pcmc-neutral-900-opacity, 1));
+  border: 1px solid rgb(var(--neutral-600) / var(--pcmc-neutral-600-opacity, 1));
+  color: rgb(var(--neutral-100));
+  border-radius: 4px;
+  text-align: right;
+}
+
+.setting-row input[type="number"]::-webkit-outer-spin-button,
+.setting-row input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.setting-row input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.setting-row input[type="range"] {
+  flex-grow: 1;
+}
+
+.setting-row input[type="color"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 32px;
+  height: 24px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.setting-row input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.setting-row input[type="color"]::-webkit-color-swatch {
+  border: 1px solid rgb(var(--neutral-500) / var(--pcmc-neutral-500-opacity, 1));
+  border-radius: 4px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid rgb(var(--neutral-700) / var(--pcmc-neutral-700-opacity, 1));
+  margin: 12px 0;
+}
+
+hr[data-section-hr] {
+  margin: 12px 0;
+}
+
+h4 {
+  font-size: 1em;
+  font-weight: bold;
+  color: rgb(var(--neutral-300));
+  margin-top: 12px;
+  margin-bottom: -4px;
+}
+
+h4.collapsible {
+  font-size: 1em;
+  font-weight: bold;
+  color: rgb(var(--neutral-300));
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  margin: 0px;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+h4.collapsible:hover {
+  color: rgb(var(--neutral-100));
+}
+
+h4.collapsible::after {
+  content: '▼';
+  font-size: 0.8em;
+  transition: transform 0.3s ease;
+  margin-left: 10px;
+  color: rgb(var(--neutral-400));
+}
+
+h4.collapsible.collapsed::after {
+  content: '►';
+}
+
+h4.collapsible+hr {
+  display: none;
+}
+
+#reset-settings-button {
+  flex: 1;
+  padding: 6px;
+  border: none;
+  border-radius: var(--pcmc-radius, 8px);
+  background: rgb(var(--neutral-700) / var(--pcmc-neutral-700-opacity, 1));
+  border: 1px solid rgb(var(--neutral-600) / var(--pcmc-neutral-600-opacity, 1));
+  color: rgb(var(--neutral-200));
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#reset-settings-button:hover {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.category-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-controls input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+#ui-settings-button {
+  border-radius: 0;
+  width: 30px !important;
+  height: 24px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  border: none;
+  border-radius: 0 0 6px 6px;
+  margin-top: 2px;
+
+  padding: 0 !important;
+}
+
+#ui-settings-button svg {
+  width: 18px;
+  height: 18px;
+  fill: rgb(var(--neutral-400));
+  transition: transform 0.3s ease, fill 0.3s ease;
+}
+
+#ui-settings-button:hover svg {
+  fill: rgb(var(--neutral-100));
+  transform: rotate(45deg);
+}
+
+#close-settings-button {
+  cursor: default;
+  border: none;
+  background: none;
+  color: rgb(var(--neutral-400));
+  font-size: 1.1em;
+  font-weight: normal;
+  line-height: 1;
+  margin-left: auto;
+  padding: 0 4px;
+  transition: color 0.2s ease;
+}
+
+#close-settings-button:hover {
+  color: rgb(var(--neutral-100));
+}
+
+/* ==========================================
+   БЛОК 6: ДОПОЛНИТЕЛЬНЫЕ ФИКСЫ ЦВЕТОВ (ALPHA BADGES & OPACITY)
+   ========================================== */
+.bg-black-300-alpha,
+.bg-neutral-300-alpha {
+  background-color: rgb(var(--neutral-300-rgb, 204 204 204) / 0.2) !important;
+}
+
+.bg-black-400-alpha,
+.bg-neutral-400-alpha {
+  background-color: rgb(var(--neutral-400-rgb, 153 153 153) / 0.2) !important;
+}
+
+.bg-black-500-alpha,
+.bg-neutral-500-alpha {
+  background-color: rgb(var(--neutral-500-rgb, 102 102 102) / 0.2) !important;
+}
+
+.bg-black-600-alpha,
+.bg-neutral-600-alpha {
+  background-color: rgb(var(--neutral-600-rgb, 68 68 68) / 0.2) !important;
+}
+
+.bg-black-600\/50,
+.bg-neutral-600\/50 {
+  background-color: rgb(var(--neutral-600-rgb, 68 68 68) / 0.5) !important;
+}
+
+.bg-black-600\/25,
+.bg-neutral-600\/25 {
+  background-color: rgb(var(--neutral-600-rgb, 68 68 68) / 0.25) !important;
+}
+
+/* Улучшение читаемости кружочка с цифрой (например, уровни изоляции) */
+.bg-black-300-alpha.rounded-full.text-black-600 {
+  background-color: rgb(var(--neutral-300-rgb, 204 204 204)) !important;
+  color: rgb(var(--neutral-800-rgb, 20 20 20)) !important;
+}
+
+/* Отключение скролла в диалогах команд, чтобы они расширялись под контент модов */
+.w-command-dialog .overflow-y-scroll {
+  overflow-y: visible !important;
+}

@@ -1,0 +1,112 @@
+{
+  "id": "dual-viewport-mod",
+  "name": "DualViewportMod",
+  "version": "14.11.1",
+  "kind": "mod",
+  "category": "viewport",
+  "author": "Community",
+  "icon": "pip",
+  "media": {
+    "cover": "media/dual-viewport-mod/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/DualViewportMod",
+  "description": {
+    "en": "Multi-layer Picture-in-Picture viewport (up to 5 layers), 56 WebGL shaders in 8 groups (Clip Mask Mode, Overlay scale presets & Flip H/V), 3D LUTs, and 5-tab Nano Banana 3 AI (Render, Mask, Exact/Remaster 8K, Layers, Vector SVG).",
+    "ru": "Многослойный второй вьюпорт PiP (до 5 слоев), 56 WebGL-шейдеров в 8 группах (Clip Mask Mode, пресеты масштаба Overlay и Flip H/V), 3D LUT и 5-вкладочный ИИ Nano Banana 3 (Рендер, Маска, Апскейл/Ремастер 8K, Слои, Вектор SVG)."
+  },
+  "longDescription": {
+    "ru": "<p>Плавающее окно захвата основного холста Plasticity с поддержкой до пяти независимых видео-слоев (L1–L5) и WebGL-конвейером эффектов. Требует <code>_PCMC_Core</code>; кнопка запуска встраивается в <code>ModPanel</code>.</p><h4>Слои и управление вьюпортом</h4><ul><li><strong>До пяти слоев (L1–L5):</strong> Независимые потоки с управлением видимостью, паузой (для сравнения «До/После»), зумом, панорамированием, режимами наложения и кнопкой режима маски обрезки (Clip Mask Mode — управляет альфа-каналом всех шейдеров, по умолчанию включена).</li><li><strong>Цветокоррекция (BCS / Tint / BG):</strong> Яркость, контрастность, насыщенность, цвет фона с альфой и тонирование с выбором режима смешивания.</li><li><strong>Глобальные режимы:</strong> Link (синхронный зум/пан слоев), Depth (Overlay поверх UI или Underlay под панелями Plasticity), Fit (подгонка под основной вьюпорт), Ghost (прозрачность для кликов) и нативный PiP ОС.</li></ul><h4>WebGL FX Pipeline (56 эффектов в 8 группах)</h4><ul><li><strong>Постобработка и LUT:</strong> Поддержка пользовательских <code>.CUBE</code> LUT-таблиц, Image Overlay (пресеты масштаба 1:1/Вписать/Заполнить/По ширине/По высоте/Центр и ручной Flip H/V), Chroma Key, Solid Color, Restore Alpha, Bloom, Cavity, Sobel, CRT, VHS, Glitch и других шейдеров из <code>shaders.json</code> с поиском и расширяемой колонкой стека.</li><li><strong>Рисование и маски:</strong> Интерактивные слои Paint и Custom Crop Mask с векторными пресетами — управляются напрямую из вкладки Маска в ИИ-панели.</li><li><strong>Энергосбережение и кэш:</strong> Автоматический сон WebGL при пустом стеке эффектов, загрузка текстур только при новом кадре и постоянное хранение кэша (<code>overlay_*</code>, <code>vector_*.svg</code>) без автоочистки.</li></ul><h4>Модульный ИИ Google Gemini (Nano Banana 3)</h4><ul><li><strong>5 вкладок под CAD-задачи:</strong> <em>Рендер</em> (базовый кадр + до 14 референсов), <em>Маска</em> (инпейнтинг с кнопками +Paint/+Crop Mask/Инверсия), <em>Апскейл</em> (Точный апскейл / Детальный ремастер 2K/4K/8K с выбором источника кадра), <em>Слои</em> (декомпозиция на прозрачные PNG-оверлеи) и <em>Вектор</em> (автокэш и безопасный экспорт .SVG).</li><li><strong>Настройки и приватность:</strong> Сворачиваемая панель API (ключ, модель, Proxy URL, опциональный лимит бюджета и счетчик расходов), локальная история промптов (ключи только в <code>localStorage</code>) и полная локализация EN/RU через <code>DualViewportMod_lang.json</code>.</li></ul>",
+    "en": "<p>Floating capture window for the main Plasticity canvas featuring up to five independent video layers (L1-L5) and a WebGL effects pipeline. Requires <code>_PCMC_Core</code>; launcher button docks into <code>ModPanel</code>.</p><h4>Layers and Viewport Controls</h4><ul><li><strong>Up to Five Layers (L1-L5):</strong> Independent streams with visibility toggle, freeze/pause (for Before/After comparison), zoom, pan, blend modes, and Clip Mask Mode (controls WebGL alpha-channel clipping for all shaders, ON by default).</li><li><strong>Color Adjustments (BCS / Tint / BG):</strong> Brightness, contrast, saturation, background color with opacity, and selectable blend tinting.</li><li><strong>Global Modes:</strong> Link (synchronized layer zoom/pan), Depth (Overlay above UI or Underlay behind Plasticity panels), Fit (match main canvas bounds), Ghost (click-through transparency), and native OS PiP window.</li></ul><h4>WebGL FX Pipeline (56 Effects in 8 Groups)</h4><ul><li><strong>Post-Processing and LUTs:</strong> Custom <code>.CUBE</code> LUT loading, Image Overlay (1:1/Fit/Fill/Fit W/Fit H/Center scale presets and manual Flip H/V), Chroma Key, Solid Color, Restore Alpha, Bloom, Cavity, Sobel, CRT, VHS, Glitch, and other shaders defined in <code>shaders.json</code> with live search and resizable stack column.</li><li><strong>Paint and Masks:</strong> Interactive Paint and Custom Crop Mask layers controllable directly from the AI Mask tab.</li><li><strong>Auto-Sleep and Persistent Cache:</strong> Automatically stops WebGL rendering when no effects are active, uploads video textures only on new frames, and retains cached overlays and vectors (<code>overlay_*</code>, <code>vector_*.svg</code>) until manually deleted.</li></ul><h4>Modular Google Gemini AI (Nano Banana 3)</h4><ul><li><strong>5 Dedicated CAD Tabs:</strong> <em>Render</em> (viewport frame + up to 14 references), <em>Mask</em> (hard-mask inpainting with 1-click +Paint/+Crop Mask/Invert controls), <em>Upscale</em> (Exact Upscale / Detail Remaster 2K/4K/8K with source selector), <em>Layers</em> (transparent RGBA PNG plate decomposition), and <em>Vector</em> (auto-cached safe Blob .SVG download).</li><li><strong>Settings and Privacy:</strong> Collapsible API drawer (key, model, Proxy URL, optional USD budget & spend tracker), local prompt history (keys strictly in <code>localStorage</code>), and automatic EN/RU localization via <code>DualViewportMod_lang.json</code>.</li></ul>"
+  },
+  "requires": [
+    "pcmc-core"
+  ],
+  "recommends": [
+    "mod-panel"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [
+      "DualViewport"
+    ],
+    "storage": [
+      "DualViewportMod_presets.json"
+    ],
+    "localStorage": [
+      "dual_viewport_gemini_budget",
+      "dual_viewport_fx_stack_width"
+    ],
+    "personalLocalStorage": [
+      "gemini_api_key",
+      "gemini_base_url",
+      "dual_viewport_prompts_history"
+    ]
+  },
+  "totalSize": 7565725,
+  "bundle": {
+    "repoPath": "packages/dual-viewport-mod/bundle.zip",
+    "size": 2793674,
+    "sha256": "4c7e309221ecbb5f4eddf7ccf5c38bf2229deae7a9b418129b034560fb4f9e19"
+  },
+  "files": [
+    {
+      "path": "@active/DualViewportMod/#ai/ai_clients.js",
+      "bundlePath": "_active/DualViewportMod/#ai/ai_clients.js",
+      "repoPath": "packages/dual-viewport-mod/files/_active/DualViewportMod/#ai/ai_clients.js",
+      "size": 32745,
+      "sha256": "8ab5fdda497b76992afdb92cb89c800d14ce419607b7ccd0b1fe933f0ce35d91"
+    },
+    {
+      "path": "@active/DualViewportMod/#ai/ai_mask.js",
+      "bundlePath": "_active/DualViewportMod/#ai/ai_mask.js",
+      "repoPath": "packages/dual-viewport-mod/files/_active/DualViewportMod/#ai/ai_mask.js",
+      "size": 7008,
+      "sha256": "0af53f2ae3b6b84f608885a8e08c5b12d7dab8209c9748997c8c71ec10eae98f"
+    },
+    {
+      "path": "@active/DualViewportMod/#ai/ai_panel.js",
+      "bundlePath": "_active/DualViewportMod/#ai/ai_panel.js",
+      "repoPath": "packages/dual-viewport-mod/files/_active/DualViewportMod/#ai/ai_panel.js",
+      "size": 64351,
+      "sha256": "9752bda5e8420c9083567ef969e4b025779883e7f97975cd838b3b6d88fce2c9"
+    },
+    {
+      "path": "@active/DualViewportMod/DualViewportMod.js",
+      "bundlePath": "_active/DualViewportMod/DualViewportMod.js",
+      "repoPath": "packages/dual-viewport-mod/files/_active/DualViewportMod/DualViewportMod.js",
+      "size": 270748,
+      "sha256": "99de0b2edad4b307008b25436b5aa35d634090f7107d8689197c517d07aaf824"
+    },
+    {
+      "path": "@active/DualViewportMod/DualViewportMod_info.json",
+      "bundlePath": "_active/DualViewportMod/DualViewportMod_info.json",
+      "repoPath": "packages/dual-viewport-mod/files/_active/DualViewportMod/DualViewportMod_info.json",
+      "size": 6968,
+      "sha256": "46a54d918af85f62b31db14c3e653c6ef818a41c6c4e1ba44a6f40a2448cbe57"
+    },
+    {
+      "path": "@active/DualViewportMod/DualViewportMod_lang.json",
+      "bundlePath": "_active/DualViewportMod/DualViewportMod_lang.json",
+      "repoPath": "packages/dual-viewport-mod/files/_active/DualViewportMod/DualViewportMod_lang.json",
+      "size": 24235,
+      "sha256": "7941c5e2e4f4dbae7d94e08523f9cd41dfd692c07ee15a3af2d99efb88b557d2"
+    },
+    {
+      "path": "@active/DualViewportMod/Example.cube",
+      "bundlePath": "_active/DualViewportMod/Example.cube",
+      "repoPath": "packages/dual-viewport-mod/files/_active/DualViewportMod/Example.cube",
+      "size": 7078064,
+      "sha256": "e2a051c79d420fc67f4a10c4e6c9f7c5ec0e9c7a391a516dce4376a7493ea592"
+    },
+    {
+      "path": "@active/DualViewportMod/shaders.json",
+      "bundlePath": "_active/DualViewportMod/shaders.json",
+      "repoPath": "packages/dual-viewport-mod/files/_active/DualViewportMod/shaders.json",
+      "size": 81606,
+      "sha256": "2435758383a49539bb3b4ee9328ace3910cafaa1250a9c1db620dce4e8bd9eac"
+    }
+  ]
+}

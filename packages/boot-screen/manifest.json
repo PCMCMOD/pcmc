@@ -1,0 +1,108 @@
+{
+  "id": "boot-screen",
+  "name": "_BootScreen",
+  "version": "1.4.2",
+  "kind": "core",
+  "category": "core",
+  "author": "PCMC",
+  "icon": "spark",
+  "media": {
+    "cover": "media/boot-screen/cover.svg"
+  },
+  "core": true,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/_BootScreen",
+  "description": {
+    "ru": "Анимированный экран запуска с 3D-сценами, облетом камеры вьюпорта, синхронизацией с темой и советами во время загрузки модов PCMC.",
+    "en": "Animated splash screen featuring 3D scenes, viewport camera sweep, theme synchronization, and tips while PCMC mods load."
+  },
+  "longDescription": {
+    "ru": "<p>Оверлей загрузки, который отображается во время инициализации коллекции модов PCMC и плавно переходит в рабочий вьюпорт Plasticity.</p><h4>Основные возможности</h4><ul><li><strong>Три 3D-анимации:</strong> Встроенные сцены в <code>anims/*.cjs</code> (<code>assembly</code>, <code>gyro</code>, <code>lattice</code>) со случайным чередованием или фиксацией в <code>boot_screen_config.json</code>.</li><li><strong>Синхронизация с камерой и UI:</strong> Плавный облет камеры через <code>orbitControls</code> при выходе (прерывается вводом пользователя) и разлет граней по реальным панелям интерфейса Plasticity.</li><li><strong>Адаптация под тему:</strong> Автоматически подхватывает фон вьюпорта из <code>Theme_Engine</code> (включая проверенные CSS-градиенты) или переменной <code>--viewport-bg</code>, учитывает настройку <code>prefers-reduced-motion</code>.</li><li><strong>Управление и локализация:</strong> Отслеживает событие <code>pcmc:mods-loaded</code>, поддерживает пропуск по кнопке или клавише <code>Esc</code> (перехватывая ее от передачи в приложение) и выводит советы на RU/EN.</li></ul>",
+    "en": "<p>Startup splash overlay displayed while PCMC mods initialize, smoothly transitioning into the live Plasticity viewport.</p><h4>Key Features</h4><ul><li><strong>Three 3D Animations:</strong> Built-in scenes in <code>anims/*.cjs</code> (<code>assembly</code>, <code>gyro</code>, <code>lattice</code>) selected randomly without repeats or pinned in <code>boot_screen_config.json</code>.</li><li><strong>Viewport Camera and UI Sync:</strong> Smooth camera sweep through <code>orbitControls</code> on exit (cancelled on user input) and panel-aware transition targets across the Plasticity UI.</li><li><strong>Theme Integration:</strong> Matches the active viewport background from <code>Theme_Engine</code> (including validated CSS gradients) or <code>--viewport-bg</code>, and respects <code>prefers-reduced-motion</code>.</li><li><strong>Lifecycle and Controls:</strong> Waits for <code>pcmc:mods-loaded</code>, supports skipping via button or <code>Esc</code> (preventing propagation to Plasticity), and shows RU/EN startup tips.</li></ul>"
+  },
+  "requires": {},
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "boot_screen_config.json"
+    ],
+    "localStorage": [
+      "pls_boot_lang"
+    ],
+    "personalLocalStorage": []
+  },
+  "totalSize": 85423,
+  "bundle": {
+    "repoPath": "packages/boot-screen/bundle.zip",
+    "size": 30663,
+    "sha256": "06d699bcdede08d7a4f37871cf6c16d69edd5d5aa35f19db299bfe3de1c8cd88"
+  },
+  "files": [
+    {
+      "path": "@active/_BootScreen/anims/assembly.cjs",
+      "bundlePath": "_active/_BootScreen/anims/assembly.cjs",
+      "repoPath": "packages/boot-screen/files/_active/_BootScreen/anims/assembly.cjs",
+      "size": 10161,
+      "sha256": "bebb10ec777e4b12a026ad722cd180cb6c4874c8a92fc4385614cb64e830e6c2"
+    },
+    {
+      "path": "@active/_BootScreen/anims/gyro.cjs",
+      "bundlePath": "_active/_BootScreen/anims/gyro.cjs",
+      "repoPath": "packages/boot-screen/files/_active/_BootScreen/anims/gyro.cjs",
+      "size": 8183,
+      "sha256": "ab8c716e014f0e0d71bfc468732a5b3d24b596bb71b07f7ed08cf39eb3b20d0e"
+    },
+    {
+      "path": "@active/_BootScreen/anims/lattice.cjs",
+      "bundlePath": "_active/_BootScreen/anims/lattice.cjs",
+      "repoPath": "packages/boot-screen/files/_active/_BootScreen/anims/lattice.cjs",
+      "size": 7781,
+      "sha256": "fa6f7b2efc1fdf66c270f7b4393494a69882ecbd99dda8723d359f391528c94d"
+    },
+    {
+      "path": "@active/_BootScreen/anims/scene.cjs",
+      "bundlePath": "_active/_BootScreen/anims/scene.cjs",
+      "repoPath": "packages/boot-screen/files/_active/_BootScreen/anims/scene.cjs",
+      "size": 19044,
+      "sha256": "f75c2fa592a6daa2de4287fbd20cf490cfba71f14d2e1f667108dd64be59e633"
+    },
+    {
+      "path": "@active/_BootScreen/tips_en.json",
+      "bundlePath": "_active/_BootScreen/tips_en.json",
+      "repoPath": "packages/boot-screen/files/_active/_BootScreen/tips_en.json",
+      "size": 2801,
+      "sha256": "4b03aa2476bc0b72ec529d579f79f42ef2bf9634f1543f6d81a637f8184ba9d5"
+    },
+    {
+      "path": "@active/_BootScreen/tips_ru.json",
+      "bundlePath": "_active/_BootScreen/tips_ru.json",
+      "repoPath": "packages/boot-screen/files/_active/_BootScreen/tips_ru.json",
+      "size": 5780,
+      "sha256": "8e6e8fb2d1511f330134335a3508b2eeef7f23a0a42f3b26eaf82777919e82c6"
+    },
+    {
+      "path": "@active/_BootScreen/_BootScreen.js",
+      "bundlePath": "_active/_BootScreen/_BootScreen.js",
+      "repoPath": "packages/boot-screen/files/_active/_BootScreen/_BootScreen.js",
+      "size": 28135,
+      "sha256": "c2328d1421f69c9eeda28366db6d0d891a2fd698bfa165e16449f034667992b0"
+    },
+    {
+      "path": "@active/_BootScreen/_BootScreen_info.json",
+      "bundlePath": "_active/_BootScreen/_BootScreen_info.json",
+      "repoPath": "packages/boot-screen/files/_active/_BootScreen/_BootScreen_info.json",
+      "size": 3264,
+      "sha256": "d8cf5989bc7a50bceae981d1a36232ccb9878a6db8a1b35590bb82811b3e7c6d"
+    },
+    {
+      "path": "@localization/_BootScreen_lang_ru.json",
+      "bundlePath": "_localization/_BootScreen_lang_ru.json",
+      "repoPath": "packages/boot-screen/files/_localization/_BootScreen_lang_ru.json",
+      "size": 274,
+      "sha256": "dcd1c0aa3c5c2561d4051cd3bb38c11f5dbafaf093481041a55f146469433ea1"
+    }
+  ]
+}

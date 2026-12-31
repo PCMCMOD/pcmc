@@ -1,0 +1,14 @@
+{
+    "title_record_fix": "Записать фикс для: ",
+    "title_listening": "Слушаю...",
+    "lbl_fix_active": "Фикс активен",
+    "lbl_fix_failed": "Фикс не сработал",
+    "title_delete_rule": "Удалить это правило",
+    "msg_rule_deleted": "Правило удалено",
+    "lbl_deleted": "Удалено",
+    "lbl_recording_fix": "Запись фикса для",
+    "lbl_click_targets": "Кликните нужные кнопки, затем нажмите Готово",
+    "btn_cancel": "Отмена",
+    "btn_done": "Готово",
+    "msg_fix_recorded": "Фикс успешно записан"
+}

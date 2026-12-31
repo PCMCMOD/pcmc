@@ -1,0 +1,170 @@
+{
+  "id": "outliner-groups",
+  "name": "Outliner_Groups",
+  "version": "2.5.1",
+  "kind": "mod",
+  "category": "styling",
+  "author": "PCMC",
+  "icon": "layers",
+  "media": {
+    "cover": "media/outliner-groups/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Outliner_Groups",
+  "description": {
+    "ru": "Модульная кастомизация аутлайнера Plasticity с вкладками, плагинами, палитрой и синхронизацией стилей.",
+    "en": "Modular Outliner customization with tabs, plugins, color palette sync, and glassmorphism styling."
+  },
+  "longDescription": {
+    "ru": "<p>Модульная система оформления и расширения аутлайнера (<code>#outliner/*</code> и плагины <code>#outliner/modules/*</code>).</p><h4>Основные возможности</h4><ul><li><strong>Модульная архитектура</strong> — ядро с менеджером вкладок, состоянием и подключаемыми плагинами оформления.</li><li><strong>Фон и прозрачность</strong> — настройка пользовательского фона, прозрачности и размытия под темы <code>Theme_Engine</code>.</li><li><strong>Синхронизация иконок и цветов</strong> — импорт палитры из <code>Icon_Colorizer</code> и улучшенное отображение SVG-иконок и подсветки выделения.</li><li><strong>Сохранение конфигурации</strong> — централизованное хранение пресетов и настроек аутлайнера.</li></ul>",
+    "en": "<p>Modular customization and extension engine for the Plasticity Outliner (<code>#outliner/*</code> and plugins in <code>#outliner/modules/*</code>).</p><h4>Key Features</h4><ul><li><strong>Modular Architecture</strong> — core state, tab manager, and pluggable styling modules.</li><li><strong>Background and Blur</strong> — custom outliner background, opacity, and glassmorphism integration with <code>Theme_Engine</code>.</li><li><strong>Palette and Icon Sync</strong> — syncs color palettes from <code>Icon_Colorizer</code> and improves SVG icon rendering and selection highlights.</li><li><strong>Persistent Presets</strong> — centralized storage for outliner style configurations.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core",
+      "pcmc-editor"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "style_outliner.json",
+      "outliner_presets.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 555218,
+  "bundle": {
+    "repoPath": "packages/outliner-groups/bundle.zip",
+    "size": 122877,
+    "sha256": "44555f03392fcc11c0e3cf44e0d4b6894f7a7a66dcda911f6dead8e46201cca1"
+  },
+  "files": [
+    {
+      "path": "@active/Outliner_Groups/#outliner/modules/mesh_preview_module.js",
+      "bundlePath": "_active/Outliner_Groups/#outliner/modules/mesh_preview_module.js",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/#outliner/modules/mesh_preview_module.js",
+      "size": 103501,
+      "sha256": "848ece139030235923aa831ae8e4b8130620c11783d2186bcb6e3a65cbfd2eb2"
+    },
+    {
+      "path": "@active/Outliner_Groups/#outliner/modules/subd_module.js",
+      "bundlePath": "_active/Outliner_Groups/#outliner/modules/subd_module.js",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/#outliner/modules/subd_module.js",
+      "size": 84190,
+      "sha256": "88a9af48c7dfeecee21e1ff938655c2e29d4ffdbf288295a6bf65ecb54006c71"
+    },
+    {
+      "path": "@active/Outliner_Groups/#outliner/modules/wireframe_module.js",
+      "bundlePath": "_active/Outliner_Groups/#outliner/modules/wireframe_module.js",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/#outliner/modules/wireframe_module.js",
+      "size": 21419,
+      "sha256": "d30a847a41e75061cb37d2bd40540d6a74e284770d7907f30094aaac360762df"
+    },
+    {
+      "path": "@active/Outliner_Groups/#outliner/outliner_colorizer.js",
+      "bundlePath": "_active/Outliner_Groups/#outliner/outliner_colorizer.js",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/#outliner/outliner_colorizer.js",
+      "size": 29741,
+      "sha256": "30a4fd28ece40098eb599bb8058fb393cecc24d62febb701a89a61d8eb52fc34"
+    },
+    {
+      "path": "@active/Outliner_Groups/#outliner/outliner_constants.js",
+      "bundlePath": "_active/Outliner_Groups/#outliner/outliner_constants.js",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/#outliner/outliner_constants.js",
+      "size": 7850,
+      "sha256": "1e50b7d3326f55c10beea4dae0b12ced74fc9499eb7593cddb20ec6cc08ba3c5"
+    },
+    {
+      "path": "@active/Outliner_Groups/#outliner/outliner_edit_mode.js",
+      "bundlePath": "_active/Outliner_Groups/#outliner/outliner_edit_mode.js",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/#outliner/outliner_edit_mode.js",
+      "size": 40511,
+      "sha256": "bc2db04bd0943d32413d62d331493f10c37e9833128a9cb2b69023f5595ce5a3"
+    },
+    {
+      "path": "@active/Outliner_Groups/#outliner/outliner_modifier_rules.js",
+      "bundlePath": "_active/Outliner_Groups/#outliner/outliner_modifier_rules.js",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/#outliner/outliner_modifier_rules.js",
+      "size": 12383,
+      "sha256": "3ba3934a2b68c5d78f090390d5b23115719d0972c1a810cebc369316fb10c8c2"
+    },
+    {
+      "path": "@active/Outliner_Groups/#outliner/outliner_module_system.js",
+      "bundlePath": "_active/Outliner_Groups/#outliner/outliner_module_system.js",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/#outliner/outliner_module_system.js",
+      "size": 114390,
+      "sha256": "4fb1fb632e7c9bfec03f5e4a97be3614eca0ad461be0230db3e856bceca56e1d"
+    },
+    {
+      "path": "@active/Outliner_Groups/#outliner/outliner_presets.js",
+      "bundlePath": "_active/Outliner_Groups/#outliner/outliner_presets.js",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/#outliner/outliner_presets.js",
+      "size": 24486,
+      "sha256": "99da78c448e92f793a315be9791aa370cf439c2d9b0f54a01c2c00967e49c828"
+    },
+    {
+      "path": "@active/Outliner_Groups/#outliner/outliner_settings_ui.js",
+      "bundlePath": "_active/Outliner_Groups/#outliner/outliner_settings_ui.js",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/#outliner/outliner_settings_ui.js",
+      "size": 40469,
+      "sha256": "0213d48929ea24bf79f6acd5977c88c090268a82180ca8292c3ae5393d4f93e5"
+    },
+    {
+      "path": "@active/Outliner_Groups/#outliner/outliner_state.js",
+      "bundlePath": "_active/Outliner_Groups/#outliner/outliner_state.js",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/#outliner/outliner_state.js",
+      "size": 2703,
+      "sha256": "1f950ab7f3afc3b6ece06332e417c009e95a961b46f3afc031416e5c210ef843"
+    },
+    {
+      "path": "@active/Outliner_Groups/#outliner/outliner_storage.js",
+      "bundlePath": "_active/Outliner_Groups/#outliner/outliner_storage.js",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/#outliner/outliner_storage.js",
+      "size": 9219,
+      "sha256": "5c5ab9029d834561801622ad5ef35a7496ec43164b513a2dd4e06da14f6c8618"
+    },
+    {
+      "path": "@active/Outliner_Groups/#outliner/outliner_styles.js",
+      "bundlePath": "_active/Outliner_Groups/#outliner/outliner_styles.js",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/#outliner/outliner_styles.js",
+      "size": 29834,
+      "sha256": "69854779fb80ab4d62fb53eb135c238661c165b261970326d256392250673bf0"
+    },
+    {
+      "path": "@active/Outliner_Groups/#outliner/outliner_tab_manager.js",
+      "bundlePath": "_active/Outliner_Groups/#outliner/outliner_tab_manager.js",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/#outliner/outliner_tab_manager.js",
+      "size": 18402,
+      "sha256": "468887c5a5e094b397c562c4eb8975f66a7ca80151ac4faf4848b82cd80dbd51"
+    },
+    {
+      "path": "@active/Outliner_Groups/Outliner_Groups.js",
+      "bundlePath": "_active/Outliner_Groups/Outliner_Groups.js",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/Outliner_Groups.js",
+      "size": 9423,
+      "sha256": "6ab99e865d28ae62589a5d69a30c9c5ab625e42d51a4f39f0584a859f3353210"
+    },
+    {
+      "path": "@active/Outliner_Groups/Outliner_Groups_info.json",
+      "bundlePath": "_active/Outliner_Groups/Outliner_Groups_info.json",
+      "repoPath": "packages/outliner-groups/files/_active/Outliner_Groups/Outliner_Groups_info.json",
+      "size": 2392,
+      "sha256": "a00ec59f509740a1f824040a5579c2e183acf421637886d20b90d7a18cc62b43"
+    },
+    {
+      "path": "@localization/Outliner_Groups_lang_ru.json",
+      "bundlePath": "_localization/Outliner_Groups_lang_ru.json",
+      "repoPath": "packages/outliner-groups/files/_localization/Outliner_Groups_lang_ru.json",
+      "size": 4305,
+      "sha256": "ac94561cfb1cbecd39c7ee687b98e536fdb32407fa1666447793134f0b4503c1"
+    }
+  ]
+}

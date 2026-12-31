@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="spot" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#15171b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#15171b"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#spot)"/>
+  <rect x="28" y="28" width="1224" height="664" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <g><rect x="350" y="185" width="172" height="156" rx="10" fill="#1d2026" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+                <circle cx="436" cy="263" r="30" fill="none" stroke="#9ca3af" stroke-width="1.6"/>
+                <rect x="418" y="245" width="36" height="36" rx="6" fill="none" stroke="#e4e7ec" stroke-opacity="0.5" stroke-width="1.2"/><rect x="550" y="185" width="172" height="156" rx="10" fill="#1d2026" stroke="#f59e0b" stroke-opacity="0.8" stroke-width="1.5"/>
+                <circle cx="636" cy="263" r="30" fill="none" stroke="#f59e0b" stroke-width="1.6"/>
+                <rect x="618" y="245" width="36" height="36" rx="6" fill="none" stroke="#e4e7ec" stroke-opacity="0.5" stroke-width="1.2"/><rect x="750" y="185" width="172" height="156" rx="10" fill="#1d2026" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+                <circle cx="836" cy="263" r="30" fill="none" stroke="#9ca3af" stroke-width="1.6"/>
+                <rect x="818" y="245" width="36" height="36" rx="6" fill="none" stroke="#e4e7ec" stroke-opacity="0.5" stroke-width="1.2"/><rect x="350" y="370" width="172" height="156" rx="10" fill="#1d2026" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+                <circle cx="436" cy="448" r="30" fill="none" stroke="#9ca3af" stroke-width="1.6"/>
+                <rect x="418" y="430" width="36" height="36" rx="6" fill="none" stroke="#e4e7ec" stroke-opacity="0.5" stroke-width="1.2"/><rect x="550" y="370" width="172" height="156" rx="10" fill="#1d2026" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+                <circle cx="636" cy="448" r="30" fill="none" stroke="#9ca3af" stroke-width="1.6"/>
+                <rect x="618" y="430" width="36" height="36" rx="6" fill="none" stroke="#e4e7ec" stroke-opacity="0.5" stroke-width="1.2"/><rect x="750" y="370" width="172" height="156" rx="10" fill="#1d2026" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+                <circle cx="836" cy="448" r="30" fill="none" stroke="#9ca3af" stroke-width="1.6"/>
+                <rect x="818" y="430" width="36" height="36" rx="6" fill="none" stroke="#e4e7ec" stroke-opacity="0.5" stroke-width="1.2"/></g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#9ca3af">
+    <rect x="52" y="52" width="88" height="28" rx="6" fill="#1d2026" stroke="#f59e0b" stroke-opacity="0.45"/>
+    <text x="66" y="71" fill="#e4e7ec" letter-spacing="1.2">ASSETS</text>
+    <text x="1228" y="71" text-anchor="end" fill="#6b7280">PCMC // v1.0.0</text>
+    <text x="52" y="664" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="600" fill="#f3f4f6">Icons</text>
+    <text x="1228" y="664" text-anchor="end" fill="#6b7280">16:9 CAD PREVIEW</text>
+  </g>
+</svg>

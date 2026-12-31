@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Менеджер модов",
+    "en": "Mod Manager"
+  },
+  "author": "PCMC Team",
+  "version": "13.10.0",
+  "summary": {
+    "ru": "Центр управления модами, Ghost Mode, точками восстановления и встроенным магазином PCMC Store с проверкой подлинности Ed25519.",
+    "en": "Central manager for installed mods, Ghost Mode, restore points, and the integrated PCMC Store with Ed25519 trust verification."
+  },
+  "description": {
+    "ru": "<p>Главный инструмент администрирования коллекции PCMC: управление активными модами, резервное копирование, обслуживание данных и установка пакетов из магазина.</p><h4>Основные возможности</h4><ul><li><strong>Дерево модов и Ghost Mode:</strong> Включение и отключение скриптов и папок (<code>mods_config.json</code>), защита системных пакетов ядра и настраиваемый режим маскировки модов (<code>ghost_config.json</code>).</li><li><strong>Магазин PCMC Store:</strong> Адаптивная плиточная витрина с поиском, фильтрами статусов, карточкой товара в Split View и галереей Lightbox, закреплением версий и пакетным обновлением.</li><li><strong>Безопасность и доверие:</strong> Проверка официального реестра подписью Ed25519, защита от отката версий, сертификаты сторонних репозиториев, встроенный PKZIP-кодек с проверкой SHA-256 и санитизация HTML/SVG через <code>DOMParser</code>.</li><li><strong>Зависимости и откаты:</strong> Топологический резолвер зависимостей и конфликтов, автоматические бекапы перед любыми операциями в <code>Mods_data/#backup/ModManager/</code> и создание точек восстановления.</li><li><strong>Системные инструменты:</strong> Масштабируемое окно с сохранением размера, очистка кэша, хранилища и мусора LocalStorage, а также публичное API <code>window.PCMC_ModManager</code>.</li></ul>",
+    "en": "<p>Primary administration hub for the PCMC collection covering mod toggling, backups, storage maintenance, and package installation via PCMC Store.</p><h4>Key Features</h4><ul><li><strong>Mod Tree and Ghost Mode:</strong> Enable or disable individual scripts and folders (<code>mods_config.json</code>), protect core packages, and configure Ghost Mode visibility (<code>ghost_config.json</code>).</li><li><strong>PCMC Store:</strong> Responsive tile grid with search, status filters, split-view package details with Lightbox gallery, version pinning, and batch updates.</li><li><strong>Trust and Hardening:</strong> Ed25519 signature verification for the official registry, rollback protection, signed third-party repo certificates, zero-dependency PKZIP codec with SHA-256 checks, and <code>DOMParser</code> HTML/SVG sanitization.</li><li><strong>Dependencies and Rollback:</strong> Topological dependency/conflict resolver, automatic operation backups in <code>Mods_data/#backup/ModManager/</code>, and manual restore points.</li><li><strong>System Tools:</strong> Resizable window with persisted dimensions, cache/storage/LocalStorage cleaners, and the public <code>window.PCMC_ModManager</code> API.</li></ul>"
+  }
+}

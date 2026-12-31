@@ -1,0 +1,17 @@
+{
+    "title": {
+        "ru": "Калькулятор массы",
+        "en": "Mass Inspector"
+    },
+    "author": "PCMC",
+    "version": "1.0.0",
+    "summary": {
+        "ru": "Рассчитывает массу выделенного тела по объему из панели Selection и выбранному материалу с возможностью ручного ввода плотности и экспорта в JSON.",
+        "en": "Calculates the mass of a selected object using volume from the Selection panel and a built-in material density database with JSON export."
+    },
+    "description": {
+        "ru": "<p>Перетаскиваемый калькулятор физических параметров выделенной геометрии для быстрой оценки веса деталей в Plasticity.</p><h4>Основные возможности</h4><ul><li><strong>Чтение панели Selection</strong> — автоматически извлекает объем и площадь поверхности выделенного объекта (поддерживаются единицы <code>mm</code>, <code>cm</code> и <code>m</code>) с конвертацией в <code>cm3</code> и <code>cm2</code>.</li><li><strong>База плотностей материалов</strong> — встроенный список из более чем 85 материалов по категориям: металлы (19), пластики (11), породы дерева (55) и прочие (FR4, стекло, алмаз, углеволокно, вода).</li><li><strong>Ручной расчет и экспорт</strong> — поле ручного ввода плотности (<code>kg/m3</code>) с мгновенным пересчетом массы (автопереключение между <code>g</code> и <code>kg</code>) и сохранением отчета в <code>.json</code>.</li></ul>",
+        "en": "<p>Draggable physical property calculator for estimating part weight directly from Plasticity's <code>Selection</code> readout.</p><h4>Key Features</h4><ul><li><strong>Selection Panel Parsing</strong> — reads volume and surface area from the native <code>Selection</code> panel (supports <code>mm</code>, <code>cm</code>, and <code>m</code>) and normalizes values to <code>cm3</code> and <code>cm2</code>.</li><li><strong>Material Density Database</strong> — built-in library of over 85 materials grouped into Metals (19), Plastics (11), Woods (55), and Other (FR4, Glass, Diamond, Carbon Fiber, Water).</li><li><strong>Custom Density and Export</strong> — editable density input (<code>kg/m3</code>) with live mass calculation (auto-switches between <code>g</code> and <code>kg</code>) and one-click JSON report export.</li></ul>"
+    },
+    "name": "Mass_Inspector"
+}

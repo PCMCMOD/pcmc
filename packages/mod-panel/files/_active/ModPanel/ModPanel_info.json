@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "Панель модов (ModPanel)",
+    "en": "Mod Panel"
+  },
+  "author": "PCMC",
+  "version": "6.3.1",
+  "summary": {
+    "ru": "Умная перетаскиваемая док-станция для кнопок модов с сортировкой Drag & Drop, встраиванием в верхний тулбар, режимом сайдбара и сохранением настроек в Storage.",
+    "en": "Smart draggable dock for mod buttons featuring Drag & Drop reordering, Top Bar integration, Sidebar Style mode, and persistent Storage settings."
+  },
+  "description": {
+    "ru": "<p>Центральная панель управления кнопками модификаций PCMC, автоматически собирающая кнопки запуска с учетом семантических фильтров.</p><h4>Основные возможности</h4><ul><li><strong>Умная док-станция</strong> — перетаскивание логотипа перемещает панель в любую точку с привязкой к левому/правому краю, левый клик сворачивает/разворачивает док, а правый клик по логотипу переключает горизонтальный и вертикальный режимы.</li><li><strong>Вкладка Buttons</strong> — сортировка кнопок (включая саму кнопку логотипа) через Drag & Drop, переключатели видимости и перенос отдельных кнопок между панелью и верхним тулбаром (<code>Top Bar</code>).</li><li><strong>Вкладка Appearance</strong> — режим бокового сайдбара (<code>Sidebar Style</code>) с синхронизацией стилей из <code>Icon_Colorizer</code> или ручной настройкой цвета, прозрачности, размеров кнопок и иконок, отступов, скругления и анимации наведения, а также выбор точки привязки в <code>Top Bar</code>.</li><li><strong>Интеграция и хранение</strong> — настройки, позиция и состояние свернутости хранятся в <code>api.storage</code> (<code>modPanelSettings</code>, <code>modPanelPosition</code>, <code>modPanelCollapsed</code>), доступен API <code>window.modPanelAPI.setActive</code>.</li></ul>",
+    "en": "<p>Central dock that automatically captures PCMC mod launcher buttons using semantic attribute filtering.</p><h4>Key Features</h4><ul><li><strong>Smart Draggable Dock</strong> — drag the logo button anywhere with automatic left/right edge snapping, left-click to collapse or expand, and right-click the logo to toggle horizontal or vertical orientation.</li><li><strong>Buttons Settings Tab</strong> — Drag & Drop reordering (including the logo toggle button), per-button visibility switches, and per-button placement between the dock <code>Panel</code> and Plasticity's <code>Top Bar</code>.</li><li><strong>Appearance Settings Tab</strong> — <code>Sidebar Style</code> mode syncing with <code>Icon_Colorizer</code> or using custom color, opacity, button/icon sizes, spacing, corner radius, hover animation, and <code>Top Bar</code> alignment options.</li><li><strong>Persistence and API</strong> — saves settings, coordinates, and collapsed state in <code>api.storage</code> (<code>modPanelSettings</code>, <code>modPanelPosition</code>, <code>modPanelCollapsed</code>) and exposes <code>window.modPanelAPI.setActive</code>.</li></ul>"
+  }
+}

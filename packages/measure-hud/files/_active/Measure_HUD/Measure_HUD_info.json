@@ -1,0 +1,17 @@
+{
+    "title": {
+        "ru": "Стиль измерений",
+        "en": "Measure Styler"
+    },
+    "author": "PCMC",
+    "version": "1.1.0",
+    "summary": {
+        "ru": "Настройка внешнего вида статических и интерактивных меток измерений во вьюпорте Plasticity.",
+        "en": "Customizes the appearance of static and interactive measurement labels in the Plasticity viewport."
+    },
+    "description": {
+        "ru": "<p>Мод для гибкой стилизации индикаторов и полей ввода размеров во вьюпорте Plasticity.</p><h4>Основные возможности</h4><ul><li><strong>Раздельные профили</strong> — независимая настройка внешнего вида для статических (отображение) и интерактивных (ввод) измерений.</li><li><strong>Типографика и геометрия</strong> — выбор шрифта, размера текста и радиуса скругления углов.</li><li><strong>Цвета и прозрачность</strong> — настройка цвета фона, его прозрачности и цвета текста.</li><li><strong>Стабильное отслеживание</strong> — корректно обрабатывает обновления текстовых узлов, сохраняя стилизацию статических размеров.</li></ul>",
+        "en": "<p>Flexible styling tool for dimension labels and measurement input overlays in the Plasticity viewport.</p><h4>Key Features</h4><ul><li><strong>Separate Profiles</strong> — independent visual presets for static display measurements and interactive input fields.</li><li><strong>Typography and Shape</strong> — configurable font family, font size, and corner border radius.</li><li><strong>Colors and Opacity</strong> — custom background color, opacity, and label ink color.</li><li><strong>Reliable Tracking</strong> — observes character-data mutations so static measurement labels keep their styling consistently.</li></ul>"
+    },
+    "name": "Measure_HUD"
+}

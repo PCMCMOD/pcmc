@@ -1,0 +1,16 @@
+{
+  "title": {
+    "ru": "CommandHub",
+    "en": "CommandHub"
+  },
+  "author": "PCMC Team",
+  "version": "1.3.2",
+  "summary": {
+    "ru": "Единый центр поиска и запуска команд, макросов и пресетов с анализом конфликтов горячих клавиш, их редактированием в JSON5 и панелью избранного.",
+    "en": "Central hub for searching and running commands, macros, and presets with live shortcut conflict analysis, JSON5 keymap editing, and a favorites bar."
+  },
+  "description": {
+    "ru": "<p>Комплексный каталог всех команд Plasticity, модов PCMC, пользовательских макросов и сохраненных пресетов диалогов с полноценным менеджером горячих клавиш.</p><h4>Основные возможности</h4><ul><li><strong>Поиск и группировка:</strong> Виртуализированный список команд с поиском, фильтрацией по категориям и режимом «Группировка по шорткатам» (конфликты, переопределения, пользовательские, стандартные, отключенные через <code>unset!</code>, без клавиш).</li><li><strong>Анализ конфликтов шорткатов:</strong> Проверка по живой модели DOM в стиле <code>atom-keymap</code> (<code>ambiguous</code>, <code>shadowed</code>, <code>overridden</code>, <code>overrides</code>, <code>prefix</code>) и отображение перечеркнутого исходного сочетания.</li><li><strong>Редактор клавиш и безопасность JSON5:</strong> Назначение, замена, сброс и отключение стандартных клавиш (<code>unset!</code>) через контекстное меню с атомарной записью в формате JSON5 и ротацией бэкапов в <code>~/.plasticity/config/v2/pcmc-backups/</code>.</li><li><strong>Пресеты и Избранное:</strong> Запуск сохраненных пресетов, закрепление плавающей панели избранных команд (<code>PCMC_UI.Toolbars</code>) и встроенный выборщик команд (<code>window.CommandHub.openPicker</code>) для других модов.</li></ul>",
+    "en": "<p>Unified command catalog for Plasticity actions, PCMC mod commands, macros, and dialog presets with an integrated shortcut manager.</p><h4>Key Features</h4><ul><li><strong>Search and Views:</strong> Virtualized command list with live search, category grouping, and a Group by Shortcuts view (conflicts, overrides and delays, user, default, disabled via <code>unset!</code>, and unbound).</li><li><strong>Live Conflict Analysis:</strong> Evaluates bindings against the live DOM using <code>atom-keymap</code> priority and specificity rules (<code>ambiguous</code>, <code>shadowed</code>, <code>overridden</code>, <code>overrides</code>, <code>prefix</code>) and shows struck-through original defaults.</li><li><strong>Safe JSON5 Keymap Editing:</strong> Assign, replace, remove, or <code>unset!</code> default shortcuts from the row context menu using a <code>__proto__</code>-safe JSON5 parser/writer with atomic writes and rotating backups in <code>~/.plasticity/config/v2/pcmc-backups/</code>.</li><li><strong>Presets and Favorites:</strong> Execute saved command presets, pin a floating Favorites toolbar via <code>PCMC_UI.Toolbars</code>, and expose <code>window.CommandHub.openPicker</code> for other mods.</li></ul>"
+  }
+}

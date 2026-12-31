@@ -1,0 +1,56 @@
+{
+  "id": "pcmc-select-similar",
+  "name": "PCMC_SelectSimilar",
+  "version": "2.4.2",
+  "kind": "mod",
+  "category": "selection",
+  "author": "PCMC",
+  "icon": "select",
+  "media": {
+    "cover": "media/pcmc-select-similar/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "description": {
+    "ru": "Поиск похожих тел и суб-геометрии, заливка граней внутри контура рёбер (Fill Selection) и детектор 3D-пересечений (коллизий).",
+    "en": "Selects similar bodies and sub-geometry, fills faces inside closed edge loops (Fill Selection), and detects 3D body intersections."
+  },
+  "longDescription": {
+    "ru": "<p>Комплекс геометрического отбора (<code>command:pcmc-mod:select-similar</code>) с поддержкой отмены долгих вычислений по <code>Escape</code>, пакетной оценкой через ядро Parasolid и фильтрацией по видимости/материалу.</p><h4>Выбор похожих (Bodies / Sub-geometry)</h4><ul><li><strong>Тела:</strong> Сопоставление по топологии (число граней, рёбер, вершин), объему/площади, площади поверхности/периметру, типам граней, диаметрам отверстий и цилиндров, касательным кривых, материалу и видимости (Visible / Solo Only).</li><li><strong>Суб-геометрия:</strong> Поиск граней и рёбер по типу поверхности/кривой, площади, длине/периметру, радиусу/диаметру (включая торы), нормалям, оси экструзии и гладким касательным цепочкам (Flood-Fill по G1).</li><li><strong>Быстрые команды CommandHub:</strong> <code>select-similar-topology</code>, <code>select-similar-size</code>, <code>select-similar-normal</code>, <code>select-similar-dir</code>.</li></ul><h4>Заливка контура (Fill Selection) и пересечения</h4><ul><li><strong>Boundary Fill (<code>command:pcmc-mod:fill-selection</code>):</strong> Преобразует один или несколько замкнутых контуров рёбер в выделение граней внутри или снаружи; повторный вызов инвертирует сторону (Inside / Outside).</li><li><strong>Поиск коллизий:</strong> Двухфазный алгоритм (Broad-phase Box3 AABB + Narrow-phase Moller Triangle-Triangle) для команд <code>select-intersecting</code> (пересекающие выбранное тело) и <code>select-all-intersections</code> (все самопересечения в сцене).</li></ul>",
+    "en": "<p>Advanced geometry selection suite (<code>command:pcmc-mod:select-similar</code>) featuring cancellable operations via <code>Escape</code>, batched Parasolid kernel queries, and visibility/material filtering.</p><h4>Select Similar (Bodies and Sub-Geometry)</h4><ul><li><strong>Bodies:</strong> Matches by topology counts, volume/area, surface area/perimeter, face types, hole/cylinder diameters, curve tangent direction, assigned material, and Visible/Solo status.</li><li><strong>Sub-Geometry:</strong> Filters faces and edges by surface/curve type, area, length/perimeter, radius/diameter (including tori), normal/tangent vectors, extrusion/sweep axis, and G1 tangent Flood-Fill.</li><li><strong>Quick CommandHub Actions:</strong> <code>select-similar-topology</code>, <code>select-similar-size</code>, <code>select-similar-normal</code>, and <code>select-similar-dir</code>.</li></ul><h4>Boundary Fill and Collision Detection</h4><ul><li><strong>Fill Selection (<code>command:pcmc-mod:fill-selection</code>):</strong> Converts one or multiple closed edge loops into face selections; invoking again toggles between Inside and Outside regions.</li><li><strong>3D Intersections:</strong> Two-phase collision solver (Parasolid Box3 AABB + Moller 3D triangle-triangle tests) powering <code>select-intersecting</code> and scene-wide <code>select-all-intersections</code>.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core",
+      "pcmc-editor"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 209241,
+  "files": [
+    {
+      "path": "@active/PCMC_SelectSimilar.js",
+      "bundlePath": "_active/PCMC_SelectSimilar.js",
+      "repoPath": "packages/pcmc-select-similar/files/_active/PCMC_SelectSimilar.js",
+      "size": 202311,
+      "sha256": "1e25b3805565ea2043c8d537a43ed3e924f6afb6527aaf24b22ed5701091a5b7"
+    },
+    {
+      "path": "@localization/PCMC_SelectSimilar_lang_ru.json",
+      "bundlePath": "_localization/PCMC_SelectSimilar_lang_ru.json",
+      "repoPath": "packages/pcmc-select-similar/files/_localization/PCMC_SelectSimilar_lang_ru.json",
+      "size": 6930,
+      "sha256": "29eefd1152441002f4e5df26b6ede03f885e5c922b220db7a09a9c21d081d962"
+    }
+  ]
+}

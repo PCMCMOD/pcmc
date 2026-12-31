@@ -1,0 +1,114 @@
+{
+  "id": "mod-manager",
+  "name": "_ModManager",
+  "version": "13.10.0",
+  "kind": "core",
+  "category": "core",
+  "author": "PCMC Team",
+  "icon": "settings",
+  "media": {
+    "cover": "media/mod-manager/cover.svg"
+  },
+  "core": true,
+  "ghost": true,
+  "defaultEnabled": true,
+  "installRoot": "@active/_ModManager",
+  "description": {
+    "ru": "Центр управления модами, Ghost Mode, точками восстановления и встроенным магазином PCMC Store с проверкой подлинности Ed25519.",
+    "en": "Central manager for installed mods, Ghost Mode, restore points, and the integrated PCMC Store with Ed25519 trust verification."
+  },
+  "longDescription": {
+    "ru": "<p>Главный инструмент администрирования коллекции PCMC: управление активными модами, резервное копирование, обслуживание данных и установка пакетов из магазина.</p><h4>Основные возможности</h4><ul><li><strong>Дерево модов и Ghost Mode:</strong> Включение и отключение скриптов и папок (<code>mods_config.json</code>), защита системных пакетов ядра и настраиваемый режим маскировки модов (<code>ghost_config.json</code>).</li><li><strong>Магазин PCMC Store:</strong> Адаптивная плиточная витрина с поиском, фильтрами статусов, карточкой товара в Split View и галереей Lightbox, закреплением версий и пакетным обновлением.</li><li><strong>Безопасность и доверие:</strong> Проверка официального реестра подписью Ed25519, защита от отката версий, сертификаты сторонних репозиториев, встроенный PKZIP-кодек с проверкой SHA-256 и санитизация HTML/SVG через <code>DOMParser</code>.</li><li><strong>Зависимости и откаты:</strong> Топологический резолвер зависимостей и конфликтов, автоматические бекапы перед любыми операциями в <code>Mods_data/#backup/ModManager/</code> и создание точек восстановления.</li><li><strong>Системные инструменты:</strong> Масштабируемое окно с сохранением размера, очистка кэша, хранилища и мусора LocalStorage, а также публичное API <code>window.PCMC_ModManager</code>.</li></ul>",
+    "en": "<p>Primary administration hub for the PCMC collection covering mod toggling, backups, storage maintenance, and package installation via PCMC Store.</p><h4>Key Features</h4><ul><li><strong>Mod Tree and Ghost Mode:</strong> Enable or disable individual scripts and folders (<code>mods_config.json</code>), protect core packages, and configure Ghost Mode visibility (<code>ghost_config.json</code>).</li><li><strong>PCMC Store:</strong> Responsive tile grid with search, status filters, split-view package details with Lightbox gallery, version pinning, and batch updates.</li><li><strong>Trust and Hardening:</strong> Ed25519 signature verification for the official registry, rollback protection, signed third-party repo certificates, zero-dependency PKZIP codec with SHA-256 checks, and <code>DOMParser</code> HTML/SVG sanitization.</li><li><strong>Dependencies and Rollback:</strong> Topological dependency/conflict resolver, automatic operation backups in <code>Mods_data/#backup/ModManager/</code>, and manual restore points.</li><li><strong>System Tools:</strong> Resizable window with persisted dimensions, cache/storage/LocalStorage cleaners, and the public <code>window.PCMC_ModManager</code> API.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core"
+    ]
+  },
+  "recommends": [],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "showcase.json",
+      "mod_presets.json"
+    ],
+    "localStorage": [
+      "pcmc_mm_window_size",
+      "pcmc_mm_detail_width"
+    ],
+    "personalLocalStorage": []
+  },
+  "totalSize": 392838,
+  "bundle": {
+    "repoPath": "packages/mod-manager/bundle.zip",
+    "size": 98136,
+    "sha256": "9244c2615a04b50837d1079bce359d829f7a6e3ed331e62ccdb79dff7d0742c9"
+  },
+  "files": [
+    {
+      "path": "@active/_ModManager/#presets/mod_presets.js",
+      "bundlePath": "_active/_ModManager/#presets/mod_presets.js",
+      "repoPath": "packages/mod-manager/files/_active/_ModManager/#presets/mod_presets.js",
+      "size": 9228,
+      "sha256": "65ceebd7a431604cb8df9e800b7170d6a7880200b119a386e0293f8d8a8cca54"
+    },
+    {
+      "path": "@active/_ModManager/#store/store_client.js",
+      "bundlePath": "_active/_ModManager/#store/store_client.js",
+      "repoPath": "packages/mod-manager/files/_active/_ModManager/#store/store_client.js",
+      "size": 62246,
+      "sha256": "a8147502e1c6895c4c7284bdc15fda06c15789d57c7d9d883a1a4573d131cbd7"
+    },
+    {
+      "path": "@active/_ModManager/#store/store_resolver.js",
+      "bundlePath": "_active/_ModManager/#store/store_resolver.js",
+      "repoPath": "packages/mod-manager/files/_active/_ModManager/#store/store_resolver.js",
+      "size": 7660,
+      "sha256": "bf7e4fde1cafd163ed7c1e7c91adc5c383015dbb634360c4385a4958d5625bdc"
+    },
+    {
+      "path": "@active/_ModManager/#store/store_ui.js",
+      "bundlePath": "_active/_ModManager/#store/store_ui.js",
+      "repoPath": "packages/mod-manager/files/_active/_ModManager/#store/store_ui.js",
+      "size": 102724,
+      "sha256": "28091579351fd436e7bfc174b641589e6b3f94a8f1665f22e81b62d123fa3424"
+    },
+    {
+      "path": "@active/_ModManager/#store/store_zip.js",
+      "bundlePath": "_active/_ModManager/#store/store_zip.js",
+      "repoPath": "packages/mod-manager/files/_active/_ModManager/#store/store_zip.js",
+      "size": 10969,
+      "sha256": "f3b145fba138b05fdaf8bfff2963f5f491f1578effb40fc3f4cb4d32b1a4af41"
+    },
+    {
+      "path": "@active/_ModManager/_ModManager.js",
+      "bundlePath": "_active/_ModManager/_ModManager.js",
+      "repoPath": "packages/mod-manager/files/_active/_ModManager/_ModManager.js",
+      "size": 167886,
+      "sha256": "ceb3c2afd3d2d4c122e99c9b16a15b8870f9e65b1eccbfa0055f203de1e94e05"
+    },
+    {
+      "path": "@active/_ModManager/_ModManager_info.json",
+      "bundlePath": "_active/_ModManager/_ModManager_info.json",
+      "repoPath": "packages/mod-manager/files/_active/_ModManager/_ModManager_info.json",
+      "size": 3844,
+      "sha256": "22e80f759c594b8b9f47e47b9556995b7611c1a12a2ed873c986cc206e876b0f"
+    },
+    {
+      "path": "@localization/_ModManager_lang_ru.json",
+      "bundlePath": "_localization/_ModManager_lang_ru.json",
+      "repoPath": "packages/mod-manager/files/_localization/_ModManager_lang_ru.json",
+      "size": 24684,
+      "sha256": "c5bbb639dd4cb819ab6425d20df38988e0039daabda0c038f32d254f41d38f85"
+    },
+    {
+      "path": "@active/_General_info.json",
+      "bundlePath": "_active/_General_info.json",
+      "repoPath": "packages/mod-manager/files/_active/_General_info.json",
+      "size": 3597,
+      "sha256": "98a6c7e55cf77d33632bd0a684353f4a7c72f014b7b50f406bb7f3e2bd0fac63"
+    }
+  ]
+}

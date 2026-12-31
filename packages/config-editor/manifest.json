@@ -1,0 +1,65 @@
+{
+  "id": "config-editor",
+  "name": "Config_Editor",
+  "version": "1.3.2",
+  "kind": "mod",
+  "category": "workflow",
+  "author": "PCMC",
+  "icon": "settings",
+  "media": {
+    "cover": "media/config-editor/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "installRoot": "@active/Config_Editor",
+  "description": {
+    "ru": "Визуальный редактор keymap.json и settings.json в формате JSON5 с мастером блокировки клавиш, проверкой конфликтов, автокомплитом команд и атомарными бэкапами.",
+    "en": "Visual JSON5 editor for Plasticity's keymap.json and settings.json featuring a Block Keys wizard, command autocomplete, directive controls, and atomic backups."
+  },
+  "longDescription": {
+    "ru": "<p>Самостоятельный визуальный редактор конфигурационных файлов Plasticity (<code>keymap.json</code> и <code>settings.json</code>), открывающийся по кнопке в правом нижнем углу экрана.</p><h4>Основные возможности</h4><ul><li><strong>Редактор Keymap:</strong> Понятные заголовки контекстов с переключением на сырой селектор, выбор действия (команда, <code>unset!</code>, <code>abort!</code>, <code>native!</code>), автокомплит и навигация стрелками/<code>Enter</code>/<code>Esc</code>.</li><li><strong>Мастер блокировки клавиш:</strong> Отдельное боковое окно для массовой блокировки команд (<code>abort!</code>/<code>unset!</code>) с поиском по 187+ известным командам и записью сочетаний даже при возврате фокуса во вьюпорт (<code>Esc</code> завершает запись или закрывает окно).</li><li><strong>Редактор Settings:</strong> Редактирование чисел, переключателей, строк и массивов (включая <code>CommandPalette.favorites</code> с выбором команд).</li><li><strong>Безопасность данных:</strong> Встроенный JSON5-парсер без <code>eval</code>, блокировка сохранения нечитаемых файлов, предупреждение о дублях и внешних изменениях на диске, запрос подтверждения несохраненных правок и ротация бэкапов в <code>config/v2/pcmc-backups/</code>.</li></ul>",
+    "en": "<p>Standalone visual editor for Plasticity's <code>keymap.json</code> and <code>settings.json</code> files, accessible via the bottom-right launcher button.</p><h4>Key Features</h4><ul><li><strong>Keymap Editor:</strong> Human-readable context headers with raw selector toggle, per-binding action selector (command, <code>unset!</code>, <code>abort!</code>, <code>native!</code>), command autocomplete, and keyboard navigation (Arrows, <code>Enter</code>, <code>Esc</code>).</li><li><strong>Block Keys Wizard:</strong> Side tool window for bulk-disabling shortcuts (<code>abort!</code>/<code>unset!</code>) across 187+ known commands, capturing key combinations in capture phase even when Plasticity steals focus (<code>Esc</code> stops recording or closes).</li><li><strong>Settings Editor:</strong> Edits numeric, boolean, string, and array settings (including <code>CommandPalette.favorites</code> with command picker).</li><li><strong>Data Safety:</strong> Built-in <code>__proto__</code>-safe JSON5 parser/writer without <code>eval</code>, unreadable file protection, duplicate/disk-change warnings, unsaved-edits confirmation, and rotating backups in <code>config/v2/pcmc-backups/</code>.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "config_editor_size.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 95408,
+  "files": [
+    {
+      "path": "@active/Config_Editor/Config_Editor.js",
+      "bundlePath": "_active/Config_Editor/Config_Editor.js",
+      "repoPath": "packages/config-editor/files/_active/Config_Editor/Config_Editor.js",
+      "size": 87371,
+      "sha256": "9f8243303a847bd8513cc095fad0b24c32503e7d6284bf4c8b34b65a5099cf97"
+    },
+    {
+      "path": "@active/Config_Editor/Config_Editor_info.json",
+      "bundlePath": "_active/Config_Editor/Config_Editor_info.json",
+      "repoPath": "packages/config-editor/files/_active/Config_Editor/Config_Editor_info.json",
+      "size": 3762,
+      "sha256": "3dbee88e165bb7d9b3062e6ed6914b14dd82896c4ea92849cf291df9f0ba6fb7"
+    },
+    {
+      "path": "@localization/Config_Editor_lang_ru.json",
+      "bundlePath": "_localization/Config_Editor_lang_ru.json",
+      "repoPath": "packages/config-editor/files/_localization/Config_Editor_lang_ru.json",
+      "size": 4275,
+      "sha256": "93e96209c033dc45341f9e049567b60ca9179a1eca05aa557a0f09307e1f4a58"
+    }
+  ]
+}

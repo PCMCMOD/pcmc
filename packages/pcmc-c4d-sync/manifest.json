@@ -1,0 +1,51 @@
+{
+  "id": "pcmc-c4d-sync",
+  "name": "PCMC_C4DSync",
+  "version": "1.3.0",
+  "kind": "bridge",
+  "category": "bridges",
+  "author": "PCMC",
+  "icon": "bridge",
+  "media": {
+    "cover": "media/pcmc-c4d-sync/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "description": {
+    "ru": "Двусторонняя синхронизация камеры вьюпорта Plasticity с Cinema 4D в реальном времени по локальному HTTP-порту.",
+    "en": "Real-time bidirectional camera synchronization between Plasticity and Cinema 4D over a local HTTP bridge."
+  },
+  "longDescription": {
+    "ru": "<p>Обеспечивает плавный двусторонний обмен матрицей и параметрами камеры между Plasticity и Cinema 4D в реальном времени (интеграция в CommandHub как <code>C4D Camera Sync</code> и кнопка в панели).</p><h4>Возможности</h4><ul><li><strong>Сетевое подключение:</strong> Настраиваемые IP (по умолчанию <code>127.0.0.1</code>) и порт (по умолчанию <code>8985</code>) с поддержкой Keep-Alive, быстрым таймаутом отмены запросов и чекбоксом <code>LAN</code> для приватных сетей (по умолчанию разрешен только loopback).</li><li><strong>Плавная интерполяция:</strong> Использует <code>requestAnimationFrame</code> для интерполяции матриц камеры без микроподтормаживаний и без лишней перерисовки в простое.</li><li><strong>Режим Force C4D Master:</strong> Позволяет принудительно закрепить Cinema 4D в роли ведущей камеры независимо от активного фокуса окна.</li><li><strong>Авто-масштаб:</strong> Чекбокс <code>Авто-масштаб</code> автоматически подставляет масштаб из единиц документа Cinema 4D (mm, cm, m, in, ft), а кнопки <code>/10</code> и <code>x10</code> дают ручную поправку.</li></ul>",
+    "en": "<p>Synchronizes camera matrices and viewport framing between Plasticity and Cinema 4D in real time (accessible via the toolbar button and CommandHub command <code>C4D Camera Sync</code>).</p><h4>Features</h4><ul><li><strong>Configurable Endpoint:</strong> Editable host IP (default <code>127.0.0.1</code>) and port (default <code>8985</code>) with HTTP Keep-Alive, fast abort timeouts, and an opt-in <code>LAN</code> toggle for private network IPs (loopback-only by default).</li><li><strong>Smooth Interpolation:</strong> Uses <code>requestAnimationFrame</code> matrix interpolation to eliminate camera jitter while skipping idle viewport updates.</li><li><strong>Force C4D Master:</strong> Option to lock Cinema 4D as the camera master regardless of which application window has focus.</li><li><strong>Auto Scale:</strong> Automatically reads Cinema 4D document units (mm, cm, m, in, ft), with manual <code>/10</code> and <code>x10</code> buttons persisted across sessions.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core",
+      "pcmc-editor"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [
+      "pcmc_c4d_sync.json"
+    ],
+    "localStorage": [],
+    "personalLocalStorage": []
+  },
+  "totalSize": 41213,
+  "files": [
+    {
+      "path": "@active/PCMC_C4DSync.js",
+      "bundlePath": "_active/PCMC_C4DSync.js",
+      "repoPath": "packages/pcmc-c4d-sync/files/_active/PCMC_C4DSync.js",
+      "size": 41213,
+      "sha256": "4aaa7e7657c069c341bbee52866480886a7a343c7b6f6f2fddc3636df462faba"
+    }
+  ]
+}

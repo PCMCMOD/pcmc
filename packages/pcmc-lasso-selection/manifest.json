@@ -1,0 +1,51 @@
+{
+  "id": "pcmc-lasso-selection",
+  "name": "PCMC_LassoSelection",
+  "version": "1.4.0",
+  "kind": "mod",
+  "category": "selection",
+  "author": "PCMC",
+  "icon": "select",
+  "media": {
+    "cover": "media/pcmc-lasso-selection/cover.svg"
+  },
+  "core": false,
+  "ghost": false,
+  "defaultEnabled": true,
+  "description": {
+    "ru": "Набор инструментов выделения поверх вьюпорта: Лассо, Кисть, Полипен и Окружность с поддержкой Window/Crossing и Drill-Down.",
+    "en": "Viewport selection tool suite (Lasso, Brush, Polypen, and Circle) with directional Window/Crossing modes and subgeometry drill-down."
+  },
+  "longDescription": {
+    "ru": "<p>Расширяет стандартное выделение Plasticity четырьмя одноразовыми инструментами с 2D-оверлеем (HiDPI), 3D-проекцией в экранное пространство и интеграцией с CommandHub и ModPanel.</p><h4>Инструменты и команды</h4><ul><li><strong>Lasso (<code>command:pcmc-mod:lasso-selection</code>):</strong> Произвольный замкнутый контур с субпиксельным захватом и обновлением в реальном времени.</li><li><strong>Brush (<code>command:pcmc-mod:brush-selection</code>):</strong> Круглая кисть со шлейфом и изменением радиуса колесом мыши.</li><li><strong>Polypen (<code>command:pcmc-mod:polypen-selection</code>):</strong> Покликовое построение многоугольника с резиновой нитью предпросмотра.</li><li><strong>Circle (<code>command:pcmc-mod:circle-selection</code>):</strong> Радиальное выделение окружностью от центра клика.</li></ul><h4>Логика CAD-выделения</h4><ul><li><strong>Направленный захват:</strong> Протяжка слева направо включает режим <strong>Contains / Window</strong> (полное попадание), справа налево — <strong>Intersects / Crossing</strong> (пересечение); клавиша <code>Alt</code> инвертирует режим.</li><li><strong>Иерархия и Drill-Down:</strong> На пустой сцене выделяются тела, кривые и точки; повторное выделение по уже выбранным телам в режиме Window углубляется в грани, рёбра, вершины и контрольные точки (CV) сплайнов/поверхностей.</li><li><strong>Модификаторы:</strong> Поддержка <code>Shift</code> (добавить), <code>Ctrl</code> (вычесть), <code>Esc</code>/ПКМ (отмена) и учет скрытых папок/режима Isolate.</li></ul>",
+    "en": "<p>Extends Plasticity selection with four one-shot HiDPI canvas overlay tools using 3D-to-screen projection, integrated into ModPanel and CommandHub.</p><h4>Tools and Commands</h4><ul><li><strong>Lasso (<code>command:pcmc-mod:lasso-selection</code>):</strong> Freehand closed loop selection with real-time update.</li><li><strong>Brush (<code>command:pcmc-mod:brush-selection</code>):</strong> Continuous stroke brush with mouse-wheel radius adjustment.</li><li><strong>Polypen (<code>command:pcmc-mod:polypen-selection</code>):</strong> Point-by-point polygon selection with live rubber-band preview.</li><li><strong>Circle (<code>command:pcmc-mod:circle-selection</code>):</strong> Radial circle selection dragged from center.</li></ul><h4>CAD Selection Rules</h4><ul><li><strong>Directional Window vs. Crossing:</strong> Left-to-right drag locks to <strong>Contains / Window</strong>; right-to-left drag locks to <strong>Intersects / Crossing</strong>; hold <code>Alt</code> to invert mode on the fly.</li><li><strong>Hierarchical Drill-Down:</strong> Selects whole Bodies, Curves, and Points on an unselected scene; dragging in Window mode over already-selected bodies drills down into Faces, Edges, Vertices, and spline/surface CVs.</li><li><strong>Modifiers and Visibility:</strong> Supports <code>Shift</code> (add), <code>Ctrl</code> (subtract), <code>Esc</code>/RMB (cancel), and respects hidden outliner folders and Isolate mode.</li></ul>"
+  },
+  "requires": {
+    "packages": [
+      "pcmc-core",
+      "pcmc-editor"
+    ]
+  },
+  "recommends": [
+    "icons-pack"
+  ],
+  "conflicts": [],
+  "data": {
+    "cache": [],
+    "storage": [],
+    "localStorage": [
+      "pcmc_lasso_settings_v1"
+    ],
+    "personalLocalStorage": []
+  },
+  "totalSize": 165190,
+  "files": [
+    {
+      "path": "@active/PCMC_LassoSelection.js",
+      "bundlePath": "_active/PCMC_LassoSelection.js",
+      "repoPath": "packages/pcmc-lasso-selection/files/_active/PCMC_LassoSelection.js",
+      "size": 165190,
+      "sha256": "1c80af654c5acd48f917679c2be4fda142828035e338f2a1e95a5a6d34d0cbc3"
+    }
+  ]
+}
